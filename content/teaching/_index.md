@@ -10,6 +10,12 @@ With Eric Danan (THEMA, CY Cergy Paris Université)
 
 - [Course website](https://sites.google.com/view/microeconomics-cyu-2026)
 
+### Business Economics
+
+With Peter Vida (in English, fall 2026)
+
+- [Course page](https://cours.cyu.fr/course/view.php?id=3083) (CYU Moodle, may require a login)
+
 ### Empirical Industrial Organization
 
 - [Course Material](https://github.com/afniedermayer/empiricalio2026cergy)
@@ -23,13 +29,13 @@ With Eric Danan (THEMA, CY Cergy Paris Université)
 - [Part 6: Oligopoly](https://drive.google.com/file/d/1cELimSERcQuo6XZ-2kXAsXs01ZnCAp3I/view?usp=drive_link); [exercises](https://drive.google.com/file/d/1IQX7RDdosmLQbwoX-A8kvRG7PyRlDI-i/view?usp=drive_link)
 - [Part 7: Price Discrimination](https://drive.google.com/file/d/1OrN9Zmyxdi9tEdR32-9I2Y9bLgKg5tOZ/view?usp=drive_link); [exercises](https://drive.google.com/file/d/1a82YJJSvYbxBxVZpa_vECnHWEHSn-m9C/view?usp=drive_link)
 
-### SciencesPo Campus CYU
+### Sciences Po Saint-Germain-en-Laye
 
-- Méthodes Politiques Économiques 2 (in French)
-- Industrial Organization (in English)
-- Méthodes et enjeux de la micro-économie (in French)
+- [Méthodes Politiques Économiques 2](https://e-campus.sciencespo-saintgermainenlaye.fr/course/view.php?id=1254) (in French, spring 2026)
+- [Industrial Organization](https://e-campus.sciencespo-saintgermainenlaye.fr/course/view.php?id=1012) (in English, fall 2025 and 2026)
+- [Méthodes et enjeux de la micro-économie](https://e-campus.sciencespo-saintgermainenlaye.fr/course/view.php?id=1164) (in French, fall 2025 and 2026)
 
-Course material is in the SciencesPo course system and requires a login.
+The course pages are on the Sciences Po Moodle and may require a login.
 
 ## Past Courses
 

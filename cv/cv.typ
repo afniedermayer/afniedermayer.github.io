@@ -134,9 +134,10 @@ Microeconomics, Theoretical and Empirical Industrial Organization, Auction Theor
 }
 
 = Teaching
-#row[2026–][Méthodes Politiques Économiques 2 (in French, SciencesPo Campus CYU)]
-#row[2025–][Industrial Organization (in English, SciencesPo Campus CYU)]
-#row[2025–][Méthodes et enjeux de la micro-économie (in French, SciencesPo Campus CYU)]
+#row[2026–][#link("https://cours.cyu.fr/course/view.php?id=3083")[Business Economics] (in English, with Peter Vida, CY Cergy Paris Université)]
+#row[2026–][#link("https://e-campus.sciencespo-saintgermainenlaye.fr/course/view.php?id=1254")[Méthodes Politiques Économiques 2] (in French, Sciences Po Saint-Germain-en-Laye)]
+#row[2025–][#link("https://e-campus.sciencespo-saintgermainenlaye.fr/course/view.php?id=1012")[Industrial Organization] (in English, Sciences Po Saint-Germain-en-Laye)]
+#row[2025–][#link("https://e-campus.sciencespo-saintgermainenlaye.fr/course/view.php?id=1164")[Méthodes et enjeux de la micro-économie] (in French, Sciences Po Saint-Germain-en-Laye)]
 #row[2023–][Online Microeconomics for Exchange Students (undergraduate course, in English)]
 #row[2019–][Microeconomics (undergraduate course, in English)]
 #row[2019–][Empirical Industrial Organization (Masters/PhD course, in English)]
