@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ if not .IsHome }}{{ .Title }} | {{ end }}{{ site.Title }}</title>
+{{- with hugo.Data.profile }}
+<meta name="description" content="{{ if $.IsHome }}{{ .name }}, {{ .role }}, {{ .university }}{{ else }}{{ $.Title }}: {{ .name }}, {{ .university }}{{ end }}">
+{{- end }}
+<link rel="canonical" href="{{ .Permalink }}">
+<link rel="icon" href="{{ "favicon.svg" | relURL }}" type="image/svg+xml">
+<link rel="preload" href="{{ "fonts/barlow-400-normal-latin.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{{ "fonts/barlow-600-normal-latin.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
+{{- with resources.Get "css/site.css" | minify | fingerprint }}
+<link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}">
+{{- end }}
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<nav class="nav wrap" aria-label="Main">
+  {{- if not .IsHome }}
+  <a class="name" href="{{ site.Home.RelPermalink }}">{{ site.Title }}</a>
+  {{- end }}
+  <ul>
+    {{- $page := . }}
+    {{- range site.Menus.main }}
+    <li><a href="{{ .URL }}"{{ if or ($page.IsMenuCurrent "main" .) ($page.HasMenuCurrent "main" .) (eq .Page $page.Parent) }} aria-current="true"{{ end }}>{{ .Name }}</a></li>
+    {{- end }}
+  </ul>
+</nav>
+<main id="main">
+{{ block "main" . }}{{ end }}
+</main>
+<footer>
+  {{- with hugo.Data.profile }}
+  <address class="wrap">
+    {{ .university }}, {{ .lab }}<br>
+    {{ .street }}, {{ .office }}<br>
+    {{ .city }}, {{ .country }}<br>
+    <a href="tel:{{ replace .phone " " "" }}">{{ .phone }}</a><br>
+    <a href="mailto:{{ .email }}">{{ .email }}</a>
+  </address>
+  {{- end }}
+</footer>
+{{ block "scripts" . }}{{ end }}
+</body>
+</html>

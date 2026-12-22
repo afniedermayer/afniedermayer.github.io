@@ -1,0 +1,7 @@
+{{- /* Root-relative links must also work when the site is served from a subfolder. */ -}}
+{{- $url := .Destination -}}
+{{- if strings.HasPrefix $url "/" -}}
+  {{- with site.GetPage $url }}{{ $url = .RelPermalink }}{{ else }}{{ errorf "Broken link %q in %q" $url .PageInner.Path }}{{ end -}}
+{{- end -}}
+<a href="{{ $url | safeURL }}">{{ .Text }}</a>
+{{- /**/ -}}

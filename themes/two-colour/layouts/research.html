@@ -1,0 +1,19 @@
+{{ define "main" }}
+<div class="wrap">{{ partial "title.html" . }}</div>
+{{- /* The odd id is the working papers anchor of the old site, which the panic purchases paper links to. */ -}}
+{{- $sections := slice
+  (dict "key" "working" "title" "Working papers" "id" "h.jo4neqhc8eei")
+  (dict "key" "journal" "title" "Publications in refereed journals" "id" "publications")
+  (dict "key" "handbook" "title" "Handbook chapters" "id" "handbook-chapters")
+  (dict "key" "progress" "title" "Work in progress" "id" "work-in-progress") -}}
+{{ range $sections }}
+<section class="split wrap" id="{{ .id }}">
+  <h2>{{ .title }}</h2>
+  <ul class="papers">
+    {{- range where hugo.Data.papers.papers "section" .key }}
+    {{ partial "paper.html" . }}
+    {{- end }}
+  </ul>
+</section>
+{{ end }}
+{{ end }}

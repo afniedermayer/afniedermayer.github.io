@@ -1,0 +1,6 @@
+<header class="title">
+  {{- if and .Parent (not .Parent.IsHome) }}
+  <p><a href="{{ .Parent.RelPermalink }}">{{ .Parent.Title }}</a></p>
+  {{- end }}
+  <h1>{{ .Title }}</h1>
+</header>

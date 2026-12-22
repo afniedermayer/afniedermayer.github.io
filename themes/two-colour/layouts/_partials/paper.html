@@ -1,0 +1,18 @@
+{{- /* One entry of data/papers.toml. */ -}}
+<li>
+  <h3>{{ with .url }}<a href="{{ . }}">{{ $.title }}</a>{{ else }}{{ .title }}{{ end }}</h3>
+  <p>{{ partial "authors.html" . }}
+    {{- with .status }}{{ . }}, <em>{{ $.status_venue }}</em>, {{ end }}
+    {{- with .venue }}<em>{{ . }}</em>, {{ end }}
+    {{- with .publisher }}{{ . }}, {{ end }}
+    {{- with .year }}{{ . }}{{ end }}
+    {{- with .volume }}, vol.&nbsp;{{ . }}{{ end }}
+    {{- with .pages }}, pp.&nbsp;{{ replace . "-" "–" }}{{ end }}
+    {{- with .previous_title }}. Previous title: “{{ . }}”{{ end }}</p>
+  {{- with .note }}
+  <p>{{ . | markdownify }}</p>
+  {{- end }}
+  {{- with .links }}
+  <p class="links">{{ range . }}<a href="{{ .url }}">{{ strings.FirstUpper .label }}</a>{{ end }}</p>
+  {{- end }}
+</li>

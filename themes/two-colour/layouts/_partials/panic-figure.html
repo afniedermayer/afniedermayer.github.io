@@ -1,0 +1,43 @@
+{{- $paper := index (where hugo.Data.papers.papers "title" "Rational panic purchases are caused by low and uncertain future prices") 0 -}}
+  <section class="market" aria-labelledby="market-title">
+    <div class="wrap">
+      <div>
+        <h2 id="market-title">When a tax cut raises prices</h2>
+        <p>Consumers can stockpile today or wait until tomorrow, when supply may turn out short. Cutting the tax in both periods makes waiting riskier: tomorrow’s price falls if supply is ample, but not if it is short. Risk-averse consumers rush to buy early, and prices can rise in both periods.</p>
+        <p>From <a href="{{ $paper.url }}">{{ $paper.title }}</a></p>
+      </div>
+      <div class="control">
+        <label for="tax"><span>Tax in both periods</span> <span id="tax-value"></span></label>
+        <div class="track">
+          <svg viewBox="0 0 160 100" preserveAspectRatio="none" aria-hidden="true"><path id="curve"/></svg>
+          <i id="here"></i>
+        </div>
+        <input id="tax" type="range" min="0" max="160" step="5" value="60">
+        <p class="hint">The line above the slider is today’s price at each tax rate.</p>
+      </div>
+      <div class="panels">
+        <figure>
+          <figcaption>Price today</figcaption>
+          <svg class="plot" id="p1" viewBox="0 0 100 100" preserveAspectRatio="none" role="img" aria-label="Today’s demand and supply before and after the tax change"></svg>
+          <p class="axis">Share of consumers buying early</p>
+        </figure>
+        <figure>
+          <figcaption>Price tomorrow</figcaption>
+          <svg class="plot" id="p2" viewBox="0 0 100 100" preserveAspectRatio="none" role="img" aria-label="Tomorrow’s demand, with short and ample supply, before and after the tax change"></svg>
+          <p class="axis">Quantity sold tomorrow</p>
+        </figure>
+      </div>
+      <div class="result">
+        <table>
+          <thead><tr><td></td><th scope="col">Tax 1.20</th><th scope="col" id="tax-head"></th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+        <ul class="key">
+          <li><i></i>Demand</li>
+          <li><i class="k-cost"></i>Supply, including tax</li>
+          <li><i class="k-before"></i>At the original tax of 1.20</li>
+        </ul>
+        <p class="hint">Illustrative numbers; the cost per unit is 1. The equilibrium is unique at every tax rate shown.</p>
+      </div>
+    </div>
+  </section>

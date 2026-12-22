@@ -1,0 +1,46 @@
+{{ define "main" }}
+{{- $p := hugo.Data.profile }}
+  <header class="intro wrap">
+    <div>
+      <h1>{{ .Title }}</h1>
+      <p class="role">{{ $p.role }}, <span class="nb">{{ $p.university }}</span> ({{ $p.lab }})</p>
+      <p class="contact"><a href="mailto:{{ $p.email }}">{{ $p.email }}</a></p>
+    </div>
+    {{- $photo := resources.Get "portrait.jpg" }}
+    {{- $large := $photo.Resize "1000x webp q82" }}{{ $small := $photo.Resize "500x webp q82" }}
+    <img src="{{ $large.RelPermalink }}" srcset="{{ $small.RelPermalink }} 500w, {{ $large.RelPermalink }} 1000w" sizes="(max-width: 48rem) 100vw, 29rem" width="{{ $large.Width }}" height="{{ $large.Height }}" alt="Portrait of {{ $p.name }}">
+  </header>
+{{ partial "panic-figure.html" . }}
+  <section class="split wrap">
+    <h2>Papers under revision</h2>
+    <div>
+      <ul class="papers">
+        {{- range where hugo.Data.papers.papers "status" "ne" nil }}
+        <li>
+          <h3><a href="{{ .url }}">{{ .title }}</a></h3>
+          <p>{{ partial "authors.html" . }}{{ .status }}, <em>{{ .status_venue }}</em></p>
+        </li>
+        {{- end }}
+      </ul>
+      <p class="more"><a href="{{ (site.GetPage "/research").RelPermalink }}">All publications and working papers</a></p>
+    </div>
+  </section>
+  <section class="split wrap">
+    <h2>Research interests</h2>
+    <div><p>{{ .Params.interests }}</p></div>
+  </section>
+  {{- with .Params.event }}
+  <section class="split wrap">
+    <h2>{{ .title }}</h2>
+    <div>
+      <p>{{ .text }}</p>
+      <p class="more"><a href="{{ .url }}">Conference website</a></p>
+    </div>
+  </section>
+  {{- end }}
+{{ end }}
+{{ define "scripts" }}
+{{- with resources.Get "js/panic-figure.js" | minify | fingerprint }}
+<script src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" defer></script>
+{{- end }}
+{{ end }}

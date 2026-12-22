@@ -1,0 +1,183 @@
+# Papers for /research, the homepage and the CV. Shown in this order within each section.
+# See AGENTS.md for the fields. Never guess a bibliographic detail: leave the field out.
+
+# --- Publications in refereed journals ---
+
+[[papers]]
+section = "journal"
+title = "Entry-Deterring Agency"
+with = ["Simon Loertscher"]
+venue = "Games and Economic Behavior"
+year = 2020
+volume = "119"
+pages = "172-188"
+previous_title = "Predatory Platforms"
+url = "https://www.sciencedirect.com/science/article/pii/S0899825619301435"
+links = [{ label = "working paper version", url = "https://drive.google.com/file/d/16ZZHtIzOZPnjuddmYv8d4g_3Bin96ghd/view" }]
+
+[[papers]]
+section = "journal"
+title = "The Standard Market Risk Model of the Swiss Solvency Test: An Analytic Solution"
+venue = "Journal of Computational Finance"
+year = 2019
+volume = "23(2)"
+pages = "59-71"
+url = "https://www.risk.net/journal-of-computational-finance/6969676/the-standard-market-risk-model-of-the-swiss-solvency-test-an-analytic-solution"
+links = [
+  { label = "working paper version", url = "https://drive.google.com/file/d/1Zsi9albmF0uQvY0eyosiF-5jbVp_Mm4V/view" },
+  { label = "online appendix", url = "https://drive.google.com/file/d/1_Duqo8KSA4Aa7Gk7qr8SKztKDVr4Mj6L/view" },
+]
+
+[[papers]]
+section = "journal"
+title = "On the Effect of Aggregate Uncertainty on Certification Intermediaries’ Incentives to Distort Ratings"
+with = ["Petra Loerke"]
+venue = "European Economic Review"
+year = 2018
+volume = "108"
+pages = "20-48"
+previous_title = "Crises and Rating Agencies"
+url = "https://doi.org/10.1016/j.euroecorev.2018.05.005"
+links = [{ label = "working paper version", url = "https://drive.google.com/file/d/1cr3GK2HLlMrBXLVq7Q4ayDBrHYhCvu_v/view" }]
+
+[[papers]]
+section = "journal"
+title = "A Search Model of Rental Markets: Who Should Pay the Commission?"
+with = ["Chengsi Wang"]
+venue = "International Journal of Industrial Organization"
+year = 2018
+volume = "58"
+pages = "214-235"
+url = "http://www.sciencedirect.com/science/article/pii/S0167718716303083"
+links = [{ label = "working paper version", url = "https://drive.google.com/file/d/1Huc9ZU7o8ThQoYKMKLBPGJ8gftXtWN4X/view" }]
+
+[[papers]]
+section = "journal"
+title = "Solvency II Reporting: How to Interpret Funds’ Aggregate SCR Figures"
+with = ["Balazs Mezofi", "Daniel Niedermayer", "Balazs Suli"]
+venue = "Insurance: Mathematics and Economics"
+year = 2017
+volume = "76"
+pages = "164-171"
+url = "http://www.sciencedirect.com/science/article/pii/S0167668716303304"
+links = [{ label = "working paper version", url = "https://drive.google.com/file/d/1QMTQ2URfaK4Du4YUd6--oHyI0u1MOMtX/view" }]
+
+[[papers]]
+section = "journal"
+title = "Does a Platform Monopolist Want Competition?"
+venue = "Review of Network Economics"
+year = 2016
+volume = "14(1)"
+pages = "1-44"
+url = "http://www.degruyter.com/view/j/rne.2015.14.issue-1/rne-2015-0006/rne-2015-0006.xml"
+links = [{ label = "working paper version", url = "http://www.sfbtr15.de/uploads/media/523SFB.pdf" }]
+
+[[papers]]
+section = "journal"
+title = "For-Profit Search Platforms"
+with = ["Art Shneyerov"]
+venue = "International Economic Review"
+year = 2014
+volume = "55(3)"
+pages = "765-789"
+url = "http://onlinelibrary.wiley.com/doi/10.1111/iere.12070/full"
+links = [
+  { label = "supplemental appendix", url = "https://drive.google.com/file/d/1B5z2i2KFMo3KHClrvbQggPYZyZFiRWAP/view" },
+  { label = "working paper version", url = "https://drive.google.com/file/d/1wjWpOoAcQmljyVcPruZfF05hKNF3Okub/view" },
+]
+note = "This paper is on the [reading list](https://www.tse-fr.eu/sites/default/files/TSE/ecole/doc/deeqa/advances_topics_in_economic_theory.pdf) of Jean Tirole’s “Topics in Industrial Organization” course at TSE."
+
+[[papers]]
+section = "journal"
+title = "On Platforms, Incomplete Contracts, and Open Source Software"
+venue = "International Journal of Industrial Organization"
+year = 2013
+volume = "31(6)"
+pages = "714-722"
+url = "http://www.sciencedirect.com/science/article/pii/S0167718713000775"
+links = [{ label = "working paper version", url = "http://ideas.repec.org/p/ube/dpvwib/dp0707.html" }]
+
+[[papers]]
+section = "journal"
+title = "Breaking Up a Research Consortium"
+with = ["Jianjun Wu"]
+venue = "International Journal of Industrial Organization"
+year = 2013
+volume = "31(4)"
+pages = "342-353"
+url = "http://www.sciencedirect.com/science/article/pii/S0167718713000477"
+links = [{ label = "working paper version", url = "https://drive.google.com/file/d/1RVMa2hJq4Kl_HJr6WU1-LZIEFxjnkzQn/view" }]
+
+# --- Handbook chapters ---
+
+[[papers]]
+section = "handbook"
+title = "Applying Markowitz’s Critical Line Algorithm"
+with = ["Daniel Niedermayer"]
+venue = "Handbook of Portfolio Construction: Contemporary Applications of Markowitz Techniques"
+publisher = "edited by John Guerard, London: Springer"
+year = 2010
+url = "http://www.springer.com/business/accounting/book/978-0-387-77438-1"
+links = [
+  { label = "working paper version", url = "http://ideas.repec.org/p/ube/dpvwib/dp0701.html" },
+  { label = "provided software", url = "https://github.com/afniedermayer/fast_critical_line_algorithm" },
+]
+
+# --- Working papers ---
+
+[[papers]]
+section = "working"
+title = "Competitive Non-linear Pricing: Evidence from the French Automobile Market"
+with = ["Isis Durrmeyer", "Matt Gentry", "Art Shneyerov"]
+year = 2024
+url = "https://drive.google.com/file/d/1BQTB68gntIU6vONQu4YkCVzuebCPIKjw/view"
+
+[[papers]]
+section = "working"
+title = "Rational panic purchases are caused by low and uncertain future prices"
+venue = "SSRN Working Paper"
+year = 2025
+previous_title = "Rational panic purchases during crises"
+url = "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3997919"
+links = [{ label = "podcast summary (AI generated by Google Notebook LM, contains some inaccuracies)", url = "https://drive.google.com/file/d/1QxtqMVtdQFUVyID15wHosH5ACdW0jS8X/view" }]
+
+[[papers]]
+section = "working"
+title = "An Optimal Pricing Theory of Transaction Fees in Thin Markets"
+with = ["Simon Loertscher"]
+year = 2025
+status = "Revise & resubmit"
+status_venue = "RAND Journal of Economics"
+url = "https://drive.google.com/file/d/1XEGXKJK4SepGwwTbHSah0ONBslm8GziD/view"
+
+[[papers]]
+section = "working"
+title = "Foreclosure Auctions"
+with = ["Art Shneyerov", "Pai Xu"]
+year = 2025
+status = "Revise & resubmit"
+status_venue = "RAND Journal of Economics"
+url = "https://drive.google.com/file/d/11Lsp2AxGwUlynHAdKgWY2-WduXcqr25K/view"
+
+[[papers]]
+section = "working"
+title = "Percentage Fees in Thin Markets: An Empirical Perspective"
+with = ["Simon Loertscher"]
+year = 2025
+status = "Revise & resubmit"
+status_venue = "American Economic Journal: Microeconomics"
+url = "https://drive.google.com/file/d/1a5t6OPWddTXxcx2wtBg8EG-682HT5zsV/view"
+
+[[papers]]
+section = "working"
+title = "Career Concerns and Career Choice"
+with = ["Marc Blatter"]
+year = 2015
+url = "https://drive.google.com/file/d/1VMkybZRDWiCxBn11olboZLmw59nvEwFU/view"
+
+# --- Work in progress ---
+
+[[papers]]
+section = "progress"
+title = "Identification and Estimation of Collusion in English Auctions in the Presence of Unobserved Heterogeneity"
+with = ["Vadim Marmer"]

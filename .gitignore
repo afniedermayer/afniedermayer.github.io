@@ -1,0 +1,7 @@
+resume_p.odt
+*.odt
+/public/
+/resources/
+/static/cv.pdf
+.hugo_build.lock
+.claude/settings.local.json

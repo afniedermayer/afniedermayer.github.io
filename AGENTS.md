@@ -1,0 +1,75 @@
+# Andras Niedermayer's academic website and CV
+
+A Hugo site with its own small theme, and a CV in Typst. Both read the same data files.
+It replaces https://andras.niedermayer.ch, so the existing paths must keep working:
+`/research`, `/cv`, `/teaching`, `/teaching/past-courses`, `/conferencesworkshops`, `/software` and its three subpages.
+
+## Rules
+
+- Never invent facts, links or bibliographic details. If something is missing, leave it out and ask.
+- `resume_p.odt` is private source material. It is in `.gitignore`; never commit it.
+- `static/cv.pdf` and `public/` are build output and are not committed.
+- Hugo and Typst versions are pinned in `.github/workflows/deploy.yml`, with checksums. Change version and checksum together, and use the same versions locally.
+
+## Structure
+
+| Path | What it is |
+| --- | --- |
+| `data/papers.toml` | All papers: research page, homepage ("Papers under revision") and CV |
+| `data/talks.csv` | Seminars, conferences, panels and research visits: CV only |
+| `data/profile.toml` | Contact details, positions, education: website and CV |
+| `cv/cv.typ` | The CV. Teaching, grants, refereeing and so on are typed here |
+| `content/` | Pages in Markdown. `_index.md` holds the homepage's research interests and event |
+| `themes/two-colour/` | Templates, CSS, fonts and the homepage figure |
+| `cv/fonts/` | Barlow for Typst (the website uses the WOFF2 files in the theme) |
+
+Research interests appear twice: in `content/_index.md` and in `cv/cv.typ`.
+
+## Build
+
+```sh
+typst compile --root . --font-path cv/fonts --ignore-system-fonts cv/cv.typ static/cv.pdf
+hugo server        # preview at http://localhost:1313
+hugo --gc --minify # full build into public/
+```
+
+Build the CV first, because Hugo copies `static/cv.pdf` to `/cv.pdf`.
+A push to `main` does the same on GitHub Actions and deploys to GitHub Pages.
+
+## Add a paper
+
+Add a `[[papers]]` block to `data/papers.toml`. Papers appear in file order within their section.
+
+```toml
+[[papers]]
+section = "working"            # journal, handbook, working or progress
+title = "Title of the Paper"
+with = ["Coauthor One"]        # leave out if single-authored
+year = 2026
+url = "https://..."            # the title links here
+```
+
+Optional fields: `venue`, `volume` ("23(2)"), `pages` ("59-71"), `publisher`, `previous_title`,
+`status` with `status_venue`, `links` (a list of `{ label, url }`), and `note` (Markdown links allowed).
+A paper with a `status` is also listed on the homepage. When it is published, change `section` to
+`"journal"`, fill in `venue`, `volume` and `pages`, and delete `status` and `status_venue`.
+
+## Add a talk
+
+Add a line to `data/talks.csv`, newest year first: `year,kind,event,detail`.
+`kind` is `seminar`, `conference`, `panel` or `visit`. `detail` is shown in parentheses and may be empty,
+but keep the comma. Quote a field that contains a comma.
+
+```csv
+2026,seminar,University of Somewhere,
+2026,visit,University of Somewhere,1 week in May
+```
+
+Then update the date (`updated`) in `cv/cv.typ` and rebuild the CV.
+
+## The homepage figure
+
+`themes/two-colour/assets/js/panic-figure.js` solves the two-period model behind Figure 2 of
+"Rational panic purchases are caused by low and uncertain future prices". The parameters are illustrative.
+They were chosen so that demand minus supply falls in the early-purchase quantity at every tax rate
+on the slider, which makes the equilibrium unique. Check this again if you change a parameter.
