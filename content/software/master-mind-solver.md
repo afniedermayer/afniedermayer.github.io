@@ -1,10 +1,11 @@
 ---
 title: Master Mind Solver
+app: mastermind
 ---
 
-This is a Java Applet I submitted to a high school project contest in 1997. It plays the [Master Mind game](http://en.wikipedia.org/wiki/Mastermind_%28board_game%29) against a human player and guesses the combination the other player thought of with the minimal number of guesses.
+This started as a Java applet that I submitted to a high school project contest in 1997. It plays the [Master Mind game](http://en.wikipedia.org/wiki/Mastermind_%28board_game%29) against a human player and guesses the combination the other player thought of with the minimal number of guesses.
 
-The source code for the applet is available [in this repository](https://github.com/afniedermayer/MasterMind). Unfortunately, modern browsers do not support Java Applets any more, but the repository contains instructions describing how to run the applet in a modern browser.
+The source code for the applet is available [in this repository](https://github.com/afniedermayer/MasterMind). Modern browsers do not support Java applets any more, so the version above is a translation into JavaScript.
 
 The allowed colors are empty, blue, red, black, white, green, and yellow.
 

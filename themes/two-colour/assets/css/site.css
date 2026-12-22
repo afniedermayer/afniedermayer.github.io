@@ -216,6 +216,53 @@ button.button { border: 0; font-family: inherit; cursor: pointer; }
 .web li.off { opacity: .3; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 
+/* The Master Mind game */
+.mind { padding-block: 3rem 0; }
+.mind [hidden] { display: none; }
+.modes { display: inline-flex; border: 2px solid var(--blue); border-radius: 1.6rem; overflow: hidden; }
+.modes button { padding: .6rem 1.3rem; border: 0; background: none; color: var(--blue); font: inherit; font-weight: 700; cursor: pointer; }
+.modes button[aria-pressed="true"] { background: var(--blue); color: var(--paper); }
+.modes button:focus-visible { outline-offset: -5px; }
+.board { display: grid; grid-template-columns: var(--left) minmax(0, 1fr); gap: 1.5rem var(--gap); margin-top: 2rem; }
+.board .hint { margin-top: 1rem; font-size: .9375rem; color: var(--soft); }
+.tries { list-style: none; margin: 0; padding: 0; }
+.try { display: flex; align-items: center; gap: 1.25rem; padding-block: .5rem; }
+.try b { width: 1.25rem; font-variant-numeric: tabular-nums; }
+.pegs { display: flex; gap: .6rem; }
+.peg { display: block; flex: none; width: 2.5rem; height: 2.5rem; padding: 0; border: 2px solid light-dark(#8a90a6, #7a82a3); border-radius: 50%; }
+button.peg { cursor: pointer; }
+.peg[aria-pressed="true"] { outline: 3px solid var(--blue); outline-offset: 3px; }
+.unset { background: none; border-style: dashed; }
+.c-empty { background: linear-gradient(45deg, transparent 46%, #8a90a6 46% 54%, transparent 54%), light-dark(#e6e8f0, #2d3350); }
+.c-blue { background: #1f4be0; }
+.c-red { background: #e0302b; }
+.c-black { background: #15171f; }
+.c-white { background: #fff; }
+.c-green { background: #22a04a; }
+.c-yellow { background: #ffd21f; }
+.marks { display: grid; grid-template-columns: repeat(2, 1rem); gap: .25rem; }
+.marks i { width: 1rem; height: 1rem; border: 1px dotted var(--soft); border-radius: 50%; }
+.marks .black { border: 1px solid light-dark(#15171f, #eceefa); background: #15171f; }
+.marks .white { border: 1px solid light-dark(#15171f, #fff); background: #fff; }
+.mind form { padding-block: .5rem 0; border-top: 1px solid var(--rule); }
+.tries:empty + form, .tries:empty + form + form { padding-top: 0; border: 0; }
+.mind fieldset { display: flex; align-items: center; gap: .4rem; margin: .75rem 0 0; padding: 0; border: 0; }
+.mind legend { float: left; flex: none; width: 6rem; padding: 0; }
+.mind label { position: relative; flex: 0 1 2.75rem; cursor: pointer; }
+.mind label input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
+.mind label span { display: grid; place-items: center; height: 2.75rem; border: 1px solid var(--rule); border-radius: .5rem; font-variant-numeric: tabular-nums; }
+.mind :checked + span { border-color: var(--blue); background: var(--blue); color: var(--paper); font-weight: 700; }
+.mind :focus-visible + span { outline: 3px solid var(--ink); outline-offset: 2px; }
+.mind form > .button { margin-top: 1.25rem; }
+.palette { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .75rem; }
+.palette button { display: grid; justify-items: center; gap: .3rem; width: 4rem; padding: .4rem 0; border: 1px solid var(--rule); border-radius: .5rem; background: none; color: var(--ink); font: inherit; font-size: .9375rem; cursor: pointer; }
+.palette button:hover { border-color: var(--blue); }
+.palette .peg { width: 1.75rem; height: 1.75rem; }
+.mind .status { min-height: 3.1rem; margin-top: 1.25rem; font-size: 1.1875rem; font-weight: 700; }
+.actions { display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; }
+.link { padding: .4rem 0; border: 0; background: none; color: var(--blue); font: inherit; font-weight: 500; text-decoration: underline 1px; text-underline-offset: .2em; cursor: pointer; }
+.link:disabled { color: var(--soft); text-decoration: none; cursor: default; }
+
 /* Markdown pages: h2 in the left column, everything else in the right one */
 .prose { display: grid; grid-template-columns: var(--left) minmax(0, 1fr); column-gap: var(--gap); padding-block: 3.5rem; }
 .prose > * { grid-column: 2; max-width: 42rem; margin-bottom: 1rem; }
@@ -256,6 +303,10 @@ footer address { padding-block: 2.5rem 3rem; }
   .market, .split, .prose { padding-block: 2.5rem; }
   .split, .prose { grid-template-columns: minmax(0, 1fr); }
   .split > h2 { position: static; }
+  .board { grid-template-columns: minmax(0, 1fr); }
+  .modes button { padding: .6rem .9rem; font-size: .9375rem; line-height: 1.3; }
+  .peg { width: 2.25rem; height: 2.25rem; }
+  .try { gap: .9rem; }
   .prose > * { grid-column: 1; }
   .prose > h2 { margin-bottom: 1rem; }
   .prose > h2 + :is(h3, p, ul) { margin-top: 0; }

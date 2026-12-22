@@ -1,8 +1,18 @@
 {{ define "main" }}
 {{ partial "title.html" . }}
+{{- with .Params.app }}
+{{ partial (printf "%s.html" .) $ }}
+{{- end }}
 <div class="wrap">
   <div class="prose">
     {{ .Content }}
   </div>
 </div>
+{{ end }}
+{{ define "scripts" }}
+{{- with .Params.app }}
+{{- with resources.Get (printf "js/%s.js" .) | minify | fingerprint }}
+<script src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" defer></script>
+{{- end }}
+{{- end }}
 {{ end }}

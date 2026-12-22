@@ -107,3 +107,9 @@ The other figures follow their papers as well. The comment at the top of each sc
 `foreclosure-figure.js` solves the equilibrium of Propositions 3 to 5 of "Foreclosure Auctions" with illustrative parameters.
 It assumes that brokers who would not buy at the judgment amount do not bid above it;
 without that, the upper end of the bunching range needs another indifference condition. The conditions they must satisfy are at the top of the file. Check them again if you change a parameter.
+
+## The Master Mind game
+
+`app: mastermind` in the front matter of `content/software/master-mind-solver.md` adds `_partials/mastermind.html` above the text and loads
+`assets/js/mastermind.js` on that page only. It is a translation of the Java applet in https://github.com/afniedermayer/MasterMind.
+The solver always checks all 2,401 questions; it needs 4.74 guesses on average and never more than 6. Check this again if you change it.

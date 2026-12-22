@@ -1,0 +1,34 @@
+<section class="mind wrap" id="mind" aria-label="Master Mind game">
+  <noscript><p>The game needs JavaScript.</p></noscript>
+  <div class="modes">
+    <button type="button" data-mode="computer" aria-pressed="true">Let the computer guess</button>
+    <button type="button" data-mode="you" aria-pressed="false">Guess yourself</button>
+  </div>
+  <div class="board">
+    <div>
+      <p data-for="computer">Think of a combination of four colours. A colour may appear more than once, and “empty” counts as a colour. The computer asks, and you answer with pegs.</p>
+      <p data-for="you" hidden>The computer has chosen a combination of four colours. A colour may appear more than once, and “empty” counts as a colour. Choose four colours and guess.</p>
+      <p class="hint">A black peg is a right colour in the right place. A white peg is a right colour in the wrong place.</p>
+    </div>
+    <div>
+      <ol class="tries" id="mind-tries"></ol>
+      <form id="mind-answer" data-for="computer">
+        <div class="try now"><b id="mind-number"></b><span class="pegs" id="mind-question"></span></div>
+        <fieldset data-peg="black"><legend>Black pegs</legend></fieldset>
+        <fieldset data-peg="white"><legend>White pegs</legend></fieldset>
+        <button class="button">Answer</button>
+      </form>
+      <form id="mind-guess" data-for="you" hidden>
+        <div class="try now"><b id="mind-your-number"></b><span class="pegs" id="mind-slots"></span></div>
+        <div class="palette" id="mind-palette" role="group" aria-label="Colours"></div>
+        <button class="button">Guess</button>
+      </form>
+      <p class="status" id="mind-status" role="status"></p>
+      <p class="actions">
+        <button type="button" class="link" id="mind-undo" data-for="computer">Take back the last answer</button>
+        <button type="button" class="link" id="mind-reveal" data-for="you" hidden>Show the solution</button>
+        <button type="button" class="link" id="mind-new">New game</button>
+      </p>
+    </div>
+  </div>
+</section>
