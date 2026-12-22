@@ -7,7 +7,7 @@
 
 // The look follows Awesome CV by Byungjin Park (https://github.com/posquit0/Awesome-CV):
 // thin and bold name, section titles with three coloured letters and a rule, Source Sans text.
-#let accent = rgb("#dc3522")
+#let accent = rgb("#2440d4")
 #let dark = rgb("#333333")
 #let grey = rgb("#5d5d5d")
 #let light = rgb("#767676")
@@ -124,7 +124,7 @@
 #row[2017–][Member of the Industrial Economics Committee of the German Economic Association (Industrieökonomischer Ausschuss, Verein für Socialpolitik)]
 
 = Entrepreneurship and Advising
-#row[2014–][Co-Founder, Scientific Advisor and Member of the Board, #link("https://solvencyanalytics.com/")[SolvencyAnalytics AG], a fintech company for regulatory reporting (Zurich/Budapest/Warsaw)]
+#row[2014–][Co-Founder, Scientific Advisor and Member of the Board, #link("https://solvencyanalytics.com/")[SolvencyAnalytics AG] (fintech/regtech, Zurich/Budapest)]
 
 = Education
 #for e in profile.education { post(e.years, e.text, detail: e.at("detail", default: none)) }
