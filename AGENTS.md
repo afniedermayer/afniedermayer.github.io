@@ -23,7 +23,7 @@ It replaces https://andras.niedermayer.ch, so the existing paths must keep worki
 | `content/` | Pages in Markdown. `_index.md` holds the homepage's research interests and event |
 | `themes/two-colour/` | Templates, CSS, fonts and the homepage figure |
 | `static/papers/` | PDFs of the papers |
-| `cv/fonts/` | Barlow for Typst (the website uses the WOFF2 files in the theme) |
+| `cv/fonts/` | Alegreya and Hanken Grotesk for Typst (the website uses the Hanken Grotesk WOFF2 files in the theme) |
 
 Research interests appear twice: in `content/_index.md` and in `cv/cv.typ`.
 

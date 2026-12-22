@@ -1,28 +1,40 @@
-// Curriculum vitae. Build: typst compile --root . --font-path cv/fonts cv/cv.typ static/cv.pdf
+// Curriculum vitae. Build: typst compile --root . --font-path cv/fonts --ignore-system-fonts cv/cv.typ static/cv.pdf
 // Papers, talks, positions and education come from data/. Everything else is typed below.
 #let profile = toml("/data/profile.toml")
 #let papers = toml("/data/papers.toml").papers
 #let talks = csv("/data/talks.csv", row-type: dictionary)
 #let updated = "December 2026"
 
-#let blue = rgb("#2440d4")
-#let soft = rgb("#535b73")
+// The look follows Acadennial CV by Wenhao Liao (https://typst.app/universe/package/acadennial-cv):
+// sans-serif headings on the left edge, and a serif text column set in from it.
+#let sans = "Hanken Grotesk"
+#let soft = luma(35%)
+#let years-width = 2.4cm
+#let gutter = 0.4cm
 
 #set document(title: "Curriculum Vitae: " + profile.name, author: profile.name)
 #set page(
   paper: "a4",
-  margin: (x: 2.2cm, top: 2cm, bottom: 2.2cm),
-  footer: context text(8.5pt, fill: soft)[#profile.name #h(1fr) #counter(page).display("1 / 1", both: true)],
+  margin: (x: 2.3cm, top: 2.1cm, bottom: 2.1cm),
+  footer: context align(center, text(9pt, counter(page).display())),
 )
-#set text(font: "Barlow", size: 10pt, lang: "en", fallback: false)
-#set par(leading: 0.6em, spacing: 0.75em)
-#show link: set text(fill: blue)
-#show heading.where(level: 1): it => block(above: 1.9em, below: 0.9em, sticky: true, text(13pt, weight: 600, it.body))
+#set text(font: "Alegreya", size: 10.5pt, lang: "en", fallback: false, number-type: "old-style")
+#set par(leading: 0.55em, spacing: 0.75em)
+#show link: it => underline(stroke: 0.5pt + luma(70%), offset: 2pt, it)
+#show heading.where(level: 1): it => block(above: 1.5em, below: 0.85em, sticky: true, text(12.5pt, font: sans, weight: 700, it.body))
 
-// One line of the CV: years on the left, text on the right.
-#let row(years, body) = grid(columns: (2.3cm, 1fr), column-gutter: 0.4cm, text(fill: soft, years), body)
+// One entry of the CV: years on the left, text on the right.
+#let row(years, body) = grid(columns: (years-width, 1fr), column-gutter: gutter, years, body)
+// Text and lists without years, in the same text column.
+#let column(body) = pad(left: years-width + gutter, body)
+#show list: column
 #let detail(body) = text(fill: soft, body)
 #let dash(s) = s.replace("-", "–")
+#let entry = counter("paper")
+#let numbered(body) = {
+  entry.step()
+  grid(columns: (years-width, 1fr), column-gutter: gutter, align: (right, left), context [\[#entry.display()\]], body)
+}
 
 // Turns [label](url) inside a data field into a link.
 #let linked(s) = {
@@ -39,7 +51,7 @@
 
 #let paper(p) = {
   let title = if "url" in p { link(if p.url.starts-with("/") { profile.website + p.url } else { p.url }, p.title) } else { p.title }
-  [“#title”]
+  strong(title)
   if "with" in p [ (with #p.with.join(", ", last: " and "))]
   if "venue" in p [, #emph(p.venue)]
   if "publisher" in p [, #p.publisher]
@@ -52,22 +64,23 @@
 }
 #let of(section) = papers.filter(p => p.section == section)
 
-#text(26pt, weight: 600, tracking: -0.02em, profile.name)
-#v(-0.4em)
-#grid(
+#text(22pt, font: sans, weight: 700, tracking: -0.01em, profile.name)
+#v(-0.2em)
+#pad(x: 0.8cm, grid(
   columns: (1fr, auto),
   [
+    #profile.role \
     #profile.university, #profile.lab \
     #profile.street, #profile.office \
     #profile.city, #profile.country
   ],
   align(right)[
     #link("mailto:" + profile.email, profile.email) \
+    #link(profile.website, profile.website.trim("https://", at: start)) \
     #profile.phone \
-    #link(profile.website, profile.website.trim("https://", at: start))
+    #updated
   ],
-)
-#detail(updated)
+))
 
 = Positions
 #for p in profile.positions { row(p.years, p.text) }
@@ -84,19 +97,21 @@
 }
 
 = Research Interests
+#column[
 Microeconomics, Theoretical and Empirical Industrial Organization, Auction Theory and Econometrics, Platforms and Intermediaries, Big Data, Search, Computational Economics and Finance, Insurance Economics
+]
 
 = Publications in Refereed Journals
-#for (i, p) in of("journal").enumerate(start: 1) { grid(columns: (0.7cm, 1fr), text(fill: soft)[#i.], paper(p)) }
+#for p in of("journal") { numbered(paper(p)) }
 
 = Handbook Chapters
-#for p in of("handbook") { par(paper(p)) }
+#for p in of("handbook") { numbered(paper(p)) }
 
 = Working Papers
-#for p in of("working") { par(paper(p)) }
+#for p in of("working") { numbered(paper(p)) }
 
 = Work in Progress
-#for p in of("progress") { par(paper(p)) }
+#for p in of("progress") { numbered(paper(p)) }
 
 = Grants and Awards
 - The Paris Seine Initiative Ambition Call SMCECON project, 2020–2024 (EUR 396 000 grant, co-investigator)
@@ -153,7 +168,9 @@ Microeconomics, Theoretical and Empirical Industrial Organization, Auction Theor
 #row[2005][Cooperative Game Theory, Eric Maskin, Study Center Gerzensee]
 
 = Refereeing
+#column[
 Review of Economic Studies, Management Science, International Economic Review, International Journal of Industrial Organization, Economic Journal, American Economic Journal: Microeconomics, Journal of Industrial Economics, Scandinavian Journal of Economics, B.E. Journal of Theoretical Economics, Journal of Economics & Management Strategy, Journal of Institutional and Theoretical Economics, Review of Network Economics, Swiss Journal of Economics and Statistics, Decisions in Economics and Finance, B.E. Journal of Economic Analysis and Policy, Financial Markets and Portfolio Management, Journal of Urban Economics, German Economic Review, Journal of Mathematical Economics
+]
 
 = Committees and Organization
 - Member of various recruiting committees, CY Cergy Paris Université, 2023–
@@ -177,11 +194,13 @@ Review of Economic Studies, Management Science, International Economic Review, I
 #row[1998–2001][Software Developer, Computer Sciences Department, University of Bern (part-time and summer job)]
 
 = Software Development Skills
+#column[
 Matlab (Matlab Code, MEX-extension file development with C and Fortran), Stata, Eviews, Maple, Mathematica
 
 Assembler (Intel x86 and Motorola 68000), awk, Basic (GFA Basic, Visual Basic, VB for Applications, ASP VBScript), C/C++, EViews, Fortran, HTML, Java, JavaScript, JSP, Julia (contribution to Julia standard library), Perl, PHP, PL/SQL, Python, Shell Script
 
 MS-DOS, MS-Windows, Unix (AIX, Linux, Solaris)
+]
 
 = Personal Data
 #row[Citizenship][Swiss, Hungarian]

@@ -1,7 +1,7 @@
 {{ define "main" }}
+{{ partial "title.html" . }}
 <div class="wrap">
-  {{ partial "title.html" . }}
-  <p class="lead"><a href="{{ "cv.pdf" | relURL }}">Curriculum Vitae (PDF)</a></p>
+  <p class="lead"><a class="button" href="{{ "cv.pdf" | relURL }}">Curriculum Vitae (PDF)</a></p>
 </div>
 {{ range slice (dict "title" "Positions" "rows" hugo.Data.profile.positions) (dict "title" "Education" "rows" hugo.Data.profile.education) }}
 <section class="split wrap">

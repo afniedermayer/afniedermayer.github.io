@@ -47,19 +47,26 @@
 
   const base = solve(before);
   const grid = Array.from({ length: 33 }, (_, i) => solve(i * 0.05));
-  const yc = p => 100 * (5.15 - p) / 0.95;
-  el("curve").setAttribute("d", grid.map((e, i) => `${i ? "L" : "M"}${i * 5} ${yc(e.today)}`).join(""));
+  const yc = p => 100 * (5.15 - p) / 0.95, yq = q => 100 * (1 - q / k1);
+  const curve = y => grid.map((e, i) => `${i ? "L" : "M"}${i * 5} ${y(e).toFixed(2)}`).join("");
+  el("price-curve").setAttribute("d", curve(e => yc(e.today)));
+  el("stock-curve").setAttribute("d", curve(e => yq(e.q)));
+  el("stock-area").setAttribute("d", curve(e => yq(e.q)) + "V100H0Z");
 
   const num = x => x.toFixed(2), pct = x => Math.round(100 * x) + "%";
   function draw() {
     const e = solve(el("tax").value / 100);
     el("tax-value").textContent = num(e.tax);
     el("tax-head").textContent = "Tax " + num(e.tax);
-    el("here").style.cssText = `left:${e.tax / 1.6 * 100}%;top:${yc(e.today)}%`;
+    const at = (id, y) => el(id).style.cssText = `left:${e.tax / 1.6 * 100}%;top:${y}%`;
+    at("price-dot", yc(e.today));
+    at("stock-dot", yq(e.q));
+    el("price-now").textContent = num(e.today);
+    el("stock-now").textContent = pct(e.q);
     el("p1").innerHTML = today(base, true) + today(e) + dots1(base, "old") + dots1(e, "");
     el("p2").innerHTML = tomorrow(base, true) + tomorrow(e) + dots2(base, "old") + dots2(e, "");
     el("rows").innerHTML = [
-      ["Consumers buying early", pct(base.q), pct(e.q)],
+      ["Quantity stockpiled today", pct(base.q), pct(e.q)],
       ["Price today", num(base.today), num(e.today)],
       ["Average price tomorrow", num(base.mean), num(e.mean)],
       ["If supply is short", num(base.high), num(e.high), 1],

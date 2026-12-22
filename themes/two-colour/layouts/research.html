@@ -1,5 +1,5 @@
 {{ define "main" }}
-<div class="wrap">{{ partial "title.html" . }}</div>
+{{ partial "title.html" . }}
 {{- /* The odd id is the working papers anchor of the old site, which the panic purchases paper links to. */ -}}
 {{- $sections := slice
   (dict "key" "working" "title" "Working papers" "id" "h.jo4neqhc8eei")
