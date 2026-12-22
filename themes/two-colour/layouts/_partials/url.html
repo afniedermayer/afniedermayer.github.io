@@ -1,0 +1,4 @@
+{{- /* Paths such as /papers/x.pdf also work when the site is served from a subfolder. */ -}}
+{{- $url := . -}}
+{{- if hasPrefix $url "/" }}{{ $url = strings.TrimPrefix "/" $url | relURL }}{{ end -}}
+{{- return $url -}}

@@ -17,7 +17,7 @@
       <ul class="papers">
         {{- range where hugo.Data.papers.papers "status" "ne" nil }}
         <li>
-          <h3><a href="{{ .url }}">{{ .title }}</a></h3>
+          <h3><a href="{{ partial "url.html" .url }}">{{ .title }}</a></h3>
           <p>{{ partial "authors.html" . }}{{ .status }}, <em>{{ .status_venue }}</em></p>
         </li>
         {{- end }}

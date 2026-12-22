@@ -22,6 +22,7 @@ It replaces https://andras.niedermayer.ch, so the existing paths must keep worki
 | `cv/cv.typ` | The CV. Teaching, grants, refereeing and so on are typed here |
 | `content/` | Pages in Markdown. `_index.md` holds the homepage's research interests and event |
 | `themes/two-colour/` | Templates, CSS, fonts and the homepage figure |
+| `static/papers/` | PDFs of the papers |
 | `cv/fonts/` | Barlow for Typst (the website uses the WOFF2 files in the theme) |
 
 Research interests appear twice: in `content/_index.md` and in `cv/cv.typ`.
@@ -49,6 +50,9 @@ with = ["Coauthor One"]        # leave out if single-authored
 year = 2026
 url = "https://..."            # the title links here
 ```
+
+Paper PDFs are in `static/papers/` and are linked as `url = "/papers/name.pdf"`. To publish a new version, replace the file
+and keep its name, so that existing links keep working.
 
 Optional fields: `venue`, `volume` ("23(2)"), `pages` ("59-71"), `publisher`, `previous_title`,
 `status` with `status_venue`, `links` (a list of `{ label, url }`), and `note` (Markdown links allowed).

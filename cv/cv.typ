@@ -38,7 +38,7 @@
 }
 
 #let paper(p) = {
-  let title = if "url" in p { link(p.url, p.title) } else { p.title }
+  let title = if "url" in p { link(if p.url.starts-with("/") { profile.website + p.url } else { p.url }, p.title) } else { p.title }
   [“#title”]
   if "with" in p [ (with #p.with.join(", ", last: " and "))]
   if "venue" in p [, #emph(p.venue)]

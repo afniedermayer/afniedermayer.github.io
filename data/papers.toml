@@ -13,7 +13,7 @@ volume = "119"
 pages = "172-188"
 previous_title = "Predatory Platforms"
 url = "https://www.sciencedirect.com/science/article/pii/S0899825619301435"
-links = [{ label = "working paper version", url = "https://drive.google.com/file/d/16ZZHtIzOZPnjuddmYv8d4g_3Bin96ghd/view" }]
+links = [{ label = "working paper version", url = "/papers/entry-deterring-agency.pdf" }]
 
 [[papers]]
 section = "journal"
@@ -24,8 +24,8 @@ volume = "23(2)"
 pages = "59-71"
 url = "https://www.risk.net/journal-of-computational-finance/6969676/the-standard-market-risk-model-of-the-swiss-solvency-test-an-analytic-solution"
 links = [
-  { label = "working paper version", url = "https://drive.google.com/file/d/1Zsi9albmF0uQvY0eyosiF-5jbVp_Mm4V/view" },
-  { label = "online appendix", url = "https://drive.google.com/file/d/1_Duqo8KSA4Aa7Gk7qr8SKztKDVr4Mj6L/view" },
+  { label = "working paper version", url = "/papers/swiss-solvency-test.pdf" },
+  { label = "online appendix", url = "/papers/swiss-solvency-test-appendix.pdf" },
 ]
 
 [[papers]]
@@ -38,7 +38,7 @@ volume = "108"
 pages = "20-48"
 previous_title = "Crises and Rating Agencies"
 url = "https://doi.org/10.1016/j.euroecorev.2018.05.005"
-links = [{ label = "working paper version", url = "https://drive.google.com/file/d/1cr3GK2HLlMrBXLVq7Q4ayDBrHYhCvu_v/view" }]
+links = [{ label = "working paper version", url = "/papers/rating-agencies.pdf" }]
 
 [[papers]]
 section = "journal"
@@ -49,7 +49,7 @@ year = 2018
 volume = "58"
 pages = "214-235"
 url = "http://www.sciencedirect.com/science/article/pii/S0167718716303083"
-links = [{ label = "working paper version", url = "https://drive.google.com/file/d/1Huc9ZU7o8ThQoYKMKLBPGJ8gftXtWN4X/view" }]
+links = [{ label = "working paper version", url = "/papers/rental-markets.pdf" }]
 
 [[papers]]
 section = "journal"
@@ -60,7 +60,7 @@ year = 2017
 volume = "76"
 pages = "164-171"
 url = "http://www.sciencedirect.com/science/article/pii/S0167668716303304"
-links = [{ label = "working paper version", url = "https://drive.google.com/file/d/1QMTQ2URfaK4Du4YUd6--oHyI0u1MOMtX/view" }]
+links = [{ label = "working paper version", url = "/papers/solvency-ii-reporting.pdf" }]
 
 [[papers]]
 section = "journal"
@@ -82,8 +82,8 @@ volume = "55(3)"
 pages = "765-789"
 url = "http://onlinelibrary.wiley.com/doi/10.1111/iere.12070/full"
 links = [
-  { label = "supplemental appendix", url = "https://drive.google.com/file/d/1B5z2i2KFMo3KHClrvbQggPYZyZFiRWAP/view" },
-  { label = "working paper version", url = "https://drive.google.com/file/d/1wjWpOoAcQmljyVcPruZfF05hKNF3Okub/view" },
+  { label = "supplemental appendix", url = "/papers/for-profit-search-platforms-appendix.pdf" },
+  { label = "working paper version", url = "/papers/for-profit-search-platforms.pdf" },
 ]
 note = "This paper is on the [reading list](https://www.tse-fr.eu/sites/default/files/TSE/ecole/doc/deeqa/advances_topics_in_economic_theory.pdf) of Jean Tirole’s “Topics in Industrial Organization” course at TSE."
 
@@ -106,7 +106,7 @@ year = 2013
 volume = "31(4)"
 pages = "342-353"
 url = "http://www.sciencedirect.com/science/article/pii/S0167718713000477"
-links = [{ label = "working paper version", url = "https://drive.google.com/file/d/1RVMa2hJq4Kl_HJr6WU1-LZIEFxjnkzQn/view" }]
+links = [{ label = "working paper version", url = "/papers/research-consortium.pdf" }]
 
 # --- Handbook chapters ---
 
@@ -130,7 +130,7 @@ section = "working"
 title = "Competitive Non-linear Pricing: Evidence from the French Automobile Market"
 with = ["Isis Durrmeyer", "Matt Gentry", "Art Shneyerov"]
 year = 2024
-url = "https://drive.google.com/file/d/1BQTB68gntIU6vONQu4YkCVzuebCPIKjw/view"
+url = "/papers/competitive-nonlinear-pricing.pdf"
 
 [[papers]]
 section = "working"
@@ -148,7 +148,7 @@ with = ["Simon Loertscher"]
 year = 2025
 status = "Revise & resubmit"
 status_venue = "RAND Journal of Economics"
-url = "https://drive.google.com/file/d/1XEGXKJK4SepGwwTbHSah0ONBslm8GziD/view"
+url = "/papers/transaction-fees-theory.pdf"
 
 [[papers]]
 section = "working"
@@ -157,7 +157,7 @@ with = ["Art Shneyerov", "Pai Xu"]
 year = 2025
 status = "Revise & resubmit"
 status_venue = "RAND Journal of Economics"
-url = "https://drive.google.com/file/d/11Lsp2AxGwUlynHAdKgWY2-WduXcqr25K/view"
+url = "/papers/foreclosure-auctions.pdf"
 
 [[papers]]
 section = "working"
@@ -166,14 +166,14 @@ with = ["Simon Loertscher"]
 year = 2025
 status = "Revise & resubmit"
 status_venue = "American Economic Journal: Microeconomics"
-url = "https://drive.google.com/file/d/1a5t6OPWddTXxcx2wtBg8EG-682HT5zsV/view"
+url = "/papers/percentage-fees-empirical.pdf"
 
 [[papers]]
 section = "working"
 title = "Career Concerns and Career Choice"
 with = ["Marc Blatter"]
 year = 2015
-url = "https://drive.google.com/file/d/1VMkybZRDWiCxBn11olboZLmw59nvEwFU/view"
+url = "/papers/career-concerns.pdf"
 
 # --- Work in progress ---
 
