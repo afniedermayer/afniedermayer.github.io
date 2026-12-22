@@ -15,4 +15,15 @@
   {{- with .links }}
   <p class="links">{{ range . }}<a href="{{ partial "url.html" .url }}">{{ strings.FirstUpper .label }}</a>{{ end }}</p>
   {{- end }}
+  {{- if or .abstract .figure }}
+  <details>
+    <summary>Abstract{{ if .figure }} and interactive figure{{ end }}</summary>
+    {{- with .abstract }}
+    <p>{{ . }}</p>
+    {{- end }}
+    {{- with .figure }}
+    {{ partial (printf "%s-figure.html" .) $ }}
+    {{- end }}
+  </details>
+  {{- end }}
 </li>

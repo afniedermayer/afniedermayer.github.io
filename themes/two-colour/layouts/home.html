@@ -4,7 +4,12 @@
     <div>
       <h1>{{ .Title }}</h1>
       <p class="role">{{ $p.role }}, <span class="nb">{{ $p.university }}</span> ({{ $p.lab }})</p>
-      <p class="contact"><a href="mailto:{{ $p.email }}">{{ $p.email }}</a></p>
+      <p class="contact"><a href="mailto:{{ $p.work_email }}">{{ $p.work_email }}</a><br><a href="mailto:{{ $p.email }}">{{ $p.email }}</a></p>
+      <ul class="profiles">
+        {{- range $p.profiles }}
+        <li><a href="{{ .url }}" rel="me">{{ .label }}</a></li>
+        {{- end }}
+      </ul>
     </div>
     {{- $photo := resources.Get "portrait.jpg" }}
     {{- $large := $photo.Resize "1280x webp q82" }}{{ $small := $photo.Resize "640x webp q82" }}

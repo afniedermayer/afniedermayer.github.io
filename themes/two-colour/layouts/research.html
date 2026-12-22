@@ -17,3 +17,10 @@
 </section>
 {{ end }}
 {{ end }}
+{{ define "scripts" }}
+{{- range where hugo.Data.papers.papers "figure" "ne" nil }}
+{{- with resources.Get (printf "js/%s-figure.js" .figure) | minify | fingerprint }}
+<script src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" defer></script>
+{{- end }}
+{{- end }}
+{{ end }}

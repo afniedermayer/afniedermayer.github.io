@@ -37,6 +37,7 @@
     {{ .street }}, {{ .office }}<br>
     {{ .city }}, {{ .country }}<br>
     <a href="tel:{{ replace .phone " " "" }}">{{ .phone }}</a><br>
+    <a href="mailto:{{ .work_email }}">{{ .work_email }}</a><br>
     <a href="mailto:{{ .email }}">{{ .email }}</a>
   </address>
   {{- end }}

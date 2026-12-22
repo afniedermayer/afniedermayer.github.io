@@ -1,0 +1,39 @@
+<div class="figure" id="foreclosure">
+  <h4>When the lender is both seller and buyer</h4>
+  <p>The lender receives the auction price only up to the judgment amount, which is essentially what the borrower owes. A lender with a low value for the property acts as a seller, and its maximum bid works like a reserve price. A lender with a high value acts as a buyer. In between, lenders bid exactly the judgment amount.</p>
+  <p>If the lender knows more about the property’s quality than the brokers do, its bid is also a signal. Bids just below and just above the judgment amount then disappear, and brokers buy less often when the lender bids exactly that amount.</p>
+  <div class="panels">
+    <figure>
+      <figcaption>Lender’s maximum bid</figcaption>
+      <svg class="plot" id="fc-bids" viewBox="0 0 100 100" preserveAspectRatio="none" role="img" aria-label="The lender’s maximum bid for each value it attaches to the property"></svg>
+      <p class="axis">Lender’s value for the property</p>
+    </figure>
+    <figure>
+      <figcaption>Probability that a broker buys</figcaption>
+      <svg class="plot" id="fc-sales" viewBox="0 0 100 100" preserveAspectRatio="none" role="img" aria-label="The probability that a broker buys for each maximum bid of the lender"></svg>
+      <p class="axis">Lender’s maximum bid</p>
+    </figure>
+  </div>
+  <ul class="key">
+    <li><i class="k-cost"></i>Lender acts as seller</li>
+    <li><i class="k-bunch"></i>Bids the judgment amount</li>
+    <li><i class="k-value"></i>Lender acts as buyer</li>
+    <li><i class="k-old"></i>Uninformed lender</li>
+    <li><i class="k-level"></i>Judgment amount</li>
+  </ul>
+  <div class="control">
+    <div class="slider">
+      <label for="fc-info">Lender’s private information: <span id="fc-info-value"></span></label>
+      <input id="fc-info" type="range" min="0" max="100" step="10" value="100">
+    </div>
+    <div class="slider">
+      <label for="fc-debt">Judgment amount: <span id="fc-debt-value"></span></label>
+      <input id="fc-debt" type="range" min="130" max="190" step="5" value="160">
+    </div>
+  </div>
+  <table>
+    <thead><tr><td></td><th scope="col">Uninformed</th><th scope="col">Shown</th></tr></thead>
+    <tbody id="fc-rows"></tbody>
+  </table>
+  <p class="hint">Illustrative numbers with three brokers. Private information of 0 means that the lender’s signal tells brokers nothing about their own value, and 1 is the strongest dependence.</p>
+</div>

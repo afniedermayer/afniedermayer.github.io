@@ -14,6 +14,7 @@ pages = "172-188"
 previous_title = "Predatory Platforms"
 url = "https://www.sciencedirect.com/science/article/pii/S0899825619301435"
 links = [{ label = "working paper version", url = "/papers/entry-deterring-agency.pdf" }]
+abstract = "We provide a model in which an intermediary can choose between wholesale or agency. The possibility that buyers and sellers transact directly limits his market power and, thus, creates incentives for him to deter the emergence of bilateral exchanges. In equilibrium, the intermediary chooses agency and thereby pre-empts the emergence of a competing bilateral exchange if the matching technology of the competing exchange is sufficiently efficient. For symmetric Pareto distributions, whenever agency is chosen in equilibrium, consumer and social surplus decrease while listing and transaction prices tend to increase. The predictions of our model are broadly consistent with empirical evidence."
 
 [[papers]]
 section = "journal"
@@ -27,6 +28,7 @@ links = [
   { label = "working paper version", url = "/papers/swiss-solvency-test.pdf" },
   { label = "online appendix", url = "/papers/swiss-solvency-test-appendix.pdf" },
 ]
+abstract = "The full standard model of the Swiss Solvency Test requires a Monte Carlo simulation to calculate the regulatory target capital. This paper derives an alternative Fast Fourier transform based computational approach for calculating the target capital of the Swiss Solvency Test that is more than 600 times faster than a Monte Carlo simulation. We also show that the relative computational error of our approach is much smaller than that of the Saddlepoint Approximation method: the error of our approach is less than 10⁻⁸, whereas for the Saddlepoint Approach it can be as large as 24% for the numerical examples we consider. Our algorithm is relevant for applications requiring both speed and precision, such as multi-period Swiss Solvency Test analysis, portfolio optimization, and more generally also for non-Swiss insurers’ various economic asset and liability management applications where the expected shortfall of assets’ and liabilities’ fluctuations needs to be calculated in a fast and precise way."
 
 [[papers]]
 section = "journal"
@@ -39,6 +41,7 @@ pages = "20-48"
 previous_title = "Crises and Rating Agencies"
 url = "https://doi.org/10.1016/j.euroecorev.2018.05.005"
 links = [{ label = "working paper version", url = "/papers/rating-agencies.pdf" }]
+abstract = "We analyze a certification intermediary’s incentives to distort ratings in a model with a monopolistic profit maximizing certification intermediary, a continuum of heterogeneous sellers, and a competitive market of risk-neutral buyers. The value of a seller’s good is known to the seller and observable by the certifier, but not by buyers. Sellers can choose to get a rating. The certification intermediary can reveal a signal of arbitrary precision about the quality of the good. In contrast to the existing literature, we allow aggregate uncertainty. As in the existing literature, one rating class is optimal. However, the certification intermediary does not choose a socially optimal cutoff: the certifier is more likely to be too lenient if the distribution of aggregate uncertainty has a lower mean, a higher variance, and is more left skewed. It is more likely to be too strict if the opposite holds."
 
 [[papers]]
 section = "journal"
@@ -50,6 +53,7 @@ volume = "58"
 pages = "214-235"
 url = "http://www.sciencedirect.com/science/article/pii/S0167718716303083"
 links = [{ label = "working paper version", url = "/papers/rental-markets.pdf" }]
+abstract = "We develop a dynamic search equilibrium model of rental markets with brokerage fees. An endogenous mass of landlords and tenants is active in the search market. While the mass of entering tenants is exogenous, the mass of entering landlords is endogenously determined by the rate at which apartments become vacant. Brokerage fees paid by tenants are used as a device to screen short term and long term tenants. We analyze a policy that requires fees to be paid by landlords. Such a policy decreases efficiency by preventing efficient screening, but also increases turnover and hence efficiency in the search market. We further provide empirically testable implications of our theory."
 
 [[papers]]
 section = "journal"
@@ -61,6 +65,7 @@ volume = "76"
 pages = "164-171"
 url = "http://www.sciencedirect.com/science/article/pii/S0167668716303304"
 links = [{ label = "working paper version", url = "/papers/solvency-ii-reporting.pdf" }]
+abstract = "Depending on the current risk exposure of an insurance company, the impact of buying an additional unit of a fund on an insurer’s overall Solvency II capital charges, i.e., the Solvency Capital Requirement (SCR), will differ. We call this impact the fund’s SCR contribution and show in which boundaries it lies if only the fund’s aggregate sub-SCR figures are known but not the risk exposures of the insurance company buying the fund. The upper bound of this range, the worst case SCR contribution, can be used as a conservative measure to assess a fund’s Solvency II risk contributions or to assign them to different Solvency II risk categories. We believe that providing funds’ worst case SCR contributions can be useful information to insurance companies when screening from a broad investment universe."
 
 [[papers]]
 section = "journal"
@@ -71,6 +76,7 @@ volume = "14(1)"
 pages = "1-44"
 url = "http://www.degruyter.com/view/j/rne.2015.14.issue-1/rne-2015-0006/rne-2015-0006.xml"
 links = [{ label = "working paper version", url = "http://www.sfbtr15.de/uploads/media/523SFB.pdf" }]
+abstract = "We consider a software vendor first selling a monopoly platform and then an application running on this platform. He may face competition by an entrant in the applications market. The platform monopolist can benefit from competition for three reasons. First, his profits from the platform increase. Second, competition serves as a credible commitment to lower prices for applications. Third, higher expected product variety may lead to higher demand for his application. Results carry over to non-software platforms and, partially, to upstream and downstream firms. The model also explains why Microsoft Office is priced significantly higher than Microsoft’s operating system."
 
 [[papers]]
 section = "journal"
@@ -86,6 +92,7 @@ links = [
   { label = "working paper version", url = "/papers/for-profit-search-platforms.pdf" },
 ]
 note = "This paper is on the [reading list](https://www.tse-fr.eu/sites/default/files/TSE/ecole/doc/deeqa/advances_topics_in_economic_theory.pdf) of Jean Tirole’s “Topics in Industrial Organization” course at TSE."
+abstract = "We consider optimal pricing by a profit-maximizing platform running a dynamic search and matching market. Buyers and sellers enter in cohorts over time, meet and bargain under private information. The optimal centralized mechanism, which involves posting a bid-ask spread, can be decentralized through participation fees charged by the intermediary to both sides. The sum of buyers’ and sellers’ fees equals the sum of inverse hazard rates of the marginal types and their ratio equals the ratio of buyers’ and sellers’ bargaining weights. We also show that a monopolistic intermediary in a search market may be welfare enhancing."
 
 [[papers]]
 section = "journal"
@@ -96,6 +103,7 @@ volume = "31(6)"
 pages = "714-722"
 url = "http://www.sciencedirect.com/science/article/pii/S0167718713000775"
 links = [{ label = "working paper version", url = "http://ideas.repec.org/p/ube/dpvwib/dp0707.html" }]
+abstract = "We consider a firm A initially owning a software platform (e.g. operating system) and an application for this platform. The specific knowledge of another firm B is needed to make the platform successful by creating a further application. When B’s application is completed, A has incentives to expropriate the rents. Netscape claimed e.g. that this was the case with its browser running on MS Windows. We will argue that open sourcing or standardizing the platform is a warranty for B against expropriation of rents. The different pieces of software are considered as assets in the sense of the property rights literature (see Hart and Moore (Journal of Political Economy, 1990)). Two cases of joint ownership are considered beyond the standard cases of integration and non-integration: platform standardization (both parties can veto changes) and open source (no veto rights). In line with the literature, the more important a party’s specific investments the more rights it should have. In contrast to Hart and Moore, however, joint ownership can be optimal in our setting. Open source is optimal if investments in the applications are more important than in the platform. The results are driven by the fact that in our model firms invest in physical (and not in human) capital and that there is non-rivalry in consumption for software."
 
 [[papers]]
 section = "journal"
@@ -107,6 +115,7 @@ volume = "31(4)"
 pages = "342-353"
 url = "http://www.sciencedirect.com/science/article/pii/S0167718713000477"
 links = [{ label = "working paper version", url = "/papers/research-consortium.pdf" }]
+abstract = "Inter-firm R&D collaborations through contractual arrangements have become increasingly popular, but in many cases they are broken up without any joint discovery. We provide a rationale for the breakup date in R&D collaboration agreements. More specifically, we consider a research consortium initiated by a firm A with a firm B. B has private information about whether it is committed to the project or a free-rider. We show that under fairly general conditions, a breakup date in the contract is a (second-best) optimal screening device for firm A to screen out free-riders. With the additional constraint of renegotiation proofness, A can only partially screen out free-riders: entry by some free-riders makes sure that A does not have an incentive to renegotiate the contract ex post. We also propose empirical strategies for identifying the three likely causes of a breakup date: adverse selection, moral hazard, and project non-viability."
 
 # --- Handbook chapters ---
 
@@ -122,6 +131,7 @@ links = [
   { label = "working paper version", url = "http://ideas.repec.org/p/ube/dpvwib/dp0701.html" },
   { label = "provided software", url = "https://github.com/afniedermayer/fast_critical_line_algorithm" },
 ]
+abstract = "We provide a Matlab quadratic optimization tool based on Markowitz’s critical line algorithm that significantly outperforms standard software packages and a recently developed operations research algorithm. As an illustration: For a 2000 asset universe our method needs less than a second to compute the whole frontier whereas the quickest competitor needs several hours. This paper can be considered as a didactic alternative to the critical line algorithm such as presented by Markowitz and treats all steps required by the algorithm explicitly. Finally, we present a benchmark of different optimization algorithms’ performance."
 
 # --- Working papers ---
 
@@ -132,6 +142,7 @@ with = ["Isis Durrmeyer", "Matt Gentry", "Art Shneyerov"]
 year = 2024
 previous_title = "Competitive Non-linear Pricing: Evidence from the French Automobile Market"
 url = "/papers/product-line-pricing.pdf"
+abstract = "We develop a new empirical model of market equilibrium with horizontal and vertical product differentiation. Our model is a combination of Berry, Levinsohn, and Pakes (1995)’s discrete choice model and an extension of Rochet and Stole (2002)’s nonlinear pricing (or second-degree price discrimination) theory to multiproduct firms. We propose a new method to identify demand and supply primitives. This methodology leverages the rich theoretical framework and provides identification of the parameters of interest under very mild assumptions on functional forms. We apply our new methodology to the French automobile market and measure the importance of second-degree price discrimination."
 
 [[papers]]
 section = "working"
@@ -150,6 +161,7 @@ year = 2025
 status = "Revise & resubmit"
 status_venue = "RAND Journal of Economics"
 url = "/papers/transaction-fees-theory.pdf"
+abstract = "Transaction fees and taxes fare prominently in policy debates. We derive optimal transaction fees as the solution to a pricing problem faced by intermediaries and show that no mechanism performs better. We show that a higher elasticity of supply and a larger weight on the intermediary’s profits lead to higher fees. Counterintuitively, more elastic demand may increase fees. We show that extreme value theory implies asymptotic optimality of linear fees in thin markets. Our theoretical results fit empirical observations in several industries with intermediaries."
 
 [[papers]]
 section = "working"
@@ -159,6 +171,8 @@ year = 2025
 status = "Revise & resubmit"
 status_venue = "RAND Journal of Economics"
 url = "/papers/foreclosure-auctions.pdf"
+figure = "foreclosure"
+abstract = "We develop a novel theory of real estate foreclosure auctions, which have the special feature that the lender acts as a seller for low prices and as a buyer for high prices. The theory yields several empirically testable predictions in relation to the strategic behavior of agents when the lender has a private signal about the quality of the property. Using novel data from Palm Beach County (FL, US), we find evidence that the lender has a private signal about quality. Asymmetric information is found to be relevant in the two applications of our theory we investigate: mortgage securitization and integrated lenders."
 
 [[papers]]
 section = "working"
@@ -168,6 +182,7 @@ year = 2025
 status = "Revise & resubmit"
 status_venue = "American Economic Journal: Microeconomics"
 url = "/papers/percentage-fees-empirical.pdf"
+abstract = "This paper estimates the cost of using simple percentage fees rather than optimal pricing using data for real estate transactions. This counterfactual analysis shows that intermediaries using a percentage fee achieve more than 99 percent of optimal pricing. Our results imply that for all practical intents and purposes, percentage fees can be assumed to be optimal when analyzing brokerage in thin markets. Arguments based on extreme value theory provide an explanation for why simplicity and optimality may be well aligned in thin markets. We also use our structural estimates for two additional counterfactuals: fee regulation and transfer taxes."
 
 [[papers]]
 section = "working"
@@ -175,6 +190,7 @@ title = "Career Concerns and Career Choice"
 with = ["Marc Blatter"]
 year = 2015
 url = "/papers/career-concerns.pdf"
+abstract = "In many industries workers face a choice between high and low visibility jobs. The former let all potential employers observe performance, the latter only the current employer. This paper argues that workers getting a positive initial signal about their talent are willing to incur costs to work in high visibility jobs in order to avoid a hold up problem with the current employer in the second period. We show that workers’ ability to choose jobs and to observe an initial signal about talent reverses predictions by standard models. In particular, (i) workers may exert less effort in high visibility jobs in a career concerns setup and (ii) firms may invest more in general human capital in more visible jobs."
 
 # --- Work in progress ---
 

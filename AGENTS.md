@@ -55,7 +55,8 @@ Paper PDFs are in `static/papers/` and are linked as `url = "/papers/name.pdf"`.
 and keep its name, so that existing links keep working.
 
 Optional fields: `venue`, `volume` ("23(2)"), `pages` ("59-71"), `publisher`, `previous_title`,
-`status` with `status_venue`, `links` (a list of `{ label, url }`), and `note` (Markdown links allowed).
+`status` with `status_venue`, `links` (a list of `{ label, url }`), `note` (Markdown links allowed),
+`abstract`, and `figure`. The abstract is folded away on the research page. Copy it from the paper, never write one.
 A paper with a `status` is also listed on the homepage. When it is published, change `section` to
 `"journal"`, fill in `venue`, `volume` and `pages`, and delete `status` and `status_venue`.
 
@@ -79,3 +80,12 @@ Then update the date (`updated`) in `cv/cv.typ` and rebuild the CV.
 "Rational panic purchases are caused by low and uncertain future prices". The parameters are illustrative.
 They were chosen so that demand minus supply falls in the early-purchase quantity at every tax rate
 on the slider, which makes the equilibrium unique. Check this again if you change a parameter.
+
+## Interactive figures on the research page
+
+`figure = "name"` in a paper's block adds `_partials/name-figure.html` below its abstract and loads `assets/js/name-figure.js`.
+Colours are shared by all figures: demand or buyer `--demand` (blue), supply or seller `--supply` (orange), thin lines for the
+case without the change.
+
+`foreclosure-figure.js` solves the equilibrium of Propositions 3 to 5 of "Foreclosure Auctions" with illustrative parameters.
+The conditions they must satisfy are at the top of the file. Check them again if you change a parameter.
