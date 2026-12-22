@@ -110,7 +110,7 @@ links = [
   { label = "supplemental appendix", url = "/papers/for-profit-search-platforms-appendix.pdf" },
   { label = "working paper version", url = "/papers/for-profit-search-platforms.pdf" },
 ]
-note = "This paper is on the [reading list](/papers/tirole-reading-list-2014.pdf) of Jean Tirole’s “Topics in Industrial Organization” course at TSE."
+note = "Starred on the [reading list](/papers/tirole-reading-list-2014.pdf) of Jean Tirole’s “Topics in Industrial Organization” course at TSE (fall 2014)."
 abstract = "We consider optimal pricing by a profit-maximizing platform running a dynamic search and matching market. Buyers and sellers enter in cohorts over time, meet and bargain under private information. The optimal centralized mechanism, which involves posting a bid-ask spread, can be decentralized through participation fees charged by the intermediary to both sides. The sum of buyers’ and sellers’ fees equals the sum of inverse hazard rates of the marginal types and their ratio equals the ratio of buyers’ and sellers’ bargaining weights. We also show that a monopolistic intermediary in a search market may be welfare enhancing."
 
 [[papers]]
@@ -156,6 +156,13 @@ links = [
 abstract = "We provide a Matlab quadratic optimization tool based on Markowitz’s critical line algorithm that significantly outperforms standard software packages and a recently developed operations research algorithm. As an illustration: For a 2000 asset universe our method needs less than a second to compute the whole frontier whereas the quickest competitor needs several hours. This paper can be considered as a didactic alternative to the critical line algorithm such as presented by Markowitz and treats all steps required by the algorithm explicitly. Finally, we present a benchmark of different optimization algorithms’ performance."
 
 # --- Working papers ---
+
+[[papers]]
+section = "working"
+title = "Informative Price Recommendations and Competition Policy in the Age of Artificial Intelligence"
+themes = ["Pricing", "Platforms and intermediaries"]
+with = ["Peter Vida"]
+year = 2026
 
 [[papers]]
 section = "working"

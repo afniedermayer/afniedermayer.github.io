@@ -131,7 +131,7 @@
 
 = Research Interests
 #column[
-Microeconomics, Theoretical and Empirical Industrial Organization, Auction Theory and Econometrics, Platforms and Intermediaries, Big Data, Search, Computational Economics and Finance, Insurance Economics
+Microeconomics, Theoretical and Empirical Industrial Organization, Auction Theory and Econometrics, Platforms and Intermediaries, Information Design, Personalized Pricing, Artificial Intelligence and Competition Policy, Big Data, Search, Computational Economics and Finance, Insurance Economics
 ]
 
 = Publications in Refereed Journals
@@ -147,6 +147,7 @@ Microeconomics, Theoretical and Empirical Industrial Organization, Auction Theor
 #for p in of("progress") { numbered(paper(p)) }
 
 = Grants and Awards
+- Agence Nationale de la Recherche (ANR), project THINMARKETS: Thin Markets, Platforms, and Auctions, 2026–2030 (EUR 249 700 total funding, scientific coordinator, with Régis Renault and Xavier Lambin, CY Cergy Paris Université and ESSEC Business School)
 - The Paris Seine Initiative Ambition Call SMCECON project, 2020–2024 (EUR 396 000 grant, co-investigator)
 - Labex MME-DII Chaire d’Excellence, Cergy Paris Université, 2019–2023 (EUR 40 000 grant, sole recipient)
 - Funding by the “Deutsche Forschungsgemeinschaft” through “Sonderforschungsbereich Transregio 15” (Governance and The Efficiency of Economic Systems)
@@ -166,6 +167,7 @@ Microeconomics, Theoretical and Empirical Industrial Organization, Auction Theor
 }
 
 = Teaching
+#row[2026][Challenge Data (undergraduate course, in French, with Stefania Marcassa, CY Cergy Paris Université)]
 #row[2026–][#link("https://cours.cyu.fr/course/view.php?id=3083")[Business Economics] (undergraduate course, in English, with Peter Vida, CY Cergy Paris Université)]
 #row[2026–][#link("https://e-campus.sciencespo-saintgermainenlaye.fr/course/view.php?id=1254")[Méthodes Politiques Économiques 2] (in French, Sciences Po Saint-Germain-en-Laye)]
 #row[2025–][#link("https://e-campus.sciencespo-saintgermainenlaye.fr/course/view.php?id=1012")[Industrial Organization] (in English, Sciences Po Saint-Germain-en-Laye)]
@@ -185,6 +187,9 @@ Microeconomics, Theoretical and Empirical Industrial Organization, Auction Theor
 #row[2004][Intermediate Microeconomics (TA)]
 #row[2003][Theory of the Firm (TA)]
 #row[2003][Principles Microeconomics (TA)]
+
+= Current PhD Supervision
+- Yuxuan Xu (thesis supervisor), PhD in Economics, ESSEC Business School and CY Cergy Paris Université, ongoing
 
 = Dissertations Advised (PhD and Habilitation)
 - Dennis Rickert (coordinator and member of jury), Habilitation à Diriger des Recherches (HDR) at CY Cergy Paris Université, September 2025, position: Associate Professor at MINES ParisTech PSL Research University
@@ -209,7 +214,7 @@ Review of Economic Studies, Management Science, International Economic Review, I
 = Committees and Organization
 - Member of various recruiting committees, CY Cergy Paris Université, 2023–
 - Member of various tenure committees and external evaluator for tenure-track pre-evaluation committees, CY Cergy Paris Université and MINES Paris, PSL University, 2020–
-- Co-organizer of Paris IO Day 2026 (with Marie-Laure Allain, Philippe Gagnepain, Daniel Herrera, and Régis Renault)
+- Member of the scientific committee of Paris IO Day 2026 (with Marie-Laure Allain, Philippe Gagnepain, Daniel Herrera, and Régis Renault)
 - Co-organizer of Paris IO Day 2024 (with Philippe Gagnepain, Daniel Herrera, and Régis Renault)
 - Organizer of the Empirical Industrial Organization Workshop with a Focus on Auctions and Price Discrimination (July 2024)
 - Organizer of the Symposium in honor of Winand Emons on the occasion of his retirement (2023)
