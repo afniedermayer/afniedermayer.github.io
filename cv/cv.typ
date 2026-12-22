@@ -15,7 +15,7 @@
   footer: context text(8.5pt, fill: soft)[#profile.name #h(1fr) #counter(page).display("1 / 1", both: true)],
 )
 #set text(font: "Barlow", size: 10pt, lang: "en", fallback: false)
-#set par(leading: 0.6em, spacing: 0.95em)
+#set par(leading: 0.6em, spacing: 0.75em)
 #show link: set text(fill: blue)
 #show heading.where(level: 1): it => block(above: 1.9em, below: 0.9em, sticky: true, text(13pt, weight: 600, it.body))
 
