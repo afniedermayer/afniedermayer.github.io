@@ -85,8 +85,10 @@ on the slider, which makes the equilibrium unique. Check this again if you chang
 ## Interactive figures on the research page
 
 `figure = "name"` in a paper's block adds `_partials/name-figure.html` below its abstract and loads `assets/js/name-figure.js`.
+The panic purchases figure is also on the homepage, from the same files.
 Colours are shared by all figures: demand or buyer `--demand` (blue), supply or seller `--supply` (orange), dashed lines for the
 case without the change.
 
 `foreclosure-figure.js` solves the equilibrium of Propositions 3 to 5 of "Foreclosure Auctions" with illustrative parameters.
-The conditions they must satisfy are at the top of the file. Check them again if you change a parameter.
+It assumes that brokers who would not buy at the judgment amount do not bid above it;
+without that, the upper end of the bunching range needs another indifference condition. The conditions they must satisfy are at the top of the file. Check them again if you change a parameter.

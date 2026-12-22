@@ -15,7 +15,7 @@
     {{- $large := $photo.Resize "1280x webp q82" }}{{ $small := $photo.Resize "640x webp q82" }}
     <img src="{{ $large.RelPermalink }}" srcset="{{ $small.RelPermalink }} 640w, {{ $large.RelPermalink }} 1280w" sizes="(max-width: 48rem) 100vw, 42vw" width="{{ $large.Width }}" height="{{ $large.Height }}" alt="Portrait of {{ $p.name }}">
   </header>
-{{ partial "panic-figure.html" . }}
+{{ partial "panic-figure.html" (dict "home" true) }}
   <section class="split wrap">
     <h2>Papers under revision</h2>
     <div>

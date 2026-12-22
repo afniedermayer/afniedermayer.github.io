@@ -1,9 +1,13 @@
-{{- $paper := index (where hugo.Data.papers.papers "title" "Rational panic purchases are caused by low and uncertain future prices") 0 -}}
-  <section class="market wrap" aria-labelledby="market-title">
+{{- /* On the homepage called with (dict "home" true), on the research page with the paper. */ -}}
+{{- $home := .home -}}
+{{- $paper := index (where hugo.Data.papers.papers "figure" "panic") 0 -}}
+  <div class="market{{ if $home }} wrap{{ end }}">
     <div>
-      <h2 id="market-title">When a tax cut raises prices</h2>
+      {{ if $home }}<h2>{{ else }}<h4>{{ end }}When a tax cut raises prices{{ if $home }}</h2>{{ else }}</h4>{{ end }}
       <p>Consumers can stockpile today or wait until tomorrow, when supply may turn out short. Cutting the tax in both periods makes waiting riskier: tomorrow’s price falls if supply is ample, but not if it is short. Risk-averse consumers rush to buy early, and prices can rise in both periods.</p>
+      {{- if $home }}
       <p>From <a href="{{ partial "url.html" $paper.url }}">{{ $paper.title }}</a></p>
+      {{- end }}
     </div>
     <div class="figure">
       <div class="panels with-tax">
@@ -56,4 +60,4 @@
       </table>
       <p class="hint">Illustrative numbers. The cost per unit is 1, and quantities are shares of all consumers. The equilibrium is unique at every tax rate shown.</p>
     </div>
-  </section>
+  </div>

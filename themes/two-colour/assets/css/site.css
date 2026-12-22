@@ -132,19 +132,25 @@ h2 { font-size: 1.625rem; }
 .papers h3 a:hover { text-decoration: underline 2px; }
 .papers p { margin-top: .25rem; max-width: 46rem; }
 .papers p, .years p { color: var(--soft); }
-.papers .links { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .6rem; }
-.papers summary { width: fit-content; margin-top: .6rem; color: var(--blue); font-weight: 500; cursor: pointer; }
+/* The parts of <details> join the row of buttons, so that its text opens below all of them */
+.more-on { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .75rem; margin-top: .6rem; }
+.more-on details { display: contents; }
+.more-on details::details-content { order: 1; flex: 0 0 100%; }
+.more-on details:not([open])::details-content { display: none; }
+.papers summary { color: var(--blue); font-weight: 500; cursor: pointer; }
 .papers summary:hover { text-decoration: underline; text-underline-offset: .2em; }
-.papers details > p { margin-top: .5rem; color: var(--ink); }
+.papers details > p { margin-top: 0; color: var(--ink); }
 .papers .figure { margin-block: 2rem 1rem; }
-.papers .figure h4 { font-size: 1.125rem; }
-.papers .figure > p:not(.hint) { margin-top: .5rem; color: var(--ink); }
+.papers h4 { font-size: 1.125rem; }
+.papers .market { display: block; padding: 0; margin-block: 2rem 1rem; }
+.papers .market .figure { margin-block: 1.5rem 1rem; }
+.papers :is(.figure > p, .market > div > p):not(.hint) { margin-top: .5rem; color: var(--ink); }
 .papers .figure .panels { margin-top: 1.5rem; }
 .papers .figure .slider { grid-template-columns: 17rem 1fr; margin: 0; }
 .papers .figure table { margin-top: 1rem; }
 .papers .figure .hint { margin-top: 1rem; font-size: .9375rem; }
-.papers .links a, .button { padding: .3rem .8rem; border: 1px solid var(--blue); border-radius: 1rem; font-size: .9375rem; line-height: 1.4; text-decoration: none; }
-.papers .links a:hover, .button:hover { background: var(--blue); color: var(--paper); }
+.more-on > a, .button { padding: .3rem .8rem; border: 1px solid var(--blue); border-radius: 1rem; font-size: .9375rem; line-height: 1.4; text-decoration: none; }
+.more-on > a:hover, .button:hover { background: var(--blue); color: var(--paper); }
 .more { margin-top: 1.75rem; }
 .lead { padding-top: 2.5rem; }
 .button { display: inline-block; padding: .65rem 1.3rem; border-radius: 1.6rem; background: var(--blue); color: var(--paper); font-weight: 700; font-size: 1.0625rem; }

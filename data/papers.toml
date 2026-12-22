@@ -91,7 +91,7 @@ links = [
   { label = "supplemental appendix", url = "/papers/for-profit-search-platforms-appendix.pdf" },
   { label = "working paper version", url = "/papers/for-profit-search-platforms.pdf" },
 ]
-note = "This paper is on the [reading list](https://web.archive.org/web/20240720023419/https://www.tse-fr.eu/sites/default/files/TSE/ecole/doc/deeqa/advances_topics_in_economic_theory.pdf) of Jean Tirole’s “Topics in Industrial Organization” course at TSE."
+note = "This paper is on the [reading list](/papers/tirole-reading-list-2014.pdf) of Jean Tirole’s “Topics in Industrial Organization” course at TSE."
 abstract = "We consider optimal pricing by a profit-maximizing platform running a dynamic search and matching market. Buyers and sellers enter in cohorts over time, meet and bargain under private information. The optimal centralized mechanism, which involves posting a bid-ask spread, can be decentralized through participation fees charged by the intermediary to both sides. The sum of buyers’ and sellers’ fees equals the sum of inverse hazard rates of the marginal types and their ratio equals the ratio of buyers’ and sellers’ bargaining weights. We also show that a monopolistic intermediary in a search market may be welfare enhancing."
 
 [[papers]]
@@ -147,6 +147,7 @@ abstract = "We develop a new empirical model of market equilibrium with horizont
 [[papers]]
 section = "working"
 title = "Rational panic purchases are caused by low and uncertain future prices"
+figure = "panic"
 venue = "SSRN Working Paper"
 year = 2025
 previous_title = "Rational panic purchases during crises"

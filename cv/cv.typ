@@ -64,6 +64,7 @@
   grid(columns: (0.8cm, 1fr), context [#entry.display().], body)
 }
 
+#let full(url) = if url.starts-with("/") { profile.website + url } else { url }
 // Turns [label](url) inside a data field into a link.
 #let linked(s) = {
   let rest = s
@@ -71,14 +72,14 @@
     let m = rest.match(regex("\[([^\]]+)\]\(([^)]+)\)"))
     if m == none { break }
     rest.slice(0, m.start)
-    link(m.captures.at(1), m.captures.at(0))
+    link(full(m.captures.at(1)), m.captures.at(0))
     rest = rest.slice(m.end)
   }
   rest
 }
 
 #let paper(p) = {
-  let title = if "url" in p { link(if p.url.starts-with("/") { profile.website + p.url } else { p.url }, p.title) } else { p.title }
+  let title = if "url" in p { link(full(p.url), p.title) } else { p.title }
   strong(title)
   if "with" in p [ (with #p.with.join(", ", last: " and "))]
   if "venue" in p [, #emph(p.venue)]
