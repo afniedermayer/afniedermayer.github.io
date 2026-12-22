@@ -6,6 +6,8 @@ title: Teaching
 
 ### Microeconomics
 
+With Eric Danan (THEMA, CY Cergy Paris Université)
+
 - [Course website](https://sites.google.com/view/microeconomics-cyu-2026)
 
 ### Empirical Industrial Organization

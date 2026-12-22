@@ -101,7 +101,7 @@ Microeconomics, Theoretical and Empirical Industrial Organization, Auction Theor
 = Grants and Awards
 - The Paris Seine Initiative Ambition Call SMCECON project, 2020–2024 (EUR 396 000 grant, co-investigator)
 - Labex MME-DII Chaire d’Excellence, Cergy Paris Université, 2019–2023 (EUR 40 000 grant, sole recipient)
-- Funding by the “Deutsche Forschungsgesellschaft” through “Sonderforschungsbereich Transregio 15” (Governance and The Efficiency of Economic Systems)
+- Funding by the “Deutsche Forschungsgemeinschaft” through “Sonderforschungsbereich Transregio 15” (Governance and The Efficiency of Economic Systems)
 - Swiss National Science Foundation Grant PBBE1-121057 for Young Researchers
 - NET Institute Summer Research Grant 2008 (#link("https://www.netinst.org")[www.netinst.org]), Informational Hold-Up and Open Source Software Development
 
