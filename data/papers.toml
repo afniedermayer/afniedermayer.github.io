@@ -1,11 +1,22 @@
 # Papers for /research, the homepage and the CV. Shown in this order within each section.
 # See AGENTS.md for the fields. Never guess a bibliographic detail: leave the field out.
 
+# Themes of the research map, in this order. A paper's first theme is its main one.
+themes = [
+  "Pricing",
+  "Platforms and intermediaries",
+  "Search",
+  "Auctions",
+  "Contracts, careers and R&D",
+  "Finance and insurance",
+]
+
 # --- Publications in refereed journals ---
 
 [[papers]]
 section = "journal"
 title = "Entry-Deterring Agency"
+themes = ["Platforms and intermediaries"]
 with = ["Simon Loertscher"]
 venue = "Games and Economic Behavior"
 year = 2020
@@ -19,6 +30,7 @@ abstract = "We provide a model in which an intermediary can choose between whole
 [[papers]]
 section = "journal"
 title = "The Standard Market Risk Model of the Swiss Solvency Test: An Analytic Solution"
+themes = ["Finance and insurance"]
 venue = "Journal of Computational Finance"
 year = 2019
 volume = "23(2)"
@@ -33,6 +45,7 @@ abstract = "The full standard model of the Swiss Solvency Test requires a Monte 
 [[papers]]
 section = "journal"
 title = "On the Effect of Aggregate Uncertainty on Certification Intermediaries’ Incentives to Distort Ratings"
+themes = ["Platforms and intermediaries", "Finance and insurance"]
 with = ["Petra Loerke"]
 venue = "European Economic Review"
 year = 2018
@@ -46,6 +59,7 @@ abstract = "We analyze a certification intermediary’s incentives to distort ra
 [[papers]]
 section = "journal"
 title = "A Search Model of Rental Markets: Who Should Pay the Commission?"
+themes = ["Search", "Platforms and intermediaries"]
 with = ["Chengsi Wang"]
 venue = "International Journal of Industrial Organization"
 year = 2018
@@ -58,6 +72,7 @@ abstract = "We develop a dynamic search equilibrium model of rental markets with
 [[papers]]
 section = "journal"
 title = "Solvency II Reporting: How to Interpret Funds’ Aggregate SCR Figures"
+themes = ["Finance and insurance"]
 with = ["Balazs Mezofi", "Daniel Niedermayer", "Balazs Suli"]
 venue = "Insurance: Mathematics and Economics"
 year = 2017
@@ -70,6 +85,7 @@ abstract = "Depending on the current risk exposure of an insurance company, the 
 [[papers]]
 section = "journal"
 title = "Does a Platform Monopolist Want Competition?"
+themes = ["Platforms and intermediaries", "Pricing"]
 venue = "Review of Network Economics"
 year = 2016
 volume = "14(1)"
@@ -81,6 +97,7 @@ abstract = "We consider a software vendor first selling a monopoly platform and 
 [[papers]]
 section = "journal"
 title = "For-Profit Search Platforms"
+themes = ["Platforms and intermediaries", "Search"]
 with = ["Art Shneyerov"]
 venue = "International Economic Review"
 year = 2014
@@ -97,6 +114,7 @@ abstract = "We consider optimal pricing by a profit-maximizing platform running 
 [[papers]]
 section = "journal"
 title = "On Platforms, Incomplete Contracts, and Open Source Software"
+themes = ["Platforms and intermediaries", "Contracts, careers and R&D"]
 venue = "International Journal of Industrial Organization"
 year = 2013
 volume = "31(6)"
@@ -108,6 +126,7 @@ abstract = "We consider a firm A initially owning a software platform (e.g. oper
 [[papers]]
 section = "journal"
 title = "Breaking Up a Research Consortium"
+themes = ["Contracts, careers and R&D"]
 with = ["Jianjun Wu"]
 venue = "International Journal of Industrial Organization"
 year = 2013
@@ -122,6 +141,7 @@ abstract = "Inter-firm R&D collaborations through contractual arrangements have 
 [[papers]]
 section = "handbook"
 title = "Applying Markowitz’s Critical Line Algorithm"
+themes = ["Finance and insurance"]
 with = ["Daniel Niedermayer"]
 venue = "Handbook of Portfolio Construction: Contemporary Applications of Markowitz Techniques"
 publisher = "edited by John Guerard, London: Springer"
@@ -138,6 +158,7 @@ abstract = "We provide a Matlab quadratic optimization tool based on Markowitz�
 [[papers]]
 section = "working"
 title = "A Structural Model of Product Line Pricing in Differentiated Product Markets"
+themes = ["Pricing"]
 with = ["Isis Durrmeyer", "Matt Gentry", "Art Shneyerov"]
 year = 2024
 previous_title = "Competitive Non-linear Pricing: Evidence from the French Automobile Market"
@@ -147,6 +168,7 @@ abstract = "We develop a new empirical model of market equilibrium with horizont
 [[papers]]
 section = "working"
 title = "Rational panic purchases are caused by low and uncertain future prices"
+themes = ["Pricing"]
 figure = "panic"
 venue = "SSRN Working Paper"
 year = 2025
@@ -158,6 +180,7 @@ abstract = "Panic purchases have historically caused enormous human harm, and po
 [[papers]]
 section = "working"
 title = "An Optimal Pricing Theory of Transaction Fees in Thin Markets"
+themes = ["Pricing", "Platforms and intermediaries"]
 with = ["Simon Loertscher"]
 year = 2025
 status = "Revise & resubmit"
@@ -168,6 +191,7 @@ abstract = "Transaction fees and taxes fare prominently in policy debates. We de
 [[papers]]
 section = "working"
 title = "Foreclosure Auctions"
+themes = ["Auctions", "Finance and insurance"]
 with = ["Art Shneyerov", "Pai Xu"]
 year = 2025
 status = "Revise & resubmit"
@@ -179,6 +203,7 @@ abstract = "We develop a novel theory of real estate foreclosure auctions, which
 [[papers]]
 section = "working"
 title = "Percentage Fees in Thin Markets: An Empirical Perspective"
+themes = ["Pricing", "Platforms and intermediaries"]
 with = ["Simon Loertscher"]
 year = 2025
 status = "Revise & resubmit"
@@ -189,6 +214,7 @@ abstract = "This paper estimates the cost of using simple percentage fees rather
 [[papers]]
 section = "working"
 title = "Career Concerns and Career Choice"
+themes = ["Contracts, careers and R&D"]
 with = ["Marc Blatter"]
 year = 2015
 url = "/papers/career-concerns.pdf"
@@ -199,4 +225,5 @@ abstract = "In many industries workers face a choice between high and low visibi
 [[papers]]
 section = "progress"
 title = "Identification and Estimation of Collusion in English Auctions in the Presence of Unobserved Heterogeneity"
+themes = ["Auctions"]
 with = ["Vadim Marmer"]

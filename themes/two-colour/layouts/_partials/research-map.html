@@ -1,0 +1,30 @@
+{{- /* Map of the papers by theme, from the themes in data/papers.toml. The lines are drawn by js/research-map.js. */ -}}
+{{- $themes := hugo.Data.papers.themes -}}
+{{- $papers := hugo.Data.papers.papers -}}
+{{- range $p := $papers }}
+  {{- if not .themes }}{{ warnf "data/papers.toml: %q has no themes, so it is not on the research map" .title }}{{ end }}
+  {{- range .themes }}{{ if not (in $themes .) }}{{ errorf "data/papers.toml: unknown theme %q in %q" . $p.title }}{{ end }}{{ end }}
+{{- end -}}
+<details class="map wrap" id="map">
+  <summary>Map of my papers by theme</summary>
+  <p class="hint">Point to a theme or a paper to see its connections. Select a theme to keep it highlighted, or a paper to go to its entry below. Solid lines show the main theme, dashed lines a second one.</p>
+  <div class="web">
+    <svg aria-hidden="true"></svg>
+    <ul class="themes">
+      {{- range $i, $t := $themes }}
+      <li style="--c: var(--map-{{ add $i 1 }}, var(--ink))"><button type="button" aria-pressed="false" data-theme="{{ $i }}">{{ $t }}</button></li>
+      {{- end }}
+    </ul>
+    <ul class="nodes">
+      {{- range $i, $t := $themes }}
+      {{- range $p := $papers }}
+      {{- if and .themes (eq (index .themes 0) $t) }}
+      {{- $links := slice }}
+      {{- range $j, $name := $themes }}{{ if and (ne $name $t) (in $p.themes $name) }}{{ $links = $links | append $j }}{{ end }}{{ end }}
+      <li style="--c: var(--map-{{ add $i 1 }}, var(--ink))"><a href="#{{ anchorize .title }}" data-main="{{ $i }}" data-other="{{ delimit $links " " }}">{{ .title }}</a> <span>{{ with .year }}{{ . }}{{ else }}in progress{{ end }}</span><span class="sr">. {{ delimit .themes ", " }}</span></li>
+      {{- end }}
+      {{- end }}
+      {{- end }}
+    </ul>
+  </div>
+</details>

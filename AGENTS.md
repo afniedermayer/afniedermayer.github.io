@@ -47,6 +47,7 @@ Add a `[[papers]]` block to `data/papers.toml`. Papers appear in file order with
 [[papers]]
 section = "working"            # journal, handbook, working or progress
 title = "Title of the Paper"
+themes = ["Pricing", "Search"]    # for the research map; the first is the main theme
 with = ["Coauthor One"]        # leave out if single-authored
 year = 2026
 url = "https://..."            # the title links here
@@ -81,6 +82,13 @@ Then update the date (`updated`) in `cv/cv.typ` and rebuild the CV.
 "Rational panic purchases are caused by low and uncertain future prices". The parameters are illustrative.
 They were chosen so that demand minus supply falls in the early-purchase quantity at every tax rate
 on the slider, which makes the equilibrium unique. Check this again if you change a parameter.
+
+## The research map
+
+The Research page starts with a map of the papers by theme, closed by default. It is built from `themes` in `data/papers.toml`:
+the list at the top of the file sets the themes and their order, and each paper names one or two of them.
+The build warns about a paper without themes and fails on a theme that is not in the list. The deployment treats warnings as errors, so both stop it.
+The colours are `--map-1`, `--map-2` and so on in `site.css`; a new theme needs one more.
 
 ## Interactive figures on the research page
 

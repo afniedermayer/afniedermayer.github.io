@@ -1,5 +1,5 @@
 {{- /* One entry of data/papers.toml. */ -}}
-<li>
+<li id="{{ anchorize .title }}">
   <h3>{{ with .url }}<a href="{{ partial "url.html" . }}">{{ $.title }}</a>{{ else }}{{ .title }}{{ end }}</h3>
   <p>{{ partial "authors.html" . }}
     {{- with .status }}{{ . }}, <em>{{ $.status_venue }}</em>, {{ end }}

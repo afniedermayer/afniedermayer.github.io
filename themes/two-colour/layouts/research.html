@@ -1,5 +1,6 @@
 {{ define "main" }}
 {{ partial "title.html" . }}
+{{ partial "research-map.html" . }}
 {{- /* The odd id is the working papers anchor of the old site, which the panic purchases paper links to. */ -}}
 {{- $sections := slice
   (dict "key" "working" "title" "Working papers" "id" "h.jo4neqhc8eei")
@@ -18,6 +19,9 @@
 {{ end }}
 {{ end }}
 {{ define "scripts" }}
+{{- with resources.Get "js/research-map.js" | minify | fingerprint }}
+<script src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" defer></script>
+{{- end }}
 {{- range where hugo.Data.papers.papers "figure" "ne" nil }}
 {{- with resources.Get (printf "js/%s-figure.js" .figure) | minify | fingerprint }}
 <script src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" defer></script>
