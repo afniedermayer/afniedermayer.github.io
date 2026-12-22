@@ -61,7 +61,8 @@ A paper with a `status` is also listed on the homepage. When it is published, ch
 
 ## Add a talk
 
-Add a line to `data/talks.csv`, newest year first: `year,kind,event,detail`.
+Add a line at the bottom of `data/talks.csv`: `year,kind,event,detail`. The file runs from oldest to newest;
+the CV reverses the order.
 `kind` is `seminar`, `conference`, `panel` or `visit`. `detail` is shown in parentheses and may be empty,
 but keep the comma. Quote a field that contains a comma.
 

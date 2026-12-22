@@ -19,30 +19,31 @@
         </figure>
       </div>
       <ul class="key">
-        <li><i></i>Demand</li>
-        <li><i class="k-cost"></i>Supply, including tax</li>
-        <li><i class="k-before"></i>At the original tax of 1.20</li>
+        <li><i class="k-before"></i>Original tax, 1.20</li>
+        <li><i class="k-after"></i><span>New tax, <span id="tax-key"></span></span></li>
+        <li><i class="k-demand"></i>Demand</li>
+        <li><i></i>Supply, including tax</li>
       </ul>
       <div class="control">
+        <div class="slider">
+          <label for="tax">Tax in both periods: <span id="tax-value"></span></label>
+          <input id="tax" type="range" min="0" max="160" step="5" value="60">
+        </div>
         <div class="strips">
-          <div class="strip">
+          <div class="strip price">
             <div>Price today <b id="price-now"></b></div>
             <div class="track">
               <svg viewBox="0 0 160 100" preserveAspectRatio="none" role="img" aria-label="Today’s price at each tax rate"><path id="price-curve"/></svg>
               <i id="price-dot"></i>
             </div>
           </div>
-          <div class="strip">
+          <div class="strip stock">
             <div>Quantity stockpiled today <b id="stock-now"></b></div>
             <div class="track">
               <svg viewBox="0 0 160 100" preserveAspectRatio="none" role="img" aria-label="Quantity stockpiled today at each tax rate"><path class="area" id="stock-area"/><path id="stock-curve"/></svg>
               <i id="stock-dot"></i>
             </div>
           </div>
-        </div>
-        <div class="slider">
-          <label for="tax">Tax in both periods: <span id="tax-value"></span></label>
-          <input id="tax" type="range" min="0" max="160" step="5" value="60">
         </div>
       </div>
     </div>

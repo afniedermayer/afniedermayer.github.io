@@ -57,6 +57,7 @@
   function draw() {
     const e = solve(el("tax").value / 100);
     el("tax-value").textContent = num(e.tax);
+    el("tax-key").textContent = num(e.tax);
     el("tax-head").textContent = "Tax " + num(e.tax);
     const at = (id, y) => el(id).style.cssText = `left:${e.tax / 1.6 * 100}%;top:${y}%`;
     at("price-dot", yc(e.today));

@@ -2,7 +2,7 @@
 // Papers, talks, positions and education come from data/. Everything else is typed below.
 #let profile = toml("/data/profile.toml")
 #let papers = toml("/data/papers.toml").papers
-#let talks = csv("/data/talks.csv", row-type: dictionary)
+#let talks = csv("/data/talks.csv", row-type: dictionary).rev() // newest first
 #let updated = "December 2026"
 
 // The look follows Acadennial CV by Wenhao Liao (https://typst.app/universe/package/acadennial-cv):
@@ -75,12 +75,13 @@
     #profile.city, #profile.country
   ],
   align(right)[
+    #link("mailto:" + profile.work_email, profile.work_email) \
     #link("mailto:" + profile.email, profile.email) \
     #link(profile.website, profile.website.trim("https://", at: start)) \
-    #profile.phone \
-    #updated
+    #profile.phone
   ],
 ))
+#pad(x: 0.8cm)[#profile.profiles.map(p => link(p.url, p.label)).join(h(1.2em)) #h(1fr) #updated]
 
 = Positions
 #for p in profile.positions { row(p.years, p.text) }
