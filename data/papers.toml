@@ -127,10 +127,11 @@ links = [
 
 [[papers]]
 section = "working"
-title = "Competitive Non-linear Pricing: Evidence from the French Automobile Market"
+title = "A Structural Model of Product Line Pricing in Differentiated Product Markets"
 with = ["Isis Durrmeyer", "Matt Gentry", "Art Shneyerov"]
 year = 2024
-url = "/papers/competitive-nonlinear-pricing.pdf"
+previous_title = "Competitive Non-linear Pricing: Evidence from the French Automobile Market"
+url = "/papers/product-line-pricing.pdf"
 
 [[papers]]
 section = "working"
