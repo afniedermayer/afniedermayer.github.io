@@ -218,7 +218,7 @@ Review of Economic Studies, Management Science, International Economic Review, I
 - Co-organizer of Paris IO Day 2024 (with Philippe Gagnepain, Daniel Herrera, and Régis Renault)
 - Organizer of the Empirical Industrial Organization Workshop with a Focus on Auctions and Price Discrimination (July 2024)
 - Organizer of the Symposium in honor of Winand Emons on the occasion of his retirement (2023)
-- Co-organizer of the Applied Economics Workshop at CY Cergy Paris Université (2019–)
+- Co-organizer of the Economic Analysis, Econometrics and Finance (AEEF) Seminar and the Theoretical and Applied Economics Seminar at THEMA, CY Cergy Paris Université (2019–)
 - Co-organizer of the Conference on “Auctions and Informational Economics: Theory and Econometrics” in Memory of Artyom Shneyerov in Paris (with Mark Satterthwaite, Robert Porter, Vadim Marmer, and Pai Xu, December 2018)
 - Organizer of the Decision, Interaction, and Markets seminar at Université Paris Dauphine (2017–2019)
 - Co-organizer of MaCCI IO Day (November 2016, May 2017)
