@@ -6,7 +6,12 @@
       <p>From <a href="{{ partial "url.html" $paper.url }}">{{ $paper.title }}</a></p>
     </div>
     <div class="figure">
-      <div class="panels">
+      <div class="panels with-tax">
+        <div class="tax">
+          <label for="tax">Tax</label>
+          <input id="tax" type="range" min="0" max="160" step="5" value="60">
+          <output id="tax-value" for="tax"></output>
+        </div>
         <figure>
           <figcaption>Price today</figcaption>
           <svg class="plot" id="p1" viewBox="0 0 100 100" preserveAspectRatio="none" role="img" aria-label="Today’s demand and supply before and after the tax change"></svg>
@@ -25,10 +30,6 @@
         <li><i class="k-old"></i>Original tax, 1.20</li>
       </ul>
       <div class="control">
-        <div class="slider">
-          <label for="tax">Tax in both periods: <span id="tax-value"></span></label>
-          <input id="tax" type="range" min="0" max="160" step="5" value="60">
-        </div>
         <div class="strips">
           <div class="strip price">
             <div>Price today <b id="price-now"></b></div>
@@ -44,6 +45,7 @@
               <i id="stock-dot"></i>
             </div>
           </div>
+          <p class="axis scale"><span>0</span><span>Tax in both periods</span><span>1.60</span></p>
         </div>
       </div>
     </div>

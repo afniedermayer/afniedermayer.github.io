@@ -5,35 +5,63 @@
 #let talks = csv("/data/talks.csv", row-type: dictionary).rev() // newest first
 #let updated = "December 2026"
 
-// The look follows Acadennial CV by Wenhao Liao (https://typst.app/universe/package/acadennial-cv):
-// sans-serif headings on the left edge, and a serif text column set in from it.
-#let sans = "Hanken Grotesk"
-#let soft = luma(35%)
-#let years-width = 2.4cm
-#let gutter = 0.4cm
+// The look follows Awesome CV by Byungjin Park (https://github.com/posquit0/Awesome-CV):
+// thin and bold name, section titles with three coloured letters and a rule, Source Sans text.
+#let accent = rgb("#dc3522")
+#let dark = rgb("#333333")
+#let grey = rgb("#5d5d5d")
+#let light = rgb("#767676")
+#let plain(c) = if c.has("text") { c.text } else if c.has("children") { c.children.map(plain).join() } else { " " }
+#let years-width = 1.9cm
+#let gutter = 0.3cm
+#let caps(size: 8.5pt, fill: light, body) = text(size, fill: fill, smallcaps(body))
+#let icon(name, size: 0.85em) = {
+  let svg = read("/themes/two-colour/assets/icons/" + name + ".svg").replace("currentColor", dark.to-hex())
+  if not svg.contains("fill=") { svg = svg.replace("<svg", "<svg fill=\"" + dark.to-hex() + "\"") }
+  box(baseline: 0.1em, image(bytes(svg), format: "svg", height: size))
+}
 
 #set document(title: "Curriculum Vitae: " + profile.name, author: profile.name)
 #set page(
   paper: "a4",
-  margin: (x: 2.3cm, top: 2.1cm, bottom: 2.1cm),
-  footer: context align(center, text(9pt, counter(page).display())),
+  margin: (x: 1.9cm, top: 1.6cm, bottom: 1.9cm),
+  footer: context grid(
+    columns: (1fr, auto, 1fr),
+    align: (left, center, right),
+    caps(updated), caps[#profile.name #h(0.4em)·#h(0.4em) Curriculum Vitae], caps(counter(page).display()),
+  ),
 )
-#set text(font: "Alegreya", size: 10.5pt, lang: "en", fallback: false, number-type: "old-style")
-#set par(leading: 0.55em, spacing: 0.75em)
-#show link: it => underline(stroke: 0.5pt + luma(70%), offset: 2pt, it)
-#show heading.where(level: 1): it => block(above: 1.5em, below: 0.85em, sticky: true, text(12.5pt, font: sans, weight: 700, it.body))
+#set text(font: "Source Sans 3", size: 10pt, fill: dark, lang: "en", fallback: false)
+#set par(leading: 0.55em, spacing: 0.7em)
+#show link: it => underline(stroke: 0.5pt + luma(75%), offset: 2pt, it)
+#show heading.where(level: 1): it => {
+  let title = plain(it.body)
+  block(above: 1.4em, below: 0.8em, sticky: true, grid(
+    columns: (auto, 1fr), column-gutter: 0.15cm, align: bottom,
+    text(15pt, weight: 700, { text(fill: accent, title.slice(0, 3)); title.slice(3) }),
+    line(length: 100%, stroke: 0.7pt + dark),
+  ))
+}
 
 // One entry of the CV: years on the left, text on the right.
-#let row(years, body) = grid(columns: (years-width, 1fr), column-gutter: gutter, years, body)
-// Text and lists without years, in the same text column.
-#let column(body) = pad(left: years-width + gutter, body)
-#show list: column
-#let detail(body) = text(fill: soft, body)
+#let row(years, body) = grid(columns: (years-width, 1fr), column-gutter: gutter, text(fill: grey, years), body)
+// A position or degree: what in bold, where below it, years on the right.
+#let post(years, body, detail: none) = {
+  let cut = body.position(", ")
+  block(breakable: false, spacing: 0.95em, grid(
+    columns: (1fr, auto), column-gutter: gutter, row-gutter: 0.5em,
+    strong(body.slice(0, cut)), text(9pt, fill: accent, style: "italic", years),
+    text(fill: grey, { body.slice(cut + 2); if detail != none { linebreak(); text(9pt, detail) } }),
+  ))
+}
+#let column(body) = body
+#set list(marker: text(fill: grey, "•"), indent: 0.3cm, body-indent: 0.25cm)
+#let detail(body) = text(fill: grey, body)
 #let dash(s) = s.replace("-", "–")
 #let entry = counter("paper")
 #let numbered(body) = {
   entry.step()
-  grid(columns: (years-width, 1fr), column-gutter: gutter, align: (right, left), context [\[#entry.display()\]], body)
+  grid(columns: (0.8cm, 1fr), context [#entry.display().], body)
 }
 
 // Turns [label](url) inside a data field into a link.
@@ -64,27 +92,32 @@
 }
 #let of(section) = papers.filter(p => p.section == section)
 
-#text(22pt, font: sans, weight: 700, tracking: -0.01em, profile.name)
-#v(-0.2em)
-#pad(x: 0.8cm, grid(
-  columns: (1fr, auto),
-  [
-    #profile.role \
-    #profile.university, #profile.lab \
-    #profile.street, #profile.office \
-    #profile.city, #profile.country
-  ],
-  align(right)[
-    #link("mailto:" + profile.work_email, profile.work_email) \
-    #link("mailto:" + profile.email, profile.email) \
-    #link(profile.website, profile.website.trim("https://", at: start)) \
-    #profile.phone
-  ],
-))
-#pad(x: 0.8cm)[#profile.profiles.map(p => link(p.url, p.label)).join(h(1.2em)) #h(1fr) #updated]
+#let names = profile.name.split(" ")
+#align(center)[
+  #set par(spacing: 0.75em)
+  #text(30pt, font: "Roboto")[#text(weight: 100, names.first()) #text(weight: 700, names.slice(1).join(" "))]
+
+  #caps(size: 10pt, fill: accent)[#profile.role, #profile.university, #profile.lab]
+
+  #text(9pt, fill: light, style: "italic")[#profile.street, #profile.office, #profile.city, #profile.country]
+
+  #{
+    set text(9pt)
+    show underline: it => it.body
+    let contact(name, url, label) = box[#icon(name) #link(url, label)]
+    (
+      contact("telephone-fill", "tel:" + profile.phone.replace(" ", ""), profile.phone),
+      contact("envelope-fill", "mailto:" + profile.work_email, profile.work_email),
+      contact("envelope-fill", "mailto:" + profile.email, profile.email),
+      contact("house-fill", profile.website, profile.website.trim("https://", at: start)),
+    ).join[#h(0.6em)|#h(0.6em)]
+    parbreak()
+    profile.profiles.map(p => link(p.url, icon(p.icon, size: 11pt))).join(h(1em))
+  }
+]
 
 = Positions
-#for p in profile.positions { row(p.years, p.text) }
+#for p in profile.positions { post(p.years, p.text) }
 
 = Other Academic Appointments
 #row[2017–][Member of the Industrial Economics Committee of the German Economic Association (Industrieökonomischer Ausschuss, Verein für Socialpolitik)]
@@ -93,9 +126,7 @@
 #row[2014–][Co-Founder, Scientific Advisor and Member of the Board, SolvencyAnalytics AG (Zurich/Budapest/Warsaw)]
 
 = Education
-#for e in profile.education {
-  row(e.years, { e.text; if "detail" in e { linebreak(); detail(e.detail) } })
-}
+#for e in profile.education { post(e.years, e.text, detail: e.at("detail", default: none)) }
 
 = Research Interests
 #column[
@@ -128,13 +159,13 @@ Microeconomics, Theoretical and Empirical Industrial Organization, Auction Theor
   row(year, for (kind, label) in kinds {
     let items = talks.filter(t => t.year == year and t.kind == kind)
     if items.len() > 0 {
-      par[#text(weight: 600, label): #items.map(t => t.event + if t.detail != "" { " (" + t.detail + ")" }).join("; ")]
+      par[#strong(label): #items.map(t => t.event + if t.detail != "" { " (" + t.detail + ")" }).join("; ")]
     }
   })
 }
 
 = Teaching
-#row[2026–][#link("https://cours.cyu.fr/course/view.php?id=3083")[Business Economics] (in English, with Peter Vida, CY Cergy Paris Université)]
+#row[2026–][#link("https://cours.cyu.fr/course/view.php?id=3083")[Business Economics] (undergraduate course, in English, with Peter Vida, CY Cergy Paris Université)]
 #row[2026–][#link("https://e-campus.sciencespo-saintgermainenlaye.fr/course/view.php?id=1254")[Méthodes Politiques Économiques 2] (in French, Sciences Po Saint-Germain-en-Laye)]
 #row[2025–][#link("https://e-campus.sciencespo-saintgermainenlaye.fr/course/view.php?id=1012")[Industrial Organization] (in English, Sciences Po Saint-Germain-en-Laye)]
 #row[2025–][#link("https://e-campus.sciencespo-saintgermainenlaye.fr/course/view.php?id=1164")[Méthodes et enjeux de la micro-économie] (in French, Sciences Po Saint-Germain-en-Laye)]

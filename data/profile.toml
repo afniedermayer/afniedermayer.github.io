@@ -14,10 +14,10 @@ website = "https://andras.niedermayer.ch"
 
 # Shown on the homepage and at the top of the CV
 profiles = [
-  { label = "LinkedIn", url = "https://www.linkedin.com/in/andras-niedermayer-025b8014a/" },
-  { label = "Google Scholar", url = "https://scholar.google.com/citations?user=Rjigu_gAAAAJ&hl=en" },
-  { label = "GitHub", url = "https://github.com/afniedermayer" },
-  { label = "ORCID", url = "https://orcid.org/0000-0001-8602-3681" },
+  { label = "LinkedIn", icon = "linkedin", url = "https://www.linkedin.com/in/andras-niedermayer-025b8014a/" },
+  { label = "Google Scholar", icon = "googlescholar", url = "https://scholar.google.com/citations?user=Rjigu_gAAAAJ&hl=en" },
+  { label = "GitHub", icon = "github", url = "https://github.com/afniedermayer" },
+  { label = "ORCID", icon = "orcid", url = "https://orcid.org/0000-0001-8602-3681" },
 ]
 
 [[positions]]

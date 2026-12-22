@@ -51,7 +51,8 @@ h2 { font-size: 1.625rem; }
 .intro .role { margin-top: 1.75rem; font-size: 1.3125rem; line-height: 1.4; max-width: 30rem; }
 .intro .contact { margin-top: 1rem; font-size: 1.3125rem; }
 .intro .profiles { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1.25rem; }
-.intro .profiles a { display: block; padding: .3rem .8rem; border: 1px solid; border-radius: 1rem; font-size: .9375rem; line-height: 1.4; text-decoration: none; }
+.intro .profiles a { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border: 1px solid; border-radius: 50%; }
+.intro .profiles svg { width: 1.25rem; height: 1.25rem; fill: currentColor; }
 .intro .profiles a:hover { background: #fff; color: #2440d4; }
 .nb { white-space: nowrap; }
 .intro img { display: block; width: 100%; height: clamp(24rem, 42vw, 36rem); object-fit: cover; object-position: 50% 15%; }
@@ -64,17 +65,25 @@ h2 { font-size: 1.625rem; }
 .market .figure { grid-column: 2; grid-row: 1 / 3; }
 .market p { margin-top: 1rem; }
 .market .hint { margin-top: 1rem; font-size: .9375rem; color: var(--soft); }
+.figure { --plot: clamp(15rem, 24vw, 19rem); }
 .panels { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+.with-tax { grid-template-columns: 3.5rem 1fr 1fr; }
+.tax { display: grid; justify-items: center; align-content: start; }
+.tax label { font-weight: 700; margin-bottom: .75rem; }
+.tax input { appearance: none; writing-mode: vertical-lr; direction: rtl; width: 2.75rem; height: var(--plot); margin: 0; background: linear-gradient(var(--rule), var(--rule)) center / 6px 100% no-repeat; cursor: pointer; }
+.tax input::-webkit-slider-thumb { appearance: none; width: 28px; height: 16px; border: 0; border-radius: 8px; background: var(--blue); }
+.tax input::-moz-range-thumb { width: 28px; height: 16px; border: 0; border-radius: 8px; background: var(--blue); }
+.tax output { margin-top: .4rem; font-weight: 700; font-variant-numeric: tabular-nums; }
 .panels figcaption { font-weight: 700; margin-bottom: .75rem; }
 .panels .axis { margin-top: .5rem; font-size: .9375rem; line-height: 1.35; color: var(--soft); }
-.plot { display: block; width: 100%; height: clamp(15rem, 24vw, 19rem); border: solid var(--ink); border-width: 0 0 1px 1px; overflow: visible; }
+.plot { display: block; width: 100%; height: var(--plot); border: solid var(--ink); border-width: 0 0 1px 1px; overflow: visible; }
 .plot path, .track path { fill: none; stroke-width: 3; vector-effect: non-scaling-stroke; }
 .plot .value { stroke: var(--demand); }
 .plot .cost { stroke: var(--supply); }
 .plot .bunch { stroke: var(--price); }
-.plot .old { stroke-width: 1.25; }
-.plot .level { stroke: var(--soft); stroke-width: 1; stroke-dasharray: 3 4; }
-.plot .dot { stroke: var(--ink); stroke-width: 13; stroke-linecap: round; }
+.plot .old { stroke-dasharray: 6 5; }
+.plot .level { stroke: var(--soft); stroke-width: 1; stroke-dasharray: 1 3; }
+.plot .dot { stroke: var(--ink); stroke-dasharray: none; stroke-width: 13; stroke-linecap: round; }
 .plot .dot.old { stroke: var(--soft); stroke-width: 8; }
 .plot .dot.bunch { stroke: var(--price); }
 .key { display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; margin-top: .75rem; font-size: .9375rem; }
@@ -83,17 +92,18 @@ h2 { font-size: 1.625rem; }
 .key .k-value { border-color: var(--demand); }
 .key .k-cost { border-color: var(--supply); }
 .key .k-bunch { border-color: var(--price); }
-.key .k-old { border-top-width: 1.25px; }
-.key .k-level { border-top: 1px dashed var(--soft); }
+.key .k-old { border-top-style: dashed; }
+.key .k-level { border-top: 1px dotted var(--soft); }
 
-/* Both outcomes against the tax: two strips that share the slider as their axis */
+/* Both outcomes against the tax: two strips that share one axis */
 .control { margin-top: 1.5rem; }
 .price { --c: var(--price); }
 .stock { --c: var(--stock); }
 .strips { display: grid; gap: 1.25rem; }
 .strip { display: grid; grid-template-columns: 13rem 1fr; gap: 1rem; align-items: center; }
 .strip b { display: block; color: var(--c); font-size: 1.75rem; line-height: 1.15; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
-.track { position: relative; height: 4.5rem; margin-inline: 8px; } /* 8px = half the slider thumb */
+.track { position: relative; height: 4.5rem; margin-inline: 8px; }
+.market .scale { display: flex; justify-content: space-between; margin: -.75rem 8px 0 calc(14rem + 8px); font-size: .9375rem; color: var(--soft); }
 .track svg { display: block; width: 100%; height: 100%; overflow: visible; }
 .track path { stroke: var(--c); }
 .track .area { fill: color-mix(in srgb, var(--c) 18%, transparent); stroke: none; }
@@ -184,6 +194,8 @@ footer address { padding-block: 2.5rem 3rem; }
   .prose > h2 { margin-bottom: 1rem; }
   .prose > h2 + :is(h3, p, ul) { margin-top: 0; }
   .panels { gap: 1.25rem; }
+  .with-tax { grid-template-columns: 2.75rem 1fr 1fr; gap: .75rem; }
+  .market .scale { margin-left: 8px; }
   .strip, .slider, .papers .figure .slider { grid-template-columns: 1fr; gap: .4rem; }
   .strip > div:first-child { display: flex; justify-content: space-between; align-items: baseline; }
   .strip b { font-size: 1.375rem; }
@@ -195,4 +207,6 @@ footer address { padding-block: 2.5rem 3rem; }
   .nav a { font-size: .8125rem; }
   .nav ul { gap: 0 .25rem; }
   .panels { grid-template-columns: 1fr; }
+  .with-tax { grid-template-columns: 2.75rem 1fr; }
+  .with-tax .tax { grid-row: span 2; }
 }

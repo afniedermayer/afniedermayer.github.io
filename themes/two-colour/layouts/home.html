@@ -7,7 +7,7 @@
       <p class="contact"><a href="mailto:{{ $p.work_email }}">{{ $p.work_email }}</a><br><a href="mailto:{{ $p.email }}">{{ $p.email }}</a></p>
       <ul class="profiles">
         {{- range $p.profiles }}
-        <li><a href="{{ .url }}" rel="me">{{ .label }}</a></li>
+        <li><a href="{{ .url }}" rel="me" aria-label="{{ .label }}" title="{{ .label }}">{{ (resources.Get (printf "icons/%s.svg" .icon)).Content | safeHTML }}</a></li>
         {{- end }}
       </ul>
     </div>

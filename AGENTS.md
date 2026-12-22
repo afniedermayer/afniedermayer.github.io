@@ -23,7 +23,8 @@ It replaces https://andras.niedermayer.ch, so the existing paths must keep worki
 | `content/` | Pages in Markdown. `_index.md` holds the homepage's research interests and event |
 | `themes/two-colour/` | Templates, CSS, fonts and the homepage figure |
 | `static/papers/` | PDFs of the papers |
-| `cv/fonts/` | Alegreya and Hanken Grotesk for Typst (the website uses the Hanken Grotesk WOFF2 files in the theme) |
+| `cv/fonts/` | Source Sans 3 and Roboto for Typst. The CV follows the look of Awesome CV; `accent` in `cv/cv.typ` is its colour |
+| `themes/two-colour/assets/icons/` | Icons for the website and the CV. `icon` in `data/profile.toml` is the file name |
 
 Research interests appear twice: in `content/_index.md` and in `cv/cv.typ`.
 
@@ -84,7 +85,7 @@ on the slider, which makes the equilibrium unique. Check this again if you chang
 ## Interactive figures on the research page
 
 `figure = "name"` in a paper's block adds `_partials/name-figure.html` below its abstract and loads `assets/js/name-figure.js`.
-Colours are shared by all figures: demand or buyer `--demand` (blue), supply or seller `--supply` (orange), thin lines for the
+Colours are shared by all figures: demand or buyer `--demand` (blue), supply or seller `--supply` (orange), dashed lines for the
 case without the change.
 
 `foreclosure-figure.js` solves the equilibrium of Propositions 3 to 5 of "Foreclosure Auctions" with illustrative parameters.
