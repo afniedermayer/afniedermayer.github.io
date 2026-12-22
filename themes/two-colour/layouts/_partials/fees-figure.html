@@ -1,0 +1,35 @@
+<div class="figure" id="fees">
+  <h4>When a simple percentage fee is almost optimal</h4>
+  <p>In a thin market, transaction costs keep most people out. Only the sellers with the lowest costs and the buyers with the highest valuations can still trade. Move the truncation point to the left to make the market thinner. The costs of the remaining sellers then come close to a Pareto distribution, and the optimal fee comes close to a straight line. In the limit it is a constant percentage of the price.</p>
+  <div class="strip cut">
+    <div><label for="fee-cut">Truncation point: <span id="fee-cut-value"></span></label>Sellers who can still trade <b id="fee-mass"></b></div>
+    <div>
+      <div class="track"><svg id="fee-all" viewBox="0 0 100 100" preserveAspectRatio="none" role="img" aria-label="Density of all sellers’ costs, shaded below the truncation point"></svg></div>
+      <div class="slider bare"><input id="fee-cut" type="range" min="0" max="100" step="5" value="100"></div>
+      <p class="axis">Seller’s cost, all sellers</p>
+    </div>
+  </div>
+  <div class="panels">
+    <figure>
+      <figcaption>Costs of the remaining sellers</figcaption>
+      <svg class="plot" id="fee-density" viewBox="0 0 100 100" preserveAspectRatio="none" role="img" aria-label="Density of the remaining sellers’ costs and the Pareto approximation"></svg>
+      <p class="axis">Cost, rescaled to run from 0 to 1</p>
+    </figure>
+    <figure>
+      <figcaption>Optimal fee</figcaption>
+      <svg class="plot" id="fee-fee" viewBox="0 0 100 100" preserveAspectRatio="none" role="img" aria-label="The optimal fee at each price and a linear fee"></svg>
+      <p class="axis">Price, on the same scale</p>
+    </figure>
+  </div>
+  <ul class="key">
+    <li><i class="k-cost"></i>Density of costs</li>
+    <li><i class="k-bunch"></i>Optimal fee</li>
+    <li><i class="k-old"></i>Pareto distribution and linear fee</li>
+    <li><i class="k-level"></i>Limit of the fee, 1/6 of the price</li>
+  </ul>
+  <table>
+    <thead><tr><td></td><th scope="col">All traders</th><th scope="col">Shown</th></tr></thead>
+    <tbody id="fee-rows"></tbody>
+  </table>
+  <p class="hint">The example behind Figures 1 and 2 of the paper, for one period and an intermediary that maximizes its own profit. Costs and valuations have the density of a Beta(5, 5) distribution, and valuations are truncated from below in the same way as costs from above. The Pareto distribution is fitted by maximum likelihood. The linear fee joins the two ends of the optimal fee.</p>
+</div>

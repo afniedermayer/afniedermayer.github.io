@@ -120,10 +120,10 @@
 = Positions
 #for p in profile.positions { post(p.years, p.text) }
 
-= Other Academic Appointments
+= Academic Memberships
 #row[2017–][Member of the Industrial Economics Committee of the German Economic Association (Industrieökonomischer Ausschuss, Verein für Socialpolitik)]
 
-= Other Professional Activities
+= Entrepreneurship and Advising
 #row[2014–][Co-Founder, Scientific Advisor and Member of the Board, SolvencyAnalytics AG (Zurich/Budapest/Warsaw)]
 
 = Education

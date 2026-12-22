@@ -97,6 +97,13 @@ The panic purchases figure is also on the homepage, from the same files.
 Colours are shared by all figures: demand or buyer `--demand` (blue), supply or seller `--supply` (orange), dashed lines for the
 case without the change.
 
+The other figures follow their papers as well. The comment at the top of each script names the equations and what to check when a parameter changes:
+
+- `fees-figure.js`: Figures 1 and 2 of the transaction fees paper, for any truncation point.
+- `ratings-figure.js`: Proposition 3 of the ratings paper, with four states of the economy. The higher moments are held constant, as in the paper;
+  without that, a higher variance can also make the agency stricter.
+- `rental-figure.js`: a simulation of the rental markets model. It pauses when it is out of view and does not start by itself if the visitor prefers reduced motion.
+
 `foreclosure-figure.js` solves the equilibrium of Propositions 3 to 5 of "Foreclosure Auctions" with illustrative parameters.
 It assumes that brokers who would not buy at the judgment amount do not bid above it;
 without that, the upper end of the bunching range needs another indifference condition. The conditions they must satisfy are at the top of the file. Check them again if you change a parameter.
