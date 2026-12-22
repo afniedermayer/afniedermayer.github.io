@@ -124,7 +124,7 @@
 #row[2017–][Member of the Industrial Economics Committee of the German Economic Association (Industrieökonomischer Ausschuss, Verein für Socialpolitik)]
 
 = Entrepreneurship and Advising
-#row[2014–][Co-Founder, Scientific Advisor and Member of the Board, SolvencyAnalytics AG (Zurich/Budapest/Warsaw)]
+#row[2014–][Co-Founder, Scientific Advisor and Member of the Board, #link("https://solvencyanalytics.com/")[SolvencyAnalytics AG], a fintech company for regulatory reporting (Zurich/Budapest/Warsaw)]
 
 = Education
 #for e in profile.education { post(e.years, e.text, detail: e.at("detail", default: none)) }
