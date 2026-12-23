@@ -147,6 +147,10 @@ h2 { font-size: 1.625rem; }
 .key .k-tenant { width: .8rem; height: .8rem; border: 0; border-radius: 50%; background: var(--demand); }
 .key .k-tenant.leaves { background: var(--price); }
 .key .k-empty { width: 1rem; height: 1rem; border: 1px dashed var(--soft); border-radius: 3px; }
+.axes { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: .4rem; }
+.axes .axis { display: flex; justify-content: space-between; gap: .25rem; white-space: nowrap; }
+.axes .y { margin: 0; writing-mode: vertical-rl; rotate: 180deg; }
+.axes .x { grid-column: 2; }
 .plot .asset { stroke: var(--c); }
 .plot .dot.asset { stroke: var(--c); stroke-width: 11; }
 .plot .dot.small { stroke-width: 7; }
@@ -321,6 +325,7 @@ footer address { padding-block: 2.5rem 3rem; }
   .prose > h2 { margin-bottom: 1rem; }
   .prose > h2 + :is(h3, p, ul) { margin-top: 0; }
   .panels { gap: 1.25rem; }
+  #critical-line .panels { grid-template-columns: minmax(0, 1fr); }
   .with-tax { grid-template-columns: 2.75rem 1fr 1fr; gap: .75rem; }
   .market .scale { margin-left: 8px; }
   .strip, .slider, .papers .figure .slider { grid-template-columns: 1fr; gap: .4rem; }

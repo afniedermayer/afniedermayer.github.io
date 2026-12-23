@@ -57,7 +57,7 @@
   const path = (cls, pts, i) => `<path class="${cls}"${i === undefined ? "" : ` style="${colour(i)}"`} d="${draw(pts)}"/>`;
   const dot = (cls, p, i) => path("dot " + cls, [p, p], i);
   const turn = (p, c) => dot("asset", p, c.asset) + (c.enters ? "" : dot("hole", p));
-  const R = p => [100 * p.sd / 0.33, 100 - 100 * (p.ret - 0.04) / 0.1], W = (x, w) => [100 * x, 100 - 94 * w];
+  const R = p => [100 * p.sd / 0.33, 100 - 100 * (p.ret - 0.04) / 0.1], W = (x, w) => [100 * x, 100 - 100 * w];
   const pct = x => (100 * x).toFixed(1) + "%";
 
   const stops = turns.map(t => ({ ...t.change, x: xOf(t.from) })), at = stops.map(s => portfolio(s.x));

@@ -1,18 +1,24 @@
 <div class="figure" id="critical-line">
   <h4>From the highest return to the lowest risk</h4>
-  <p>An investor values a high expected return and dislikes variance. Move the slider to change the weight on variance. The portfolio then moves along the efficient frontier. At each dot, one asset enters the portfolio or leaves it. The critical line algorithm jumps from dot to dot, because everything in between follows from a simple formula.</p>
+  <p>An investor values a high expected return and dislikes variance. Move the slider to change the weight on variance. A higher weight moves the portfolio down the efficient frontier, to a lower standard deviation and a lower expected return. At each dot, one asset enters the portfolio or leaves it. The critical line algorithm jumps from dot to dot, because everything in between follows from a simple formula.</p>
   <div class="panels">
     <figure>
       <figcaption>Efficient frontier</figcaption>
-      <div class="zones" id="cl-assets">
-        <svg class="plot" id="cl-frontier" viewBox="0 0 100 100" preserveAspectRatio="none" role="img" aria-label="Expected return and standard deviation of the efficient portfolios and of the five assets"></svg>
+      <div class="axes">
+        <p class="axis y"><span>4%</span><span>Expected return</span><span>14%</span></p>
+        <div class="zones" id="cl-assets">
+          <svg class="plot" id="cl-frontier" viewBox="0 0 100 100" preserveAspectRatio="none" role="img" aria-label="Expected return and standard deviation of the efficient portfolios and of the five assets"></svg>
+        </div>
+        <p class="axis x"><span>0%</span><span>Standard deviation</span><span>33%</span></p>
       </div>
-      <p class="axis">Standard deviation (across), expected return (up)</p>
     </figure>
     <figure>
-      <figcaption>Portfolio weights</figcaption>
-      <svg class="plot" id="cl-weights" viewBox="0 0 100 100" preserveAspectRatio="none" role="img" aria-label="Portfolio weight of each asset at each weight on variance"></svg>
-      <p class="axis">Weight on variance, from 0 to 1</p>
+      <figcaption>Weights of the assets</figcaption>
+      <div class="axes">
+        <p class="axis y"><span>0%</span><span>Portfolio weight</span><span>100%</span></p>
+        <svg class="plot" id="cl-weights" viewBox="0 0 100 100" preserveAspectRatio="none" role="img" aria-label="Portfolio weight of each asset at each weight on variance"></svg>
+        <p class="axis x"><span>0</span><span>Weight on variance</span><span>1</span></p>
+      </div>
     </figure>
   </div>
   <ul class="key">
