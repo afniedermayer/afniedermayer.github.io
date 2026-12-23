@@ -159,13 +159,6 @@ abstract = "We provide a Matlab quadratic optimization tool based on Markowitzâ€
 
 [[papers]]
 section = "working"
-title = "Informative Price Recommendations and Competition Policy in the Age of Artificial Intelligence"
-themes = ["Pricing", "Platforms and intermediaries"]
-with = ["Peter Vida"]
-year = 2026
-
-[[papers]]
-section = "working"
 title = "A Structural Model of Product Line Pricing in Differentiated Product Markets"
 themes = ["Pricing"]
 with = ["Isis Durrmeyer", "Matt Gentry", "Art Shneyerov"]
@@ -231,6 +224,12 @@ url = "/papers/career-concerns.pdf"
 abstract = "In many industries workers face a choice between high and low visibility jobs. The former let all potential employers observe performance, the latter only the current employer. This paper argues that workers getting a positive initial signal about their talent are willing to incur costs to work in high visibility jobs in order to avoid a hold up problem with the current employer in the second period. We show that workersâ€™ ability to choose jobs and to observe an initial signal about talent reverses predictions by standard models. In particular, (i) workers may exert less effort in high visibility jobs in a career concerns setup and (ii) firms may invest more in general human capital in more visible jobs."
 
 # --- Work in progress ---
+
+[[papers]]
+section = "progress"
+title = "Informative Price Recommendations and Competition Policy in the Age of Artificial Intelligence"
+themes = ["Pricing", "Platforms and intermediaries"]
+with = ["Peter Vida"]
 
 [[papers]]
 section = "progress"
