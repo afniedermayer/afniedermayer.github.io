@@ -144,6 +144,7 @@ abstract = "Inter-firm R&D collaborations through contractual arrangements have 
 section = "handbook"
 title = "Applying Markowitz’s Critical Line Algorithm"
 themes = ["Finance and insurance"]
+figure = "critical-line"
 with = ["Daniel Niedermayer"]
 venue = "Handbook of Portfolio Construction: Contemporary Applications of Markowitz Techniques"
 publisher = "edited by John Guerard, London: Springer"

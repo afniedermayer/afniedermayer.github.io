@@ -147,6 +147,16 @@ h2 { font-size: 1.625rem; }
 .key .k-tenant { width: .8rem; height: .8rem; border: 0; border-radius: 50%; background: var(--demand); }
 .key .k-tenant.leaves { background: var(--price); }
 .key .k-empty { width: 1rem; height: 1rem; border: 1px dashed var(--soft); border-radius: 3px; }
+.plot .asset { stroke: var(--c); }
+.plot .dot.asset { stroke: var(--c); stroke-width: 11; }
+.plot .dot.small { stroke-width: 7; }
+.plot .dot.hole { stroke: var(--paper); stroke-width: 5; }
+#cl-assets span { transform: translate(.45rem, -1.5rem); }
+#cl-rows i { display: inline-block; width: .8rem; height: .8rem; margin-right: .5rem; border-radius: 50%; background: var(--c); }
+#cl-rows .out { color: var(--soft); }
+.key .k-dot { width: .7rem; height: .7rem; border: 0; border-radius: 50%; background: var(--map-5); }
+.key .k-dot.hole { border: 3px solid var(--map-5); background: none; }
+.key .k-dot.now { background: var(--ink); }
 button.button { border: 0; font-family: inherit; cursor: pointer; }
 
 :is(.market, .figure) table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }

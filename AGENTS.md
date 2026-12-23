@@ -102,6 +102,8 @@ The other figures follow their papers as well. The comment at the top of each sc
 - `fees-figure.js`: Figures 1 and 2 of the transaction fees paper, for any truncation point.
 - `ratings-figure.js`: Proposition 3 of the ratings paper, with four states of the economy. The higher moments are held constant, as in the paper;
   without that, a higher variance can also make the agency stricter.
+- `critical-line-figure.js`: the critical line algorithm for five assets with lower bounds of 0. It gives the same turning points as `cla.jl` in
+  https://github.com/afniedermayer/CLA.jl. The dots are coloured by the asset that enters (filled) or leaves (hollow).
 - `rental-figure.js`: a simulation of the rental markets model. It pauses when it is out of view and does not start by itself if the visitor prefers reduced motion.
 
 `foreclosure-figure.js` solves the equilibrium of Propositions 3 to 5 of "Foreclosure Auctions" with illustrative parameters.

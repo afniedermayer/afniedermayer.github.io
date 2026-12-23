@@ -1,0 +1,34 @@
+<div class="figure" id="critical-line">
+  <h4>From the highest return to the lowest risk</h4>
+  <p>An investor values a high expected return and dislikes variance. Move the slider to change the weight on variance. The portfolio then moves along the efficient frontier. At each dot, one asset enters the portfolio or leaves it. The critical line algorithm jumps from dot to dot, because everything in between follows from a simple formula.</p>
+  <div class="panels">
+    <figure>
+      <figcaption>Efficient frontier</figcaption>
+      <div class="zones" id="cl-assets">
+        <svg class="plot" id="cl-frontier" viewBox="0 0 100 100" preserveAspectRatio="none" role="img" aria-label="Expected return and standard deviation of the efficient portfolios and of the five assets"></svg>
+      </div>
+      <p class="axis">Standard deviation (across), expected return (up)</p>
+    </figure>
+    <figure>
+      <figcaption>Portfolio weights</figcaption>
+      <svg class="plot" id="cl-weights" viewBox="0 0 100 100" preserveAspectRatio="none" role="img" aria-label="Portfolio weight of each asset at each weight on variance"></svg>
+      <p class="axis">Weight on variance, from 0 to 1</p>
+    </figure>
+  </div>
+  <ul class="key">
+    <li><i class="k-dot"></i>An asset enters</li>
+    <li><i class="k-dot hole"></i>An asset leaves</li>
+    <li><i class="k-dot now"></i>Portfolio shown</li>
+  </ul>
+  <div class="control">
+    <div class="slider">
+      <label for="cl-weight">Weight on variance: <span id="cl-value"></span></label>
+      <input id="cl-weight" type="range" min="0" max="100" value="50">
+    </div>
+  </div>
+  <table>
+    <thead><tr><td>Asset</td><th scope="col">Expected return</th><th scope="col">Standard deviation</th><th scope="col">Portfolio weight</th></tr></thead>
+    <tbody id="cl-rows"></tbody>
+  </table>
+  <p class="hint">Illustrative numbers for five assets. The investor maximizes (1 − <i>x</i>) · expected return − <i>x</i> · variance, where <i>x</i> is the weight on variance. The weights of the assets add up to 1 and cannot be negative. In the notation of the paper, λ = (1 − <i>x</i>) / (2<i>x</i>), and the dots are the turning points.</p>
+</div>
