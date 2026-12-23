@@ -66,7 +66,10 @@
   const frontier = path("ink", all.filter(p => p.x >= 0).map(R)) + path("ink old", all.filter(p => p.x <= 0).map(R)) + single.map((p, i) => dot("asset small", p, i)).join("");
   const frontierTurns = at.map((p, k) => turn(R(p), stops[k])).join("");
   const weights = stops.map(s => path("level", [W(s.x, 0), W(s.x, 1)])).join("")
-    + MEAN.map((_, i) => path("asset", all.filter((p, k) => [all[k - 1], p, all[k + 1]].some(o => o && o.w[i] > 1e-9)).map(p => W(p.x, Math.max(0, p.w[i]))), i)).join("");
+    + MEAN.map((_, i) => {
+      const held = all.filter((p, k) => [all[k - 1], p, all[k + 1]].some(o => o && o.w[i] > 1e-9)), part = (cls, on) => path(cls, held.filter(on).map(p => W(p.x, Math.max(0, p.w[i]))), i);
+      return part("asset", p => p.x >= 0) + part("asset old", p => p.x <= 0);
+    }).join("");
   const weightTurns = stops.map(s => turn(W(s.x, 0), s)).join("");
   el("assets").insertAdjacentHTML("beforeend", single.map(([a, b], i) => `<span style="left:${a}%;top:${b}%">${NAMES[i]}</span>`).join(""));
 
