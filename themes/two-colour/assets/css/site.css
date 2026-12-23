@@ -156,6 +156,8 @@ h2 { font-size: 1.625rem; }
 .plot .dot.asset { stroke: var(--c); stroke-width: 11; }
 .plot .dot.small { stroke-width: 7; }
 .plot .dot.hole { stroke: var(--paper); stroke-width: 5; }
+.axes .x:has(#cl-zero) { position: relative; }
+#cl-zero { position: absolute; transform: translateX(-50%); }
 #cl-assets span { transform: translate(.45rem, -1.5rem); }
 #cl-rows i { display: inline-block; width: .8rem; height: .8rem; margin-right: .5rem; border-radius: 50%; background: var(--c); }
 #cl-rows .out { color: var(--soft); }

@@ -104,7 +104,7 @@ The other figures follow their papers as well. The comment at the top of each sc
   without that, a higher variance can also make the agency stricter.
 - `critical-line-figure.js`: the critical line algorithm for five assets with lower bounds of 0. It gives the same turning points as `cla.jl` in
   https://github.com/afniedermayer/CLA.jl, continued to negative λ for the lower part of the minimum volatility frontier (dashed).
-  The dots are coloured by the asset that enters (filled) or leaves (hollow) as the weight on expected return falls.
+  The dots are coloured by the asset that enters (filled) or leaves (hollow) as λ falls. The slider is λ, from the last to the first turning point.
 - `rental-figure.js`: a simulation of the rental markets model. It pauses when it is out of view and does not start by itself if the visitor prefers reduced motion.
 
 `foreclosure-figure.js` solves the equilibrium of Propositions 3 to 5 of "Foreclosure Auctions" with illustrative parameters.
