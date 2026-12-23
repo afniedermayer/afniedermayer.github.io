@@ -1,40 +1,43 @@
 <div class="figure" id="critical-line">
-  <h4>From the highest return to the lowest risk</h4>
-  <p>An investor values a high expected return and dislikes variance. Move the slider to change the weight on variance. A higher weight moves the portfolio down the efficient frontier, to a lower standard deviation and a lower expected return. At each dot, one asset enters the portfolio or leaves it. The critical line algorithm jumps from dot to dot, because everything in between follows from a simple formula.</p>
+  <h4>From the highest to the lowest expected return</h4>
+  <p>The minimum volatility frontier shows the portfolios with the lowest standard deviation for each expected return. Move the slider to change the weight on expected return. At 0, only the variance counts, and the portfolio is the least risky one of all. A negative weight means that the investor prefers a low return. This gives the lower part of the frontier, where the same risk would also allow a higher return. At each dot, one asset enters the portfolio or leaves it. The critical line algorithm starts at the highest return and jumps down from dot to dot, because everything in between follows from a simple formula.</p>
   <div class="panels">
     <figure>
-      <figcaption>Efficient frontier</figcaption>
+      <figcaption>Minimum volatility frontier</figcaption>
       <div class="axes">
-        <p class="axis y"><span>4%</span><span>Expected return</span><span>14%</span></p>
+        <p class="axis y"><span>2%</span><span>Expected return</span><span>16%</span></p>
         <div class="zones" id="cl-assets">
-          <svg class="plot" id="cl-frontier" viewBox="0 0 100 100" preserveAspectRatio="none" role="img" aria-label="Expected return and standard deviation of the efficient portfolios and of the five assets"></svg>
+          <svg class="plot" id="cl-frontier" viewBox="0 0 100 100" preserveAspectRatio="none" role="img" aria-label="Expected return and standard deviation of the portfolios on the frontier and of the five assets"></svg>
         </div>
-        <p class="axis x"><span>0%</span><span>Standard deviation</span><span>33%</span></p>
+        <p class="axis x"><span>0%</span><span>Standard deviation</span><span>25%</span></p>
       </div>
     </figure>
     <figure>
       <figcaption>Weights of the assets</figcaption>
       <div class="axes">
         <p class="axis y"><span>0%</span><span>Portfolio weight</span><span>100%</span></p>
-        <svg class="plot" id="cl-weights" viewBox="0 0 100 100" preserveAspectRatio="none" role="img" aria-label="Portfolio weight of each asset at each weight on variance"></svg>
-        <p class="axis x"><span>0</span><span>Weight on variance</span><span>1</span></p>
+        <svg class="plot" id="cl-weights" viewBox="0 0 100 100" preserveAspectRatio="none" role="img" aria-label="Portfolio weight of each asset at each weight on expected return"></svg>
+        <p class="axis x"><span>−1</span><span>0</span><span>1</span></p>
+        <p class="axis x title">Weight on expected return</p>
       </div>
     </figure>
   </div>
   <ul class="key">
-    <li><i class="k-dot"></i>An asset enters</li>
-    <li><i class="k-dot hole"></i>An asset leaves</li>
+    <li><i class="k-ink"></i>Efficient part</li>
+    <li><i class="k-old"></i>Lower part</li>
+    <li><i class="k-dot"></i>Asset enters as the weight falls</li>
+    <li><i class="k-dot hole"></i>Asset leaves as the weight falls</li>
     <li><i class="k-dot now"></i>Portfolio shown</li>
   </ul>
   <div class="control">
     <div class="slider">
-      <label for="cl-weight">Weight on variance: <span id="cl-value"></span></label>
-      <input id="cl-weight" type="range" min="0" max="100" value="50">
+      <label for="cl-weight">Weight on expected return: <span id="cl-value"></span></label>
+      <input id="cl-weight" type="range" min="-100" max="100" value="40">
     </div>
   </div>
   <table>
     <thead><tr><td>Asset</td><th scope="col">Expected return</th><th scope="col">Standard deviation</th><th scope="col">Portfolio weight</th></tr></thead>
     <tbody id="cl-rows"></tbody>
   </table>
-  <p class="hint">Illustrative numbers for five assets. The investor maximizes (1 − <i>x</i>) · expected return − <i>x</i> · variance, where <i>x</i> is the weight on variance. The weights of the assets add up to 1 and cannot be negative. In the notation of the paper, λ = (1 − <i>x</i>) / (2<i>x</i>), and the dots are the turning points.</p>
+  <p class="hint">Illustrative numbers for five assets. The investor maximizes <i>x</i> · expected return − (1 − |<i>x</i>|) · variance, where <i>x</i> is the weight on expected return. The weights of the assets add up to 1 and cannot be negative. In the notation of the paper, λ = <i>x</i> / (2(1 − |<i>x</i>|)), and the dots are the turning points.</p>
 </div>

@@ -151,6 +151,7 @@ h2 { font-size: 1.625rem; }
 .axes .axis { display: flex; justify-content: space-between; gap: .25rem; white-space: nowrap; }
 .axes .y { margin: 0; writing-mode: vertical-rl; rotate: 180deg; }
 .axes .x { grid-column: 2; }
+.axes .title { justify-content: center; margin-top: 0; padding: 0; background: none; color: var(--soft); }
 .plot .asset { stroke: var(--c); }
 .plot .dot.asset { stroke: var(--c); stroke-width: 11; }
 .plot .dot.small { stroke-width: 7; }
