@@ -147,7 +147,7 @@ Microeconomics, Theoretical and Empirical Industrial Organization, Auction Theor
 #for p in of("progress") { numbered(paper(p)) }
 
 = Grants and Awards
-- Agence Nationale de la Recherche (ANR), project THINMARKETS: Thin Markets, Platforms, and Auctions, 2026–2030 (EUR 249 700 total funding, scientific coordinator, with Régis Renault and Xavier Lambin, CY Cergy Paris Université and ESSEC Business School)
+- Agence Nationale de la Recherche (ANR), project THINMARKETS: Thin Markets, Platforms, and Auctions, 2026–2030 (EUR 249 700 total funding, principal investigator and scientific coordinator, with Régis Renault and Xavier Lambin, CY Cergy Paris Université and ESSEC Business School)
 - The Paris Seine Initiative Ambition Call SMCECON project, 2020–2024 (EUR 396 000 grant, co-investigator)
 - Labex MME-DII Chaire d’Excellence, Cergy Paris Université, 2019–2023 (EUR 40 000 grant, sole recipient)
 - Funding by the “Deutsche Forschungsgemeinschaft” through “Sonderforschungsbereich Transregio 15” (Governance and The Efficiency of Economic Systems)
