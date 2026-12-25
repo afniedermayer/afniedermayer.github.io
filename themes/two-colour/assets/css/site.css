@@ -122,8 +122,9 @@ h2 { font-size: 1.625rem; }
 .slider input::-moz-range-thumb { width: 16px; height: 28px; border: 0; border-radius: 8px; background: var(--blue); }
 
 .plot .ink { stroke: var(--ink); stroke-width: 2; }
-.plot .bar { fill: color-mix(in srgb, var(--map-5) 45%, transparent); stroke: none; }
+.plot .bar { fill: color-mix(in srgb, var(--stock) 45%, transparent); stroke: none; }
 .key .k-ink { border-color: var(--ink); }
+.key .k-bar { height: .8rem; border: 0; background: color-mix(in srgb, var(--stock) 45%, transparent); }
 .cut { --c: var(--supply); margin-top: 1.5rem; }
 .cut label { display: block; font-weight: 700; }
 .play { margin-top: 1rem; }
@@ -135,8 +136,8 @@ h2 { font-size: 1.625rem; }
 .zones .lenient { top: .75rem; left: .75rem; }
 .zones .strict { bottom: .75rem; right: .75rem; }
 .plot .zone { stroke: none; }
-.plot .zone.lenient { fill: color-mix(in srgb, var(--map-3) 28%, transparent); }
-.plot .zone.strict { fill: color-mix(in srgb, var(--price) 28%, transparent); }
+.plot .zone.lenient { fill: color-mix(in srgb, var(--demand) 28%, transparent); }
+.plot .zone.strict { fill: color-mix(in srgb, var(--supply) 28%, transparent); }
 .flats { display: grid; grid-template-columns: repeat(10, 1fr); gap: 4px; }
 .flats i { aspect-ratio: 1; padding: 18%; border: 1px solid var(--rule); border-radius: 3px; overflow: hidden; }
 .flats i:has(b[class=""]) { border: 1px dashed var(--soft); }
@@ -161,8 +162,8 @@ h2 { font-size: 1.625rem; }
 #cl-assets span { transform: translate(.45rem, -1.5rem); }
 #cl-rows i { display: inline-block; width: .8rem; height: .8rem; margin-right: .5rem; border-radius: 50%; background: var(--c); }
 #cl-rows .out { color: var(--soft); }
-.key .k-dot { width: .7rem; height: .7rem; border: 0; border-radius: 50%; background: var(--map-5); }
-.key .k-dot.hole { border: 3px solid var(--map-5); background: none; }
+.key .k-dot { width: .7rem; height: .7rem; border: 0; border-radius: 50%; background: var(--soft); }
+.key .k-dot.hole { border: 3px solid var(--soft); background: none; }
 .key .k-dot.now { background: var(--ink); }
 button.button { border: 0; font-family: inherit; cursor: pointer; }
 
@@ -328,7 +329,7 @@ footer address { padding-block: 2.5rem 3rem; }
   .prose > h2 { margin-bottom: 1rem; }
   .prose > h2 + :is(h3, p, ul) { margin-top: 0; }
   .panels { gap: 1.25rem; }
-  #critical-line .panels { grid-template-columns: minmax(0, 1fr); }
+  :is(#critical-line, #ratings) .panels { grid-template-columns: minmax(0, 1fr); }
   .with-tax { grid-template-columns: 2.75rem 1fr 1fr; gap: .75rem; }
   .market .scale { margin-left: 8px; }
   .strip, .slider, .papers .figure .slider { grid-template-columns: 1fr; gap: .4rem; }

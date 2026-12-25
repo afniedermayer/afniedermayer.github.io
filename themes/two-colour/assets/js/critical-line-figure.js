@@ -54,7 +54,7 @@
 
   const el = id => document.getElementById("cl-" + id);
   const draw = pts => pts.map(([a, b], i) => `${i ? "L" : "M"}${a.toFixed(2)} ${b.toFixed(2)}`).join("");
-  const colour = i => `--c:var(--map-${i + 1})`;
+  const colour = i => `--c:var(--${["supply", "demand", "stock", "price", "soft"][i]})`;
   const path = (cls, pts, i) => `<path class="${cls}"${i === undefined ? "" : ` style="${colour(i)}"`} d="${draw(pts)}"/>`;
   const dot = (cls, p, i) => path("dot " + cls, [p, p], i);
   const turn = (p, c) => dot("asset", p, c.asset) + (c.enters ? "" : dot("hole", p));

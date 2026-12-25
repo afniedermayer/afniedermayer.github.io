@@ -96,6 +96,7 @@ The colours are `--map-1`, `--map-2` and so on in `site.css`; a new theme needs 
 The panic purchases figure is also on the homepage, from the same files.
 Colours are shared by all figures: demand or buyer `--demand` (blue), supply or seller `--supply` (orange), dashed lines for the
 case without the change.
+Figures use only the four colours of the panic purchases paper (`--demand`, `--supply`, `--stock`, `--price`) and grey or black. `--map-3` and `--map-5` are for the research map only.
 
 The other figures follow their papers as well. The comment at the top of each script names the equations and what to check when a parameter changes:
 
