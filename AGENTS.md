@@ -46,7 +46,7 @@ The repository is public: https://github.com/afniedermayer/afniedermayer.github.
 | `main` | https://afniedermayer.github.io/ |
 | `staging` | https://afniedermayer.github.io/staging/ |
 
-Try a change on `staging`, then merge `staging` into `main`. Each run builds both branches, each with its own versions of Hugo and Typst.
+Browser tabs of the staging version start with "Staging:". Try a change on `staging`, then merge `staging` into `main`. Each run builds both branches, each with its own versions of Hugo and Typst.
 If `staging` does not build, a push to `main` still deploys, without `/staging/`.
 Links must work below `/staging/` too: use `relURL`, `RelPermalink` or `_partials/url.html` in templates, never a fixed `/path`.
 
