@@ -50,6 +50,8 @@ Browser tabs of the staging version start with "Staging:". Try a change on `stag
 If `staging` does not build, a push to `main` still deploys, without `/staging/`.
 Links must work below `/staging/` too: use `relURL`, `RelPermalink` or `_partials/url.html` in templates, never a fixed `/path`.
 
+If a push starts no run, use "Run workflow" on the Actions page; if that keeps happening, disable and enable Actions in the repository settings (this helped on 2026-12-28).
+
 Search engines are asked to stay away (`noindex`) from every address except `website` in `data/profile.toml`.
 When that domain is connected in the Pages settings, the next build of `main` allows indexing by itself; `staging` stays hidden.
 
