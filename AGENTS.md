@@ -8,9 +8,9 @@ It replaces https://andras.niedermayer.ch, so the existing paths must keep worki
 
 - Never invent facts, links or bibliographic details. If something is missing, leave it out and ask.
 - `resume_p.odt` is private source material. It is in `.gitignore`; never commit it.
-- The past Empirical Industrial Organization courses have no material link on purpose: it contains sample solutions. Do not add one.
+- The past Empirical Industrial Organization courses have no material link on purpose. Do not add one.
 - `static/cv.pdf` and `public/` are build output and are not committed.
-- Hugo and Typst versions are pinned in `.github/workflows/deploy.yml`, with checksums. Change version and checksum together, and use the same versions locally.
+- Hugo and Typst versions are pinned in `.github/actions/build/action.yml`, with checksums. Change version and checksum together, and use the same versions locally.
 
 ## Structure
 
@@ -37,7 +37,21 @@ hugo --gc --minify # full build into public/
 ```
 
 Build the CV first, because Hugo copies `static/cv.pdf` to `/cv.pdf`.
-A push to `main` does the same on GitHub Actions and deploys to GitHub Pages.
+## Publish
+
+The repository is public: https://github.com/afniedermayer/afniedermayer.github.io. GitHub Actions builds and deploys after each push:
+
+| Branch | Address |
+| --- | --- |
+| `main` | https://afniedermayer.github.io/ |
+| `staging` | https://afniedermayer.github.io/staging/ |
+
+Try a change on `staging`, then merge `staging` into `main`. Each run builds both branches, each with its own versions of Hugo and Typst.
+If `staging` does not build, a push to `main` still deploys, without `/staging/`.
+Links must work below `/staging/` too: use `relURL`, `RelPermalink` or `_partials/url.html` in templates, never a fixed `/path`.
+
+Search engines are asked to stay away (`noindex`) from every address except `website` in `data/profile.toml`.
+When that domain is connected in the Pages settings, the next build of `main` allows indexing by itself; `staging` stays hidden.
 
 ## Add a paper
 

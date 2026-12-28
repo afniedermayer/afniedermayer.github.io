@@ -1,0 +1,31 @@
+name: Build the CV and the website
+description: Builds the checkout this action belongs to, with its own pinned versions. The result is in public/ of that checkout.
+
+inputs:
+  base-url:
+    description: Address the site will have, without a slash at the end
+    required: true
+
+runs:
+  using: composite
+  steps:
+    - name: Install Hugo and Typst, build the CV and the site
+      shell: bash
+      working-directory: ${{ github.action_path }}/../../..
+      env:
+        BASE_URL: ${{ inputs.base-url }}
+        HUGO_VERSION: 0.172.4
+        HUGO_SHA256: e7a5c3373338eea0dad89f13a612ea2885cf60b25d72f33ce772f4a6f9a82a14
+        TYPST_VERSION: 0.15.1
+        TYPST_SHA256: a6d077d0a95eed5a2eba715b2dae06be954f624ccbf85758a03f389ded33118c
+      run: |
+        tools=$(mktemp -d)
+        curl -fsSL --retry 3 -o "$tools/hugo.tar.gz" "https://github.com/gohugoio/hugo/releases/download/v${HUGO_VERSION}/hugo_extended_${HUGO_VERSION}_linux-amd64.tar.gz"
+        curl -fsSL --retry 3 -o "$tools/typst.tar.xz" "https://github.com/typst/typst/releases/download/v${TYPST_VERSION}/typst-x86_64-unknown-linux-musl.tar.xz"
+        echo "${HUGO_SHA256}  $tools/hugo.tar.gz" | sha256sum --check
+        echo "${TYPST_SHA256}  $tools/typst.tar.xz" | sha256sum --check
+        tar -xzf "$tools/hugo.tar.gz" -C "$tools" hugo
+        tar -xJf "$tools/typst.tar.xz" -C "$tools" --strip-components=1
+        mkdir -p static
+        "$tools/typst" compile --root . --font-path cv/fonts --ignore-system-fonts --input "site=$BASE_URL" cv/cv.typ static/cv.pdf
+        "$tools/hugo" --gc --minify --panicOnWarning --baseURL "$BASE_URL/"

@@ -64,7 +64,9 @@
   grid(columns: (0.8cm, 1fr), context [#entry.display().], body)
 }
 
-#let full(url) = if url.starts-with("/") { profile.website + url } else { url }
+// Papers on this site are linked at the address the CV is built for: --input site=https://...
+#let site = sys.inputs.at("site", default: profile.website)
+#let full(url) = if url.starts-with("/") { site + url } else { url }
 // Turns [label](url) inside a data field into a link.
 #let linked(s) = {
   let rest = s

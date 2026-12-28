@@ -1,0 +1,7 @@
+User-agent: *
+{{- if partial "is-live.html" . }}
+Disallow: /staging/
+{{- else }}
+{{/* Pages carry a noindex tag, which search engines must be able to read. PDFs cannot carry one. */ -}}
+Disallow: /*.pdf$
+{{- end }}

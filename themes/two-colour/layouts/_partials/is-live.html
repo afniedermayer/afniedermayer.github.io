@@ -1,0 +1,4 @@
+{{- /* True only at the address in data/profile.toml. Everywhere else (github.io, /staging/, preview) search engines are asked to stay away. */ -}}
+{{- $here := urls.Parse site.BaseURL -}}
+{{- $live := urls.Parse hugo.Data.profile.website -}}
+{{- return (and (eq $here.Host $live.Host) (in (slice "" "/") $here.Path)) -}}
