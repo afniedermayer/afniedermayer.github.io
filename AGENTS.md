@@ -10,7 +10,7 @@ It replaces https://andras.niedermayer.ch, so the existing paths must keep worki
 - `resume_p.odt` is private source material. It is in `.gitignore`; never commit it.
 - The past Empirical Industrial Organization courses have no material link on purpose. Do not add one.
 - `static/cv.pdf` and `public/` are build output and are not committed.
-- Hugo and Typst versions are pinned in `.github/actions/build/action.yml`, with checksums. Change version and checksum together, and use the same versions locally.
+- Hugo and Typst versions are pinned in `scripts/install-tools.sh`, with checksums. Change version and checksum together, and use the same versions locally.
 
 ## Structure
 
@@ -37,6 +37,15 @@ hugo --gc --minify # full build into public/
 ```
 
 Build the CV first, because Hugo copies `static/cv.pdf` to `/cv.pdf`.
+
+## Live preview
+
+`./preview` starts `hugo server` and `typst watch` together; Ctrl+C stops both. PowerShell runs `preview.ps1`, Linux and GitHub Codespaces run `preview`: keep them in step.
+The website is at http://localhost:1313. Only in the preview, its CV page also shows the PDF and reloads after each change.
+With the Tinymist extension, VS Code shows the CV beside the code while you type; `.vscode/settings.json` gives it the fonts.
+
+`.devcontainer/devcontainer.json` sets up GitHub Codespaces: it runs `scripts/install-tools.sh` once and `./preview` each time the codespace opens.
+
 ## Publish
 
 The repository is public: https://github.com/afniedermayer/afniedermayer.github.io. GitHub Actions builds and deploys after each push:

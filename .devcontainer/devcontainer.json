@@ -1,0 +1,14 @@
+// GitHub Codespaces: installs Hugo and Typst, then starts the live preview of the website and the CV.
+{
+  "name": "Website and CV",
+  "image": "mcr.microsoft.com/devcontainers/base:ubuntu-24.04",
+  "onCreateCommand": "sudo bash scripts/install-tools.sh /usr/local/bin",
+  "postAttachCommand": "./preview",
+  "forwardPorts": [1313],
+  "portsAttributes": {
+    "1313": { "label": "Website preview", "onAutoForward": "openPreview" }
+  },
+  "customizations": {
+    "vscode": { "extensions": ["myriad-dreamin.tinymist"] }
+  }
+}

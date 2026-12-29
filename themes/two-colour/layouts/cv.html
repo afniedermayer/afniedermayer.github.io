@@ -2,6 +2,11 @@
 {{ partial "title.html" . }}
 <div class="wrap">
   <p class="lead"><a class="button" href="{{ "cv.pdf" | relURL }}">Curriculum Vitae (PDF)</a></p>
+  {{- if hugo.IsServer }}
+  {{- /* Only in the local preview: shows the CV on the page, so that it reloads after each change. */}}
+  <iframe id="cv-preview" title="CV" style="width: 100%; height: 90vh; border: 0"></iframe>
+  <script>document.getElementById("cv-preview").src = {{ "cv.pdf" | relURL }} + "?" + Date.now()</script>
+  {{- end }}
 </div>
 {{ range slice (dict "title" "Positions" "rows" hugo.Data.profile.positions) (dict "title" "Education" "rows" hugo.Data.profile.education) }}
 <section class="split wrap">

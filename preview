@@ -1,0 +1,19 @@
+#!/usr/bin/env bash
+# Live preview of the website and the CV. Windows runs preview.ps1 instead, with the same command: ./preview
+# Ctrl+C stops both. In GitHub Codespaces this starts by itself.
+cd "$(dirname "$0")" || exit
+if curl -s -o /dev/null localhost:1313; then
+  echo "The preview is already running at http://localhost:1313 (CV: /cv/)."
+  exit
+fi
+
+args=(--port 1313 --navigateToChanged)
+if [ -n "$CODESPACE_NAME" ]; then
+  # The browser reaches the server through GitHub's address, on port 443.
+  args+=(--baseURL "https://$CODESPACE_NAME-1313.$GITHUB_CODESPACES_PORT_FORWARDING_DOMAIN/" --appendPort=false --liveReloadPort 443)
+fi
+
+trap 'kill $cv 2>/dev/null' EXIT
+typst watch --root . --font-path cv/fonts --ignore-system-fonts cv/cv.typ static/cv.pdf &
+cv=$!
+hugo server "${args[@]}"

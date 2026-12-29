@@ -1,0 +1,5 @@
+{
+  // The CV preview uses the same fonts as the build.
+  "tinymist.fontPaths": ["${workspaceFolder}/cv/fonts"],
+  "tinymist.systemFonts": false
+}
