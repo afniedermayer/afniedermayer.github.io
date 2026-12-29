@@ -17,19 +17,24 @@
 <link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}">
 {{- end }}
 <script>
-{{- /* The device setting is the default. A different choice is stored in the visitor's browser, and is applied before the page is drawn. */}}
+{{- /* Light, dark or device. The choice is stored in the visitor's browser, and is applied before the page is drawn. */}}
 (root => {
-  const device = matchMedia("(prefers-color-scheme: dark)");
+  const apply = mode => {
+    root.classList.remove("light", "dark");
+    if (mode !== "device") root.classList.add(mode);
+    for (const b of document.querySelectorAll("[data-set-mode]")) b.setAttribute("aria-pressed", b.dataset.setMode === mode);
+  };
   let mode = null;
   try { mode = localStorage.getItem("mode"); } catch {}
-  if (mode === "light" || mode === "dark") root.classList.add(mode);
+  if (mode !== "light" && mode !== "dark") mode = "device";
+  apply(mode);
+  addEventListener("DOMContentLoaded", () => apply(mode));
   addEventListener("click", e => {
-    if (!e.target.closest(".mode")) return;
-    const dark = root.classList.contains("dark") || device.matches && !root.classList.contains("light");
-    const next = dark ? "light" : "dark", same = device.matches === !dark;
-    root.classList.remove("light", "dark");
-    if (!same) root.classList.add(next);
-    try { same ? localStorage.removeItem("mode") : localStorage.setItem("mode", next); } catch {}
+    const button = e.target.closest("[data-set-mode]");
+    if (!button) return;
+    apply(mode = button.dataset.setMode);
+    try { mode === "device" ? localStorage.removeItem("mode") : localStorage.setItem("mode", mode); } catch {}
+    document.getElementById("modes").hidePopover();
   });
 })(document.documentElement);
 </script>
@@ -46,10 +51,17 @@
     <li><a href="{{ .URL }}"{{ if or ($page.IsMenuCurrent "main" .) ($page.HasMenuCurrent "main" .) (eq .Page $page.Parent) }} aria-current="true"{{ end }}>{{ .Name }}</a></li>
     {{- end }}
   </ul>
-  <button class="mode" type="button">
-    <span class="to-light" title="Light mode">{{ (resources.Get "icons/sun-fill.svg").Content | safeHTML }}<span class="sr">Switch to light mode</span></span>
-    <span class="to-dark" title="Dark mode">{{ (resources.Get "icons/moon-stars-fill.svg").Content | safeHTML }}<span class="sr">Switch to dark mode</span></span>
+  {{- $modes := slice (dict "key" "light" "label" "Light" "icon" "sun-fill") (dict "key" "dark" "label" "Dark" "icon" "moon-stars-fill") (dict "key" "device" "label" "Device" "icon" "circle-half") }}
+  <button class="mode" type="button" popovertarget="modes" title="Light or dark">
+    {{- range $modes }}
+    <span class="is-{{ .key }}">{{ (resources.Get (printf "icons/%s.svg" .icon)).Content | safeHTML }}<span class="sr">Light or dark: {{ .label }}</span></span>
+    {{- end }}
   </button>
+  <div id="modes" popover>
+    {{- range $modes }}
+    <button type="button" data-set-mode="{{ .key }}">{{ (resources.Get (printf "icons/%s.svg" .icon)).Content | safeHTML }}{{ .label }}</button>
+    {{- end }}
+  </div>
 </nav>
 <main id="main">
 {{ block "main" . }}{{ end }}

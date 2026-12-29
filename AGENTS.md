@@ -113,8 +113,7 @@ on the slider, which makes the equilibrium unique. Check this again if you chang
 
 ## Light and dark mode
 
-The default is the visitor's device setting. The switch in the menu adds the class `light` or `dark` to `<html>`, and the choice is kept in the visitor's browser.
-Switching back to the device setting deletes the stored choice.
+The default is the visitor's device setting. The menu behind the sun, moon or half circle offers light, dark and device. Light and dark add a class of that name to `<html>` and are kept in the visitor's browser; device removes both.
 The script is in `baseof.html`. Write colours that differ as `light-dark(light, dark)` in `site.css`, and check both modes.
 
 ## The research map

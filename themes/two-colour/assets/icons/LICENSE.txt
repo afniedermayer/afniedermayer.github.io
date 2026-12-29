@@ -1,5 +1,5 @@
 linkedin, googlescholar, github, orcid: Simple Icons (https://simpleicons.org), CC0 1.0.
-envelope-fill, telephone-fill, house-fill, sun-fill, moon-stars-fill: Bootstrap Icons (https://icons.getbootstrap.com), licence below.
+envelope-fill, telephone-fill, house-fill, sun-fill, moon-stars-fill, circle-half: Bootstrap Icons (https://icons.getbootstrap.com), licence below.
 
 The MIT License (MIT)
 
