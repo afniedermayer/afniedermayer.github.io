@@ -1,11 +1,12 @@
-// Lines and highlighting of the research map (_partials/research-map.html)
+// Lines, highlighting and title sizes of the research map (_partials/research-map.html).
+// Pointing highlights. A click pins a theme or a paper, and the titles that belong to it grow.
 (() => {
   const map = document.querySelector("#map .web");
   if (!map) return;
   const svg = map.querySelector("svg");
   const themes = [...map.querySelectorAll("[data-theme]")];
   const papers = [...map.querySelectorAll("[data-main]")];
-  let pinned = null, pointed = null;
+  let pinned = null, pointed = null, width = 0, moving = 0;
 
   const lines = papers.flatMap((paper) => {
     const other = paper.dataset.other.split(" ").filter(Boolean);
@@ -30,6 +31,31 @@
     }
   }
 
+  const grown = (paper, node) => !!node && lines.some((l) => l.paper === paper && (l.paper === node || l.theme === node));
+  const resize = (node) => papers.forEach((p) => p.parentElement.classList.toggle("big", grown(p, node)));
+
+  // Reserves the height of the largest selection, so that nothing moves away when titles grow.
+  function reserve() {
+    map.classList.add("measuring");
+    map.style.minHeight = "";
+    const heights = [...themes, ...papers].map((n) => { resize(n); return map.offsetHeight; });
+    resize(pinned);
+    map.style.minHeight = Math.max(...heights) + "px";
+    map.offsetHeight; // applies the sizes before the transition is switched on again
+    map.classList.remove("measuring");
+    draw();
+  }
+
+  function pin(node) {
+    pinned = node;
+    resize(node);
+    show();
+    // The lines follow the titles until the transition has ended.
+    const end = performance.now() + 600;
+    cancelAnimationFrame(moving);
+    (function follow() { draw(); if (performance.now() < end) moving = requestAnimationFrame(follow); })();
+  }
+
   function show() {
     const node = pointed || pinned;
     const on = lines.filter((l) => !node || l.theme === node || l.paper === node);
@@ -46,6 +72,19 @@
     n.addEventListener("focus", () => { if (n.matches(":focus-visible")) { pointed = n; show(); } });
     n.addEventListener("blur", () => { pointed = null; show(); });
   }
-  themes.forEach((t) => t.addEventListener("click", () => { pinned = pinned === t ? null : t; show(); }));
-  new ResizeObserver(draw).observe(map);
+  map.addEventListener("click", (e) => {
+    const node = e.target.closest("[data-theme], [data-main]");
+    if (papers.includes(node)) {
+      // The first click makes the title grow, the next one follows the link. Opening in a new tab always works.
+      if (grown(node, pinned) || e.ctrlKey || e.metaKey || e.shiftKey) return;
+      e.preventDefault();
+    }
+    pin(node === pinned ? null : node);
+  });
+  new ResizeObserver(() => {
+    if (!map.offsetWidth || map.offsetWidth === width) return;
+    width = map.offsetWidth;
+    reserve();
+  }).observe(map);
+  document.fonts.ready.then(() => { if (width) reserve(); });
 })();

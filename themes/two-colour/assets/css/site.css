@@ -235,12 +235,16 @@ button.button { border: 0; font-family: inherit; cursor: pointer; }
 .themes { display: flex; flex-direction: column; justify-content: space-around; gap: .75rem; }
 .themes button { width: 100%; padding: .6rem .75rem; border: 2px solid var(--c); border-radius: .5rem; background: color-mix(in srgb, var(--c) 14%, var(--paper)); color: var(--ink); font: inherit; font-weight: 700; line-height: 1.25; cursor: pointer; }
 .themes button[aria-pressed="true"] { background: color-mix(in srgb, var(--c) 40%, var(--paper)); }
-.nodes li { position: relative; padding: .3rem 0 .3rem 1.1rem; line-height: 1.35; }
+.nodes { display: flex; flex-direction: column; justify-content: space-between; }
+.nodes li { position: relative; padding: .3rem 0 .3rem 1.1rem; font-size: .75rem; line-height: 1.35; }
+.nodes .big { font-size: inherit; }
 .nodes li::before { content: ""; position: absolute; left: -.3rem; top: calc(50% - .3rem); width: .6rem; height: .6rem; border-radius: 50%; background: var(--c); }
 .nodes a { color: var(--ink); text-decoration: none; }
 .nodes a:hover { text-decoration: underline; }
-.nodes span { color: var(--soft); font-size: .9375rem; white-space: nowrap; }
-.web :is(path, li) { transition: opacity .15s; }
+.nodes span { color: var(--soft); font-size: .88em; white-space: nowrap; }
+.web :is(path, li) { transition: opacity .15s, font-size .4s ease-in-out; }
+.measuring li { transition: none; }
+@media (prefers-reduced-motion: reduce) { .web li { transition: none; } }
 .web path.off { opacity: .1; }
 .web li.off { opacity: .3; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
