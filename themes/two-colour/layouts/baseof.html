@@ -17,13 +17,19 @@
 <link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}">
 {{- end }}
 <script>
-{{- /* Dark is the default. The choice is stored in the visitor's browser, and is applied before the page is drawn. */}}
+{{- /* The device setting is the default. A different choice is stored in the visitor's browser, and is applied before the page is drawn. */}}
 (root => {
-  try { root.classList.toggle("light", localStorage.getItem("mode") === "light"); } catch {}
+  const device = matchMedia("(prefers-color-scheme: dark)");
+  let mode = null;
+  try { mode = localStorage.getItem("mode"); } catch {}
+  if (mode === "light" || mode === "dark") root.classList.add(mode);
   addEventListener("click", e => {
     if (!e.target.closest(".mode")) return;
-    const light = root.classList.toggle("light");
-    try { localStorage.setItem("mode", light ? "light" : "dark"); } catch {}
+    const dark = root.classList.contains("dark") || device.matches && !root.classList.contains("light");
+    const next = dark ? "light" : "dark", same = device.matches === !dark;
+    root.classList.remove("light", "dark");
+    if (!same) root.classList.add(next);
+    try { same ? localStorage.removeItem("mode") : localStorage.setItem("mode", next); } catch {}
   });
 })(document.documentElement);
 </script>
