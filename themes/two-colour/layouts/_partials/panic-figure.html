@@ -1,63 +1,58 @@
-{{- /* On the homepage called with (dict "home" true), on the research page with the paper. */ -}}
-{{- $home := .home -}}
-{{- $paper := index (where hugo.Data.papers.papers "figure" "panic") 0 -}}
-  <div class="market{{ if $home }} wrap{{ end }}">
-    <div>
-      {{ if $home }}<h2>{{ else }}<h4>{{ end }}When a tax cut raises prices{{ if $home }}</h2>{{ else }}</h4>{{ end }}
-      <p>Consumers can stockpile today or wait until tomorrow, when supply may turn out short. Cutting the tax in both periods makes waiting riskier: tomorrow’s price falls if supply is ample, but not if it is short. Risk-averse consumers rush to buy early, and prices can rise in both periods.</p>
-      {{- if $home }}
-      <p>From <a href="{{ partial "url.html" $paper.url }}">{{ $paper.title }}</a></p>
-      {{- end }}
-    </div>
-    <div class="figure">
-      <div class="panels with-tax">
-        <div class="tax">
-          <label for="tax">Tax</label>
-          <input id="tax" type="range" min="0" max="160" step="5" value="60">
-          <output id="tax-value" for="tax"></output>
-        </div>
-        <figure>
-          <figcaption>Price today</figcaption>
-          <svg class="plot" id="p1" viewBox="0 0 100 100" preserveAspectRatio="none" role="img" aria-label="Today’s demand and supply before and after the tax change"></svg>
-          <p class="axis">Quantity stockpiled today</p>
-        </figure>
-        <figure>
-          <figcaption>Price tomorrow</figcaption>
-          <svg class="plot" id="p2" viewBox="0 0 100 100" preserveAspectRatio="none" role="img" aria-label="Tomorrow’s demand, with short and ample supply, before and after the tax change"></svg>
-          <p class="axis">Quantity sold tomorrow</p>
-        </figure>
+<div class="market{{ if .home }} wrap{{ end }}">
+  <div>
+    {{ partial "figure-title.html" (dict "home" .home "title" "When a tax cut raises prices") }}
+    <p>Consumers can stockpile today or wait until tomorrow, when supply may turn out short. Cutting the tax in both periods makes waiting riskier: tomorrow’s price falls if supply is ample, but not if it is short. Risk-averse consumers rush to buy early, and prices can rise in both periods.</p>
+    {{ partial "figure-source.html" . }}
+  </div>
+  <div class="figure">
+    <div class="panels with-tax">
+      <div class="tax">
+        <label for="tax">Tax</label>
+        <input id="tax" type="range" min="0" max="160" step="5" value="60">
+        <output id="tax-value" for="tax"></output>
       </div>
-      <ul class="key">
-        <li><i class="k-value"></i>Demand</li>
-        <li><i class="k-cost"></i>Supply, including tax</li>
-        <li><i></i><span>New tax, <span id="tax-key"></span></span></li>
-        <li><i class="k-old"></i>Original tax, 1.20</li>
-      </ul>
-      <div class="control">
-        <div class="strips">
-          <div class="strip price">
-            <div>Price today <b id="price-now"></b></div>
-            <div class="track">
-              <svg viewBox="0 0 160 100" preserveAspectRatio="none" role="img" aria-label="Today’s price at each tax rate"><path id="price-curve"/></svg>
-              <i id="price-dot"></i>
-            </div>
-          </div>
-          <div class="strip stock">
-            <div>Quantity stockpiled today <b id="stock-now"></b></div>
-            <div class="track">
-              <svg viewBox="0 0 160 100" preserveAspectRatio="none" role="img" aria-label="Quantity stockpiled today at each tax rate"><path class="area" id="stock-area"/><path id="stock-curve"/></svg>
-              <i id="stock-dot"></i>
-            </div>
-          </div>
-          <p class="axis scale"><span>0</span><span>Tax in both periods</span><span>1.60</span></p>
-        </div>
-      </div>
+      <figure>
+        <figcaption>Price today</figcaption>
+        <svg class="plot" id="p1" viewBox="0 0 100 100" preserveAspectRatio="none" role="img" aria-label="Today’s demand and supply before and after the tax change"></svg>
+        <p class="axis">Quantity stockpiled today</p>
+      </figure>
+      <figure>
+        <figcaption>Price tomorrow</figcaption>
+        <svg class="plot" id="p2" viewBox="0 0 100 100" preserveAspectRatio="none" role="img" aria-label="Tomorrow’s demand, with short and ample supply, before and after the tax change"></svg>
+        <p class="axis">Quantity sold tomorrow</p>
+      </figure>
     </div>
-    <div>
-      <table>
-        <thead><tr><td></td><th scope="col">Tax 1.20</th><th scope="col" id="tax-head"></th></tr></thead>
-        <tbody id="rows"></tbody>
-      </table>
-      <p class="hint">Illustrative numbers. The cost per unit is 1, and quantities are shares of all consumers. The equilibrium is unique at every tax rate shown.</p>
+    <ul class="key">
+      <li><i class="k-value"></i>Demand</li>
+      <li><i class="k-cost"></i>Supply, including tax</li>
+      <li><i></i><span>New tax, <span id="tax-key"></span></span></li>
+      <li><i class="k-old"></i>Original tax, 1.20</li>
+    </ul>
+    <div class="control">
+      <div class="strips">
+        <div class="strip price">
+          <div>Price today <b id="price-now"></b></div>
+          <div class="track">
+            <svg viewBox="0 0 160 100" preserveAspectRatio="none" role="img" aria-label="Today’s price at each tax rate"><path id="price-curve"/></svg>
+            <i id="price-dot"></i>
+          </div>
+        </div>
+        <div class="strip stock">
+          <div>Quantity stockpiled today <b id="stock-now"></b></div>
+          <div class="track">
+            <svg viewBox="0 0 160 100" preserveAspectRatio="none" role="img" aria-label="Quantity stockpiled today at each tax rate"><path class="area" id="stock-area"/><path id="stock-curve"/></svg>
+            <i id="stock-dot"></i>
+          </div>
+        </div>
+        <p class="axis scale"><span>0</span><span>Tax in both periods</span><span>1.60</span></p>
+      </div>
     </div>
   </div>
+  <div>
+    <table>
+      <thead><tr><td></td><th scope="col">Tax 1.20</th><th scope="col" id="tax-head"></th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <p class="hint">Illustrative numbers. The cost per unit is 1, and quantities are shares of all consumers. The equilibrium is unique at every tax rate shown.</p>
+  </div>
+</div>

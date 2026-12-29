@@ -21,7 +21,7 @@
     <p>{{ . }}</p>
     {{- end }}
     {{- with .figure }}
-    {{ partial (printf "%s-figure.html" .) $ }}
+    {{ partial (printf "%s-figure.html" .) (dict "paper" $) }}
     {{- end }}
   </details>
   {{- end }}

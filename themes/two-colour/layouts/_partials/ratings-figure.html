@@ -1,35 +1,42 @@
-<div class="figure" id="ratings">
-  <h4>When a rating agency is too lenient or too strict</h4>
-  <p>The agency rates all bonds above a cutoff, and firms pay for the rating before they know the state of the economy. If the state were certain, the agency would choose the cutoff that is best for society. With an uncertain state it does not. A high variance or a low mean makes it too lenient, and the opposite makes it too strict.</p>
-  <div class="panels">
-    <figure>
-      <figcaption>Probability of each state</figcaption>
-      <svg class="plot" id="rt-states" viewBox="0 0 100 100" preserveAspectRatio="none" role="img" aria-label="Probabilities of the four states of the economy"></svg>
-      <p class="axis states"><span>Weak</span><span>Normal</span><span>Good</span><span>Boom</span></p>
-    </figure>
-    <figure>
-      <figcaption>The agency’s cutoff</figcaption>
-      <div class="zones">
-        <svg class="plot" id="rt-map" viewBox="0 0 100 100" preserveAspectRatio="none" role="img" aria-label="Means and standard deviations at which the agency is too lenient or too strict"></svg>
-        <span class="lenient">Too lenient</span><span class="strict">Too strict</span>
+<div class="market{{ if .home }} wrap{{ end }}" id="ratings">
+  <div>
+    {{ partial "figure-title.html" (dict "home" .home "title" "When a rating agency is too lenient or too strict") }}
+    <p>The agency rates all bonds above a cutoff, and firms pay for the rating before they know the state of the economy. If the state were certain, the agency would choose the cutoff that is best for society. With an uncertain state it does not. A high variance or a low mean makes it too lenient, and the opposite makes it too strict.</p>
+    {{ partial "figure-source.html" . }}
+  </div>
+  <div class="figure">
+    <div class="panels">
+      <figure>
+        <figcaption>Probability of each state</figcaption>
+        <svg class="plot" id="rt-states" viewBox="0 0 100 100" preserveAspectRatio="none" role="img" aria-label="Probabilities of the four states of the economy"></svg>
+        <p class="axis states"><span>Weak</span><span>Normal</span><span>Good</span><span>Boom</span></p>
+      </figure>
+      <figure>
+        <figcaption>The agency’s cutoff</figcaption>
+        <div class="zones">
+          <svg class="plot" id="rt-map" viewBox="0 0 100 100" preserveAspectRatio="none" role="img" aria-label="Means and standard deviations at which the agency is too lenient or too strict"></svg>
+          <span class="lenient">Too lenient</span><span class="strict">Too strict</span>
+        </div>
+        <p class="axis">Mean (across), standard deviation (up)</p>
+      </figure>
+    </div>
+    <ul class="key">
+      <li><i class="k-bar"></i>Shown</li>
+      <li><i class="k-old"></i>Starting point</li>
+    </ul>
+    <div class="control">
+      <div class="slider">
+        <label for="rt-mean">Mean: <span id="rt-mean-value"></span></label>
+        <input id="rt-mean" type="range" min="205" max="235" step="3" value="220">
       </div>
-      <p class="axis">Mean (across), standard deviation (up)</p>
-    </figure>
-  </div>
-  <ul class="key">
-    <li><i class="k-bar"></i>Shown</li>
-    <li><i class="k-old"></i>Starting point</li>
-  </ul>
-  <div class="control">
-    <div class="slider">
-      <label for="rt-mean">Mean: <span id="rt-mean-value"></span></label>
-      <input id="rt-mean" type="range" min="205" max="235" step="3" value="220">
+      <div class="slider">
+        <label for="rt-sd">Standard deviation: <span id="rt-sd-value"></span></label>
+        <input id="rt-sd" type="range" min="140" max="160" step="2" value="150">
+      </div>
     </div>
-    <div class="slider">
-      <label for="rt-sd">Standard deviation: <span id="rt-sd-value"></span></label>
-      <input id="rt-sd" type="range" min="140" max="160" step="2" value="150">
-    </div>
+    <p class="verdict" aria-live="polite">The agency’s cutoff is <b id="rt-verdict"></b>.</p>
   </div>
-  <p class="verdict" aria-live="polite">The agency’s cutoff is <b id="rt-verdict"></b>.</p>
-  <p class="hint">Illustrative numbers. Mean and standard deviation refer to the average quality of rated bonds, which is 0.15 in a weak, 0.25 in a normal, 0.60 in a good and 0.90 in a boom economy, relative to the best quality. Probabilities are those of a firm that considers a rating. The sum of all higher moments is kept constant, as in the paper, and the sign of the distortion follows from its Proposition 3.</p>
+  <div>
+    <p class="hint">Illustrative numbers. Mean and standard deviation refer to the average quality of rated bonds, which is 0.15 in a weak, 0.25 in a normal, 0.60 in a good and 0.90 in a boom economy, relative to the best quality. Probabilities are those of a firm that considers a rating. The sum of all higher moments is kept constant, as in the paper, and the sign of the distortion follows from its Proposition 3.</p>
+  </div>
 </div>

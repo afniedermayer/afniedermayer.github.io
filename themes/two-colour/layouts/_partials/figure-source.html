@@ -1,0 +1,2 @@
+{{- /* On the homepage, names the paper that the figure is from. */ -}}
+{{- if .home }}<p>From {{ with .paper.url }}<a href="{{ partial "url.html" . }}">{{ $.paper.title }}</a>{{ else }}{{ .paper.title }}{{ end }}</p>{{ end -}}

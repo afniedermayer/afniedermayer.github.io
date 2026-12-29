@@ -3,9 +3,9 @@
 @font-face { font-family: Hanken; font-weight: 100 900; font-style: italic; font-display: swap; src: url(../fonts/hanken-italic-latin.woff2) format("woff2"); unicode-range: U+0000-00FF, U+2000-206F; }
 @font-face { font-family: Hanken; font-weight: 100 900; font-style: italic; font-display: swap; src: url(../fonts/hanken-italic-latin-ext.woff2) format("woff2"); unicode-range: U+0100-024F; }
 
-
+/* light-dark() below follows color-scheme: dark unless the visitor switches to light */
 :root {
-  color-scheme: light dark;
+  color-scheme: dark;
   --paper: light-dark(#ffffff, #0f1220);
   --ink: light-dark(#10142a, #eceefa);
   --soft: light-dark(#555c74, #a5abc4);
@@ -29,6 +29,9 @@
   --gap: clamp(2rem, 6vw, 6rem);
 }
 
+:root.light { color-scheme: light; }
+ print { :root { color-scheme: light; } }
+
 * { box-sizing: border-box; min-width: 0; }
 html { -webkit-text-size-adjust: 100%; }
 body { margin: 0; background: var(--paper); color: var(--ink); font: 400 1.0625rem/1.55 Hanken, system-ui, sans-serif; overflow-x: clip; }
@@ -51,6 +54,10 @@ h2 { font-size: 1.625rem; }
 .nav a { display: block; padding: 1.25rem 0; font-weight: 500; text-decoration: none; }
 .nav a:hover, .nav a[aria-current] { text-decoration: underline 2px; text-underline-offset: .45em; }
 .nav .name { font-weight: 700; margin-right: auto; }
+.mode { display: grid; place-items: center; width: 2.75rem; margin: 0 -.8rem 0 auto; padding: 0; border: 0; background: none; color: inherit; cursor: pointer; }
+.mode svg { display: block; width: 1.125rem; height: 1.125rem; }
+:root.light .to-light, :root:not(.light) .to-dark { display: none; }
+@media (scripting: none) { .mode { display: none; } }
 
 .intro { display: grid; grid-template-columns: minmax(0, 1fr) 42%; padding-left: var(--side); align-items: end; }
 .intro > div { padding: 3rem 2rem 3.5rem 0; }
@@ -73,6 +80,9 @@ h2 { font-size: 1.625rem; }
 .market p { margin-top: 1rem; }
 .market .hint { margin-top: 1rem; font-size: .9375rem; color: var(--soft); }
 .figure { --plot: clamp(15rem, 24vw, 19rem); }
+.figure > :first-child { margin-top: 0; }
+.figure > * + .panels { margin-top: 1.5rem; }
+.figure .verdict { margin-top: 1rem; font-size: 1.1875rem; }
 .panels { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
 .with-tax { grid-template-columns: 3.5rem 1fr 1fr; }
 .tax { display: grid; justify-items: center; align-content: start; }
@@ -115,7 +125,8 @@ h2 { font-size: 1.625rem; }
 .track path { stroke: var(--c); }
 .track .area { fill: color-mix(in srgb, var(--c) 18%, transparent); stroke: none; }
 .track i { position: absolute; width: 14px; height: 14px; margin: -7px; border-radius: 50%; background: var(--c); }
-.slider { display: grid; grid-template-columns: 13rem 1fr; gap: 1rem; align-items: center; margin-bottom: 1rem; }
+.slider { display: grid; grid-template-columns: 17rem 1fr; gap: 1rem; align-items: center; }
+.slider.bare { display: block; }
 .slider label { font-weight: 700; }
 .slider input { appearance: none; width: 100%; height: 2.75rem; margin: 0; background: linear-gradient(var(--rule), var(--rule)) center / 100% 6px no-repeat; cursor: pointer; }
 .slider input::-webkit-slider-thumb { appearance: none; width: 16px; height: 28px; border: 0; border-radius: 8px; background: var(--blue); }
@@ -129,7 +140,7 @@ h2 { font-size: 1.625rem; }
 .cut label { display: block; font-weight: 700; }
 .play { margin-top: 1rem; }
 .cut b { color: var(--ink); }
-.cut .axis { font-size: .9375rem; color: var(--soft); text-align: center; }
+.cut .axis { margin: 0; font-size: .9375rem; color: var(--soft); text-align: center; }
 .states { display: grid; grid-template-columns: repeat(4, 1fr); text-align: center; }
 .zones { position: relative; }
 .zones span { position: absolute; font-weight: 700; }
@@ -167,11 +178,13 @@ h2 { font-size: 1.625rem; }
 .key .k-dot.now { background: var(--ink); }
 button.button { border: 0; font-family: inherit; cursor: pointer; }
 
-:is(.market, .figure) table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
-:is(.market, .figure) :is(th, td) { padding: .4rem 0 .4rem .5rem; text-align: right; font-weight: 400; }
-:is(.market, .figure) :is(thead th, td:last-child) { font-weight: 700; white-space: nowrap; }
-:is(.market, .figure) tbody th { text-align: left; padding-left: 0; }
-:is(.market, .figure) tbody tr { border-top: 1px solid var(--rule); }
+.market table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.market :is(th, td) { padding: .4rem 0 .4rem .5rem; text-align: right; font-weight: 400; }
+.market :is(thead th, td:last-child) { font-weight: 700; }
+.market tbody td { white-space: nowrap; }
+.market thead td { text-align: left; padding-left: 0; color: var(--soft); }
+.market tbody th { text-align: left; padding-left: 0; }
+.market tbody tr { border-top: 1px solid var(--rule); }
 .market .sub th { padding-left: 1.25rem; }
 .market .sub { border: 0; }
 
@@ -194,19 +207,11 @@ button.button { border: 0; font-family: inherit; cursor: pointer; }
 :is(.papers, .map) summary { color: var(--blue); font-weight: 500; cursor: pointer; }
 :is(.papers, .map) summary:hover { text-decoration: underline; text-underline-offset: .2em; }
 .papers details > p { margin-top: 0; color: var(--ink); }
-.papers .figure { margin-block: 2rem 1rem; }
 .papers h4 { font-size: 1.125rem; }
 .papers .market { display: block; padding: 0; margin-block: 2rem 1rem; }
 .papers .market .figure { margin-block: 1.5rem 1rem; }
-.papers :is(.figure > p, .market > div > p):not(.hint) { margin-top: .5rem; color: var(--ink); }
-.papers .figure .panels { margin-top: 1.5rem; }
-.papers .figure .slider { grid-template-columns: 17rem 1fr; margin: 0; }
-.papers .figure .slider.bare { display: block; }
-.papers .figure .verdict { margin-top: 1rem; font-size: 1.1875rem; }
-.papers .figure table { margin-top: 1rem; }
-.papers .figure thead th { white-space: normal; }
-.papers .figure thead td { text-align: left; padding-left: 0; color: var(--soft); }
-.papers .figure .hint { margin-top: 1rem; font-size: .9375rem; }
+.papers .market p:not(.hint, .axis) { color: var(--ink); }
+.papers .market > div > p:not(.hint, .verdict, .play) { margin-top: .5rem; }
 .more-on > a, .button { padding: .3rem .8rem; border: 1px solid var(--blue); border-radius: 1rem; font-size: .9375rem; line-height: 1.4; text-decoration: none; }
 .more-on > a:hover, .button:hover { background: var(--blue); color: var(--paper); }
 .more { margin-top: 1.75rem; }
@@ -308,7 +313,11 @@ footer address { padding-block: 2.5rem 3rem; }
 }
 
 @media (max-width: 47.99rem) {
-  .nav:has(.name) { display: block; }
+  .nav:has(.name) { display: grid; grid-template-columns: 1fr auto; }
+  .nav:has(.name) .mode { grid-area: 1 / 2; margin-top: .4rem; }
+  .nav:has(.name) ul { grid-column: 1 / 3; }
+  .nav { flex-wrap: nowrap; gap: 0 .4rem; }
+  .mode { flex: none; width: 2.25rem; margin-right: -.5rem; }
   .nav .name { padding-bottom: 0; }
   .nav ul { flex: 1; justify-content: space-between; gap: 0 .4rem; }
   .nav a { font-size: .9375rem; padding-block: 1rem; }
@@ -332,19 +341,26 @@ footer address { padding-block: 2.5rem 3rem; }
   :is(#critical-line, #ratings) .panels { grid-template-columns: minmax(0, 1fr); }
   .with-tax { grid-template-columns: 2.75rem 1fr 1fr; gap: .75rem; }
   .market .scale { margin-left: 8px; }
-  .strip, .slider, .papers .figure .slider { grid-template-columns: 1fr; gap: .4rem; }
+  .strip, .slider { grid-template-columns: 1fr; gap: .4rem; }
   .strip > div:first-child { display: flex; justify-content: space-between; align-items: baseline; }
   .strip b { font-size: 1.375rem; }
   .cut > div:first-child { display: block; }
   .cut b { display: inline; margin-left: .25rem; }
-  .slider, .papers .figure .slider { gap: 0; }
+  .slider { gap: 0; }
   .years > div { grid-template-columns: 1fr; }
   .web { grid-template-columns: 7rem minmax(0, 1fr); font-size: .9375rem; }
   .themes button { padding: .5rem .4rem; hyphens: auto; }
 }
 
+/* On the homepage, the switch is in the same row as the menu */
+@media (max-width: 25.99rem) {
+  .nav:not(:has(.name)) a { font-size: .8125rem; }
+}
+
 @media (max-width: 22.99rem) {
   .nav a { font-size: .8125rem; }
+  .nav:not(:has(.name)) { gap: 0; }
+  .nav:not(:has(.name)) ul { gap: 0 .1rem; }
   .nav ul { gap: 0 .25rem; }
   .panels { grid-template-columns: 1fr; }
   .with-tax { grid-template-columns: 2.75rem 1fr; }

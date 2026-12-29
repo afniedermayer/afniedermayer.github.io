@@ -1,0 +1,9 @@
+{{- /* The paper named by `featured` in content/_index.md, or nothing. */ -}}
+{{- $paper := false -}}
+{{- with site.Home.Params.featured -}}
+  {{- $papers := where hugo.Data.papers.papers "figure" "ne" nil -}}
+  {{- $match := where $papers "figure" . -}}
+  {{- if not $match }}{{ errorf "content/_index.md: no paper has the figure %q. Choose one of: %s" . (delimit (apply $papers "index" "." "figure") ", ") }}{{ end -}}
+  {{- with $match }}{{ $paper = index . 0 }}{{ end -}}
+{{- end -}}
+{{- return $paper -}}

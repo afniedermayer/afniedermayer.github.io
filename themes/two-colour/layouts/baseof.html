@@ -16,6 +16,17 @@
 {{- with resources.Get "css/site.css" | minify | fingerprint }}
 <link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}">
 {{- end }}
+<script>
+{{- /* Dark is the default. The choice is stored in the visitor's browser, and is applied before the page is drawn. */}}
+(root => {
+  try { root.classList.toggle("light", localStorage.getItem("mode") === "light"); } catch {}
+  addEventListener("click", e => {
+    if (!e.target.closest(".mode")) return;
+    const light = root.classList.toggle("light");
+    try { localStorage.setItem("mode", light ? "light" : "dark"); } catch {}
+  });
+})(document.documentElement);
+</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -29,6 +40,10 @@
     <li><a href="{{ .URL }}"{{ if or ($page.IsMenuCurrent "main" .) ($page.HasMenuCurrent "main" .) (eq .Page $page.Parent) }} aria-current="true"{{ end }}>{{ .Name }}</a></li>
     {{- end }}
   </ul>
+  <button class="mode" type="button">
+    <span class="to-light" title="Light mode">{{ (resources.Get "icons/sun-fill.svg").Content | safeHTML }}<span class="sr">Switch to light mode</span></span>
+    <span class="to-dark" title="Dark mode">{{ (resources.Get "icons/moon-stars-fill.svg").Content | safeHTML }}<span class="sr">Switch to dark mode</span></span>
+  </button>
 </nav>
 <main id="main">
 {{ block "main" . }}{{ end }}

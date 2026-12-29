@@ -1,37 +1,44 @@
-<div class="figure" id="rental">
-  <h4>Who pays the broker, and who gets the flat</h4>
-  <p>Some tenants leave after one period, and others stay longer. If tenants pay the broker, landlords who find a change of tenant costly can ask for a high rent. Only tenants who will stay longer accept it, because they spread the fee over more periods. If landlords must pay, this screening no longer works. These landlords then leave a free flat empty until their costs are low again. More flats are free in each period, but fewer are offered.</p>
-  <div class="panels">
-    <figure>
-      <figcaption>Tenants pay the broker</figcaption>
-      <div class="flats" id="rm-tenant" role="img" aria-label="Animation of 80 flats when tenants pay"></div>
-      <p class="axis"><span id="rm-tenant-now"></span> of 80 flats empty</p>
-    </figure>
-    <figure>
-      <figcaption>Landlords pay the broker</figcaption>
-      <div class="flats" id="rm-landlord" role="img" aria-label="Animation of 80 flats when landlords pay"></div>
-      <p class="axis"><span id="rm-landlord-now"></span> of 80 flats empty</p>
-    </figure>
+<div class="market{{ if .home }} wrap{{ end }}" id="rental">
+  <div>
+    {{ partial "figure-title.html" (dict "home" .home "title" "Who pays the broker, and who gets the flat") }}
+    <p>Some tenants leave after one period, and others stay longer. If tenants pay the broker, landlords who find a change of tenant costly can ask for a high rent. Only tenants who will stay longer accept it, because they spread the fee over more periods. If landlords must pay, this screening no longer works. These landlords then leave a free flat empty until their costs are low again. More flats are free in each period, but fewer are offered.</p>
+    {{ partial "figure-source.html" . }}
   </div>
-  <ul class="key">
-    <li><i class="k-tenant stays"></i>Tenant stays longer</li>
-    <li><i class="k-tenant leaves"></i>Tenant leaves after this period</li>
-    <li><i class="k-empty"></i>Empty flat</li>
-  </ul>
-  <p class="play"><button class="button" type="button" id="rm-play">Play</button></p>
-  <div class="control">
-    <div class="slider">
-      <label for="rm-short">Tenants who leave each period: <span id="rm-short-value"></span></label>
-      <input id="rm-short" type="range" min="10" max="40" step="5" value="20">
+  <div class="figure">
+    <div class="panels">
+      <figure>
+        <figcaption>Tenants pay the broker</figcaption>
+        <div class="flats" id="rm-tenant" role="img" aria-label="Animation of 80 flats when tenants pay"></div>
+        <p class="axis"><span id="rm-tenant-now"></span> of 80 flats empty</p>
+      </figure>
+      <figure>
+        <figcaption>Landlords pay the broker</figcaption>
+        <div class="flats" id="rm-landlord" role="img" aria-label="Animation of 80 flats when landlords pay"></div>
+        <p class="axis"><span id="rm-landlord-now"></span> of 80 flats empty</p>
+      </figure>
     </div>
-    <div class="slider">
-      <label for="rm-high">Landlords with high costs: <span id="rm-high-value"></span></label>
-      <input id="rm-high" type="range" min="10" max="70" step="10" value="40">
+    <ul class="key">
+      <li><i class="k-tenant stays"></i>Tenant stays longer</li>
+      <li><i class="k-tenant leaves"></i>Tenant leaves after this period</li>
+      <li><i class="k-empty"></i>Empty flat</li>
+    </ul>
+    <p class="play"><button class="button" type="button" id="rm-play">Play</button></p>
+    <div class="control">
+      <div class="slider">
+        <label for="rm-short">Tenants who leave each period: <span id="rm-short-value"></span></label>
+        <input id="rm-short" type="range" min="10" max="40" step="5" value="20">
+      </div>
+      <div class="slider">
+        <label for="rm-high">Landlords with high costs: <span id="rm-high-value"></span></label>
+        <input id="rm-high" type="range" min="10" max="70" step="10" value="40">
+      </div>
     </div>
   </div>
-  <table>
-    <thead><tr><td>Average share of all flats</td><th scope="col">Tenants pay</th><th scope="col">Landlords pay</th></tr></thead>
-    <tbody id="rm-rows"></tbody>
-  </table>
-  <p class="hint">Illustrative numbers. The flats are a random simulation of the paper’s model, and the table shows its long-run averages. Whether a landlord’s cost of a change of tenant is high or low is drawn anew in each period. More tenants search than flats are free, so a flat that is offered always meets a tenant. Which rule is more efficient depends on the costs: if the high cost is large enough, it is better that landlords pay.</p>
+  <div>
+    <table>
+      <thead><tr><td>Average share of all flats</td><th scope="col">Tenants pay</th><th scope="col">Landlords pay</th></tr></thead>
+      <tbody id="rm-rows"></tbody>
+    </table>
+    <p class="hint">Illustrative numbers. The flats are a random simulation of the paper’s model, and the table shows its long-run averages. Whether a landlord’s cost of a change of tenant is high or low is drawn anew in each period. More tenants search than flats are free, so a flat that is offered always meets a tenant. Which rule is more efficient depends on the costs: if the high cost is large enough, it is better that landlords pay.</p>
+  </div>
 </div>

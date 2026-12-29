@@ -103,10 +103,18 @@ Then update the date (`updated`) in `cv/cv.typ` and rebuild the CV.
 
 ## The homepage figure
 
+`featured` in the front matter of `content/_index.md` names the figure shown on the homepage: one of the `figure` names in `data/papers.toml`.
+An unknown name stops the build with the list of possible names. Without the line, the homepage has no figure.
+
 `themes/two-colour/assets/js/panic-figure.js` solves the two-period model behind Figure 2 of
 "Rational panic purchases are caused by low and uncertain future prices". The parameters are illustrative.
 They were chosen so that demand minus supply falls in the early-purchase quantity at every tax rate
 on the slider, which makes the equilibrium unique. Check this again if you change a parameter.
+
+## Light and dark mode
+
+Dark is the default for everyone, whatever their device prefers. The switch in the menu adds the class `light` to `<html>`, and the choice is kept in the visitor's browser.
+The script is in `baseof.html`. Write colours that differ as `light-dark(light, dark)` in `site.css`, and check both modes.
 
 ## The research map
 
@@ -118,7 +126,8 @@ The colours are `--map-1`, `--map-2` and so on in `site.css`; a new theme needs 
 ## Interactive figures on the research page
 
 `figure = "name"` in a paper's block adds `_partials/name-figure.html` below its abstract and loads `assets/js/name-figure.js`.
-The panic purchases figure is also on the homepage, from the same files.
+The homepage uses the same files. Each partial has three parts, which the homepage puts in two columns: the text, `.figure`, and the table with the hint.
+`_partials/figure-title.html` and `_partials/figure-source.html` adapt the heading and name the paper on the homepage.
 Colours are shared by all figures: demand or buyer `--demand` (blue), supply or seller `--supply` (orange), dashed lines for the
 case without the change.
 Figures use only the four colours of the panic purchases paper (`--demand`, `--supply`, `--stock`, `--price`) and grey or black. `--map-3` and `--map-5` are for the research map only.
