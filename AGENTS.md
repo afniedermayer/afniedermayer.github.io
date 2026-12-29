@@ -121,7 +121,7 @@ The script is in `baseof.html`. Write colours that differ as `light-dark(light, 
 The Research page starts with a map of the papers by theme, closed by default. It is built from `themes` in `data/papers.toml`:
 the list at the top of the file sets the themes and their order, and each paper names one or two of them.
 The build warns about a paper without themes and fails on a theme that is not in the list. The deployment treats warnings as errors, so both stop it.
-Titles are small until the visitor selects the paper or one of its themes; a click on an enlarged title goes to its entry. The map reserves the height of its largest selection, so nothing jumps.
+Titles are small until the visitor selects the paper or one of its themes; a click on an enlarged title goes to its entry. With all titles small, the two columns have the same height; the themes stay in place when titles grow.
 The colours are `--map-1`, `--map-2` and so on in `site.css`; a new theme needs one more.
 
 ## Interactive figures on the research page

@@ -34,13 +34,15 @@
   const grown = (paper, node) => !!node && lines.some((l) => l.paper === paper && (l.paper === node || l.theme === node));
   const resize = (node) => papers.forEach((p) => p.parentElement.classList.toggle("big", grown(p, node)));
 
-  // Reserves the height of the largest selection, so that nothing moves away when titles grow.
-  function reserve() {
+  // With all titles small, both columns get the same height. The themes keep it, so that they stay in place when titles grow.
+  function level() {
+    const [left, right] = [themes, papers].map((n) => n[0].closest("ul"));
     map.classList.add("measuring");
-    map.style.minHeight = "";
-    const heights = [...themes, ...papers].map((n) => { resize(n); return map.offsetHeight; });
+    left.style.minHeight = right.style.minHeight = "";
+    resize(null);
+    left.style.minHeight = right.offsetHeight + "px";
+    right.style.minHeight = left.offsetHeight + "px";
     resize(pinned);
-    map.style.minHeight = Math.max(...heights) + "px";
     map.offsetHeight; // applies the sizes before the transition is switched on again
     map.classList.remove("measuring");
     draw();
@@ -84,7 +86,7 @@
   new ResizeObserver(() => {
     if (!map.offsetWidth || map.offsetWidth === width) return;
     width = map.offsetWidth;
-    reserve();
+    level();
   }).observe(map);
-  document.fonts.ready.then(() => { if (width) reserve(); });
+  document.fonts.ready.then(() => { if (width) level(); });
 })();

@@ -228,15 +228,15 @@ button.button { border: 0; font-family: inherit; cursor: pointer; }
 .map { padding-top: 2rem; }
 .map summary { width: fit-content; font-size: 1.1875rem; }
 .map .hint { margin-top: .75rem; max-width: 46rem; font-size: .9375rem; color: var(--soft); }
-.web { position: relative; display: grid; grid-template-columns: 13rem minmax(0, 1fr); gap: clamp(2.25rem, 12vw, 11rem); max-width: 68rem; margin-top: 1.5rem; }
+.web { position: relative; display: grid; grid-template-columns: 13rem minmax(0, 1fr); gap: clamp(2.25rem, 12vw, 11rem); align-items: start; max-width: 68rem; margin-top: 1.5rem; }
 .web svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .web path { fill: none; stroke: var(--c); stroke-width: 3; }
 .web .second { stroke-width: 1.75; stroke-dasharray: 5 4; }
-.themes { display: flex; flex-direction: column; justify-content: space-around; gap: .75rem; }
+.themes { display: flex; flex-direction: column; justify-content: space-between; gap: .75rem; }
 .themes button { width: 100%; padding: .6rem .75rem; border: 2px solid var(--c); border-radius: .5rem; background: color-mix(in srgb, var(--c) 14%, var(--paper)); color: var(--ink); font: inherit; font-weight: 700; line-height: 1.25; cursor: pointer; }
 .themes button[aria-pressed="true"] { background: color-mix(in srgb, var(--c) 40%, var(--paper)); }
 .nodes { display: flex; flex-direction: column; justify-content: space-between; }
-.nodes li { position: relative; padding: .3rem 0 .3rem 1.1rem; font-size: .75rem; line-height: 1.35; }
+.nodes li { position: relative; padding: .32em 0 .32em 1.1rem; font-size: .625rem; line-height: 1.35; }
 .nodes .big { font-size: inherit; }
 .nodes li::before { content: ""; position: absolute; left: -.3rem; top: calc(50% - .3rem); width: .6rem; height: .6rem; border-radius: 50%; background: var(--c); }
 .nodes a { color: var(--ink); text-decoration: none; }
