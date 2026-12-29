@@ -19,8 +19,10 @@
 {{ end }}
 {{ end }}
 {{ define "scripts" }}
-{{- with resources.Get "js/research-map.js" | minify | fingerprint }}
+{{- range slice "research-map" "ease" }}
+{{- with resources.Get (printf "js/%s.js" .) | minify | fingerprint }}
 <script src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" defer></script>
+{{- end }}
 {{- end }}
 {{- range where hugo.Data.papers.papers "figure" "ne" nil }}
 {{- with resources.Get (printf "js/%s-figure.js" .figure) | minify | fingerprint }}

@@ -36,15 +36,17 @@
   }).join("L");
   const first = probabilities(...start);
 
-  function draw() {
-    const m = el("mean").value / 1000, s = el("sd").value / 1000, x = S(m, s);
-    el("mean-value").textContent = m.toFixed(3);
-    el("sd-value").textContent = s.toFixed(3);
+  function figure(mean, sd) {
+    const m = mean / 1000, s = sd / 1000;
     el("states").innerHTML = probabilities(m, s).map((p, i) => path("bar", bar(p, i))).join("") + first.map((p, i) => path("ink old", bar(p, i))).join("");
     el("map").innerHTML = path("zone lenient", `M0 0L${border}L100 0Z`) + path("zone strict", `M0 100L${border}L100 100Z`) + path("ink", "M" + border)
       + path("dot old", `M${X(start[0])} ${Y(start[1])}h0`) + path("dot", `M${X(m)} ${Y(s)}h0`);
+  }
+  function text(mean, sd) {
+    const m = mean / 1000, s = sd / 1000, x = S(m, s);
+    el("mean-value").textContent = m.toFixed(3);
+    el("sd-value").textContent = s.toFixed(3);
     el("verdict").textContent = Math.abs(x) < 1e-9 ? "the best one for society" : x > 0 ? "too strict" : "too lenient";
   }
-  document.getElementById("ratings").addEventListener("input", draw);
-  draw();
+  ease([el("mean"), el("sd")], figure, text);
 })();

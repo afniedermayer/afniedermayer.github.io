@@ -158,7 +158,8 @@ h2 { font-size: 1.625rem; }
 .flats { display: grid; grid-template-columns: repeat(10, 1fr); gap: 4px; }
 .flats i { aspect-ratio: 1; padding: 18%; border: 1px solid var(--rule); border-radius: 3px; overflow: hidden; }
 .flats i:has(b[class=""]) { border: 1px dashed var(--soft); }
-.flats b { display: block; width: 100%; height: 100%; border-radius: 50%; background: var(--demand); transition: transform .6s, opacity .6s, background-color .6s; }
+.flats b { display: block; width: 100%; height: 100%; border-radius: 50%; background: var(--demand); transition: .6s ease-in-out; transition-property: transform, opacity, background-color; }
+@media (prefers-reduced-motion: reduce) { .flats b { transition: none; } }
 .flats .leaves { background: var(--price); }
 .flats .gone { background: var(--price); transform: translateX(170%); opacity: 0; }
 .flats [class=""] { background: var(--price); transform: translateX(-170%); opacity: 0; transition: none; }

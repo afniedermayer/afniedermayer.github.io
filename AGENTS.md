@@ -133,6 +133,9 @@ Colours are shared by all figures: demand or buyer `--demand` (blue), supply or 
 case without the change.
 Figures use only the four colours of the panic purchases paper (`--demand`, `--supply`, `--stock`, `--price`) and grey or black. `--map-3` and `--map-5` are for the research map only.
 
+`assets/js/ease.js` gives the figures their ease-in-out transition (0.4 seconds): `ease([sliders], figure, text)` draws the figure for slider values between the old and the new one,
+and shows the new numbers at once. It must load before the figure scripts. Without it (`rental-figure.js`), the transition is in `site.css`. With reduced motion there is none.
+
 The other figures follow their papers as well. The comment at the top of each script names the equations and what to check when a parameter changes:
 
 - `fees-figure.js`: Figures 1 and 2 of the transaction fees paper, for any truncation point.

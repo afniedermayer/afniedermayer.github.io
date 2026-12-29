@@ -79,14 +79,17 @@
   slider.min = Math.floor(100 * LO) / 100; slider.max = Math.ceil(100 * HI) / 100; slider.value = 1.3;
   el("low").textContent = text(LO); el("high").textContent = text(HI); el("zero").style.left = W(0, 0)[0] + "%";
 
-  function update() {
-    const now = portfolio(Math.min(HI, Math.max(LO, slider.value)));
-    el("value").textContent = text(now.l);
+  const shown = l => portfolio(Math.min(HI, Math.max(LO, l)));
+  function figure(l) {
+    const now = shown(l);
     el("frontier").innerHTML = frontier + dot("", R(now)) + frontierTurns;
     el("weights").innerHTML = weights + path("ink", [W(now.l, 0), W(now.l, 1)]) + now.F.map(i => dot("", W(now.l, now.w[i]))).join("") + weightTurns;
+  }
+  function table(l) {
+    const now = shown(l);
+    el("value").textContent = text(now.l);
     el("rows").innerHTML = MEAN.map((m, i) => `<tr${now.F.includes(i) ? "" : ' class="out"'}><th scope="row"><i style="${colour(i)}"></i>${NAMES[i]}</th><td>${pct(m / 100)}</td><td>${pct(SD[i] / 100)}</td><td>${pct(Math.max(0, now.w[i]))}</td></tr>`).join("")
       + `<tr><th scope="row">Portfolio</th><td>${pct(now.ret)}</td><td>${pct(now.sd)}</td><td>100.0%</td></tr>`;
   }
-  slider.addEventListener("input", update);
-  update();
+  ease([slider], figure, table);
 })();

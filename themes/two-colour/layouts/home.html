@@ -48,8 +48,10 @@
 {{ end }}
 {{ define "scripts" }}
 {{- with partialCached "featured.html" . }}
-{{- with resources.Get (printf "js/%s-figure.js" .figure) | minify | fingerprint }}
+{{- range slice "ease" (printf "%s-figure" .figure) }}
+{{- with resources.Get (printf "js/%s.js" .) | minify | fingerprint }}
 <script src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" defer></script>
+{{- end }}
 {{- end }}
 {{- end }}
 {{ end }}

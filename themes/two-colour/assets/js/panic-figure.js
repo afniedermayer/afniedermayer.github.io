@@ -54,18 +54,22 @@
   el("stock-area").setAttribute("d", curve(e => yq(e.q)) + "V100H0Z");
 
   const num = x => x.toFixed(2), pct = x => Math.round(100 * x) + "%";
-  function draw() {
-    const e = solve(el("tax").value / 100);
-    el("tax-value").textContent = num(e.tax);
-    el("tax-key").textContent = num(e.tax);
-    el("tax-head").textContent = "Tax " + num(e.tax);
+  const old1 = today(base, true), old2 = tomorrow(base, true);
+  function figure(tax) {
+    const e = solve(tax / 100);
     const at = (id, y) => el(id).style.cssText = `left:${e.tax / 1.6 * 100}%;top:${y}%`;
     at("price-dot", yc(e.today));
     at("stock-dot", yq(e.q));
+    el("p1").innerHTML = old1 + today(e) + dots1(base, "old") + dots1(e, "");
+    el("p2").innerHTML = old2 + tomorrow(e) + dots2(base, "old") + dots2(e, "");
+  }
+  function text(tax) {
+    const e = solve(tax / 100);
+    el("tax-value").textContent = num(e.tax);
+    el("tax-key").textContent = num(e.tax);
+    el("tax-head").textContent = "Tax " + num(e.tax);
     el("price-now").textContent = num(e.today);
     el("stock-now").textContent = pct(e.q);
-    el("p1").innerHTML = today(base, true) + today(e) + dots1(base, "old") + dots1(e, "");
-    el("p2").innerHTML = tomorrow(base, true) + tomorrow(e) + dots2(base, "old") + dots2(e, "");
     el("rows").innerHTML = [
       ["Quantity stockpiled today", pct(base.q), pct(e.q)],
       ["Price today", num(base.today), num(e.today)],
@@ -74,6 +78,5 @@
       ["If supply is ample", num(base.g), num(e.g), 1],
     ].map(([t, a, b, sub]) => `<tr${sub ? ' class="sub"' : ""}><th scope="row">${t}</th><td>${a}</td><td>${b}</td></tr>`).join("");
   }
-  el("tax").addEventListener("input", draw);
-  draw();
+  ease([el("tax")], figure, text);
 })();

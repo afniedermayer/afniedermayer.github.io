@@ -33,22 +33,24 @@
   const pct = (x, d = 0) => (100 * x).toFixed(d) + "%";
   const all = solve(1);
 
-  function draw() {
-    if (el("cut").value < 10) el("cut").value = 10;
-    const e = solve(el("cut").value / 100);
-    el("cut-value").textContent = e.u.toFixed(2);
-    el("mass").textContent = pct(e.mass, e.mass < 0.1 ? 1 : 0);
+  function figure(cut) {
+    const e = solve(Math.max(10, cut) / 100);
     el("all").innerHTML = path("area", line(grid(e.u).map(A)) + `L${100 * e.u} 100L0 100Z`) + path("", line(grid(1).map(A)));
     el("density").innerHTML = path("cost", line(grid(1).map(c => [100 * c, D(e.g(c))])))
       + path("cost old", line(grid(1).slice(1).map(c => [100 * c, D(e.sigma * c ** (e.sigma - 1))])));
     el("fee").innerHTML = path("level", line([[0, 100], [100, W(1 / 6)]])) + path("bunch", line(e.fee.map(([p, x]) => [100 * p, W(x)])))
       + path("bunch old", line([e.fee[0][0], 1].map(p => [100 * p, W(e.linear(p))])));
+  }
+  function text(cut) {
+    const e = solve(Math.max(10, cut) / 100);
+    el("cut-value").textContent = e.u.toFixed(2);
+    el("mass").textContent = pct(e.mass, e.mass < 0.1 ? 1 : 0);
     el("rows").innerHTML = [
       ["Sellers who can still trade", x => pct(x.mass, x.mass < 0.1 ? 1 : 0)],
       ["Fee at the highest price", x => pct(x.fee[x.fee.length - 1][1], 1)],
       ["Largest gap between the optimal and the linear fee", x => x.gap.toFixed(3)],
     ].map(([t, h]) => `<tr><th scope="row">${t}</th><td>${h(all)}</td><td>${h(e)}</td></tr>`).join("");
   }
-  document.getElementById("fees").addEventListener("input", draw);
-  draw();
+  el("cut").addEventListener("input", () => { if (el("cut").value < 10) el("cut").value = 10; });
+  ease([el("cut")], figure, text);
 })();

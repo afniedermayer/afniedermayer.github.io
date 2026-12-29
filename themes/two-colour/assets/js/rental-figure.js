@@ -3,7 +3,6 @@
 // Tenants pay: low-cost landlords accept anyone, high-cost landlords only tenants who stay. Landlords pay: high-cost landlords do not offer.
 (() => {
   const N = 80, el = id => document.getElementById("rm-" + id);
-  const chance = p => Math.random() < p;
   const share = id => el(id).value / 100;
   const averages = (short, high) => {
     const free = [short, short / (short + (1 - high) * (1 - short))];
@@ -12,10 +11,11 @@
   };
 
   // A flat is "stays", "leaves" or "" (empty). One period: tenants who leave are gone, free flats look for a tenant, tenants learn whether they stay.
-  function next(flat, landlordPays, short, high) {
-    if (flat === "stays") return chance(short) ? "leaves" : "stays";
-    const leaves = chance(short);
-    if (chance(high) && (landlordPays || leaves)) return "";
+  // a and b are random numbers: a decides whether the tenant leaves, b whether the landlord has high costs.
+  const draw = () => [Math.random(), Math.random()];
+  function next(flat, landlordPays, short, high, [a, b]) {
+    const leaves = a < short;
+    if (flat !== "stays" && b < high && (landlordPays || leaves)) return "";
     return leaves ? "leaves" : "stays";
   }
 
@@ -30,17 +30,24 @@
     c.dots.forEach((d, i) => { d.className = c.flats[i]; });
     el(c.name + "-now").textContent = c.flats.filter(f => !f).length;
   };
+  // The state after 60 periods. The random numbers are always the same, so a small move of a slider changes only a few flats.
+  const luck = Array.from({ length: N }, () => Array.from({ length: 60 }, draw));
+  let settling;
   function settle() {
     for (const c of cities) {
-      c.flats = Array(N).fill("stays");
-      for (let t = 0; t < 60; t++) c.flats = c.flats.map(f => next(f, c.landlordPays, share("short"), share("high")));
-      paint(c);
+      c.flats = luck.map(l => l.reduce((f, ab) => next(f, c.landlordPays, share("short"), share("high"), ab), "stays"));
+      c.dots.forEach((d, i) => { if (c.flats[i] ? d.className === "gone" : !d.className) d.className = ""; });
+      void el(c.name).offsetWidth;
+      c.dots.forEach((d, i) => { d.className = c.flats[i] || (d.className && "gone"); });
+      el(c.name + "-now").textContent = c.flats.filter(f => !f).length;
     }
+    clearTimeout(settling);
+    settling = setTimeout(() => cities.forEach(paint), 700); // tenants who left are out of sight
   }
   function step() {
     for (const c of cities) {
       c.dots.forEach((d, i) => { if (c.flats[i] === "leaves") d.className = "gone"; });
-      c.flats = c.flats.map(f => next(f, c.landlordPays, share("short"), share("high")));
+      c.flats = c.flats.map(f => next(f, c.landlordPays, share("short"), share("high"), draw()));
     }
     setTimeout(() => cities.forEach(paint), 700);
   }

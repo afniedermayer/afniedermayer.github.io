@@ -60,12 +60,15 @@
       + path("dot bunch" + c, `M${P(e.vJ)} ${R(e.sale(e.xJ))}h0`);
   }
   const pct = x => Math.round(100 * x) + "%";
-  function draw() {
-    const vJ = +el("debt").value, a = el("info").value / 100, e = solve(vJ, a), u = solve(vJ, 0);
-    el("debt-value").textContent = vJ;
-    el("info-value").textContent = a.toFixed(1);
+  function figure(info, vJ) {
+    const e = solve(vJ, info / 100), u = solve(vJ, 0);
     el("bids").innerHTML = path("level", `M0 ${Y(vJ)}H100`) + bids(u, true) + bids(e);
     el("sales").innerHTML = path("level", `M${P(vJ)} 0V100`) + sales(u, true) + sales(e);
+  }
+  function text(info, vJ) {
+    const a = info / 100, e = solve(vJ, a), u = solve(vJ, 0);
+    el("debt-value").textContent = vJ;
+    el("info-value").textContent = a.toFixed(1);
     const gap = x => x.high - x.below > 1 ? `${Math.round(x.below)} to ${Math.round(x.high)}` : "None";
     el("rows").innerHTML = [
       ["Lenders who bid exactly the judgment amount", pct(u.share), pct(e.share)],
@@ -73,6 +76,5 @@
       ["Range with no other bids", gap(u), gap(e)],
     ].map(([t, x, y]) => `<tr><th scope="row">${t}</th><td>${x}</td><td>${y}</td></tr>`).join("");
   }
-  document.getElementById("foreclosure").addEventListener("input", draw);
-  draw();
+  ease([el("info"), el("debt")], figure, text);
 })();
